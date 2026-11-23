@@ -1,0 +1,99 @@
+﻿<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="MIX+ rotary oven knob display — interactive UI/UX simulator and flow editor">
+<meta name="theme-color" content="#050607">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23050607'/%3E%3Cpath d='M27 14h10v13h13v10H37v13H27V37H14V27h13z' fill='%230fa99c'/%3E%3C/svg%3E">
+<title>MIX+ · شبیه‌ساز ولوم فر</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body class="tab-sim">
+<header class="topbar">
+  <img class="brand-logo" src="assets/brand-logo.webp" alt="MIX+">
+  <nav class="tabs">
+    <button data-tab="sim" class="on">شبیه‌ساز</button>
+    <button data-tab="flow">فلو</button>
+    <button data-tab="assets">تصاویر</button>
+    <button data-tab="data">حالت‌ها</button>
+  </nav>
+  <div class="top-actions">
+    <button id="btnSound" class="icon" title="صدا">🔊</button>
+    <div class="menu-wrap">
+      <button id="btnMenu" class="icon" title="منو">⋯</button>
+      <div class="menu-pop" id="menuPop">
+        <button id="btnUndo">↶ برگشت تغییر <kbd>Ctrl+Z</kbd></button>
+        <button id="btnExport">⬇ ذخیره پروژه</button>
+        <label class="btn">⬆ باز کردن پروژه<input type="file" id="fileImport" accept=".js,.json,application/json,text/javascript" hidden></label>
+        <button id="btnReset" class="danger">بازنشانی به حالت اولیه</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section id="simPane">
+    <div id="knobMount"></div>
+
+    <button id="drawerBtn" class="drawer-btn" title="وضعیت و راهنما"><span class="db-dot"></span><span id="drawerTemp">24°</span></button>
+    <aside class="drawer" id="drawer">
+      <div class="dr-sec">
+        <h3>وضعیت فر</h3>
+        <div class="oven-row"><div id="ovenTemp" class="oven-temp">24°C</div>
+          <div class="seg" id="speedSeg" title="سرعت زمان"><button data-s="1">×۱</button><button data-s="10">×۱۰</button><button data-s="60">×۶۰</button></div></div>
+        <div id="relays" class="relays"></div>
+      </div>
+      <div class="dr-sec">
+        <h3>کنترل</h3>
+        <div class="keys">
+          <div><span>چرخاندن</span><b><kbd>←</kbd><kbd>→</kbd> · چرخ ماوس · کشیدن حلقه</b></div>
+          <div><span>انتخاب / جلو</span><b><kbd>Space</kbd> · کلیک</b></div>
+          <div><span>برگشت</span><b>نگه‌داشتن <kbd>Space</kbd> · نگه‌داشتن کلیک</b></div>
+          <div><span>ضربه (چراغ)</span><b><kbd>K</kbd></b></div>
+          <div><span>موبایل</span><b>انگشت را دور صفحه بچرخانید · ضربه = انتخاب · نگه‌داشتن = برگشت</b></div>
+        </div>
+      </div>
+      <div class="dr-sec dr-row">
+        <div id="curNode" class="cur-node"></div>
+        <button id="btnKnock" class="sm">ضربه</button>
+        <button id="btnRestart" class="sm">از اول</button>
+      </div>
+    </aside>
+  </section>
+
+  <section id="flowPane">
+    <div class="flow-toolbar">
+      <select id="newType"></select><button id="btnAddNode">+ صفحه</button>
+      <button id="btnFit">نمایش کل</button>
+      <span class="muted">فلو از راست به چپ · راهنما در پنل کناری</span>
+    </div>
+    <div class="flow-body">
+      <div id="graph"><div id="graphWorld"><svg id="graphEdges" width="6000" height="4000"></svg><div id="graphNodes"></div></div></div>
+      <aside id="inspector"></aside>
+    </div>
+  </section>
+
+  <section id="assetsPane" class="pane"></section>
+  <section id="dataPane" class="pane"></section>
+</main>
+
+<div id="appToast"></div>
+
+<script src="js/util.js"></script>
+<script src="js/icons.js"></script>
+<script src="js/project.js"></script>
+<script src="project-data.js" onerror="void 0"></script>
+<script src="js/engine.js"></script>
+<script src="js/screens.js"></script>
+<script src="js/knob.js"></script>
+<script src="js/editor.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
