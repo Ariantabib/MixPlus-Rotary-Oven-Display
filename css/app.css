@@ -196,14 +196,27 @@ body:not(.tab-sim) .panel-logo { display: none; }
   background: radial-gradient(circle, rgba(120, 170, 175, .15), rgba(120, 170, 175, .05) 45%, transparent 70%); } /* soft light behind the picture */
 #display.light .dial-track::before { display: none; }
 .di { position: absolute; left: 50%; top: 50%; width: 244px; height: 244px; transition: transform .38s cubic-bezier(.25, 1.1, .35, 1), opacity .3s; }
-.di img { width: 100%; height: 100%; display: block; }
-.di img[src^="data:image/svg"] { transform: scale(1.12); } /* line icons have wide empty margins */
+/* Picture with a turning fan: still layer + blades. They turn the way their rounded edges point (anticlockwise). */
+.fanpic { position: relative; display: block; }
+.fanpic img { width: 100%; height: 100%; display: block; }
+.fanpic .blades { position: absolute; animation: fan 1.5s linear infinite; will-change: rotate; }
+.di:not(.on) .blades, .scr-running:not(.fan-on) .blades { animation-play-state: paused; }
+@keyframes fan { to { rotate: -360deg; } }
+.di > * { width: 100%; height: 100%; display: block; }
+.di > [src^="data:image/svg"], .di > .fanpic:has([src^="data:image/svg"]) { transform: scale(1.12); } /* line icons have wide empty margins */
 .dial-track { transition: transform .3s; }
-.di.on img { transition: scale .3s; }
+.di.on > * { transition: scale .3s; }
 .no-sub .dial-track { transform: translateY(15px); }
-.no-sub .di.on img { scale: 1.07; }
+.no-sub .di.on > * { scale: 1.07; }
 .dial-sub { position: absolute; top: 353px; left: 92px; right: 92px; text-align: center; font-size: 15px; color: var(--d-muted); line-height: 1.55; unicode-bidi: plaintext; }
 .dial-count { position: absolute; top: 404px; left: 0; right: 0; text-align: center; font-size: 12px; color: var(--d-faint); letter-spacing: 1px; }
+.lay-carousel.has-himg .m-title { top: 38px; font-size: 18px; font-weight: 600; }
+.lay-carousel.has-himg .dial-himg { position: absolute; left: 50%; top: 66px; width: 194px; height: 194px; transform: translateX(-50%); }
+.lay-carousel.has-himg .dial-label { top: 262px; left: 70px; right: 70px; font-size: 25px; }
+.lay-carousel.has-himg .dial-track { top: 305px; height: 84px; transform: none; }
+.lay-carousel.has-himg .dial-track::before { top: -145px; }
+.lay-carousel.has-himg .di { width: 84px; height: 84px; }
+.lay-carousel.has-himg .di.on > * { scale: 1; }
 .dial-label.swap, .dial-sub.swap { animation: swap .3s ease-out; }
 @keyframes swap { from { opacity: 0; transform: translateY(5px); } }
 
@@ -283,7 +296,8 @@ body:not(.tab-sim) .panel-logo { display: none; }
 .scr-running.spin .rr-val { stroke-dasharray: 240 1400 !important; }
 .scr-running.spin .rr-dot { display: none; }
 @keyframes spin { to { transform: rotate(360deg); } }
-.run-mode { position: absolute; left: 50%; top: 30px; width: 96px; height: 96px; transform: translateX(-50%); }
+.run-mode { position: absolute; left: calc(50% - 48px); top: 30px; width: 96px; height: 96px; }
+.run-mode > * { width: 100%; height: 100%; display: block; }
 .run-title { position: absolute; top: 131px; left: 80px; right: 80px; text-align: center; font-size: 19px; font-weight: 600; color: var(--d-fg); }
 .run-big { position: absolute; top: 168px; left: 0; right: 0; text-align: center; font-size: 108px; font-weight: 200; direction: ltr; line-height: 1; }
 .run-big span { font-size: 44px; color: var(--d-muted); }
@@ -291,6 +305,9 @@ body:not(.tab-sim) .panel-logo { display: none; }
 .run-sub { position: absolute; top: 290px; left: 60px; right: 60px; text-align: center; font-size: 16px; color: var(--d-muted); }
 .run-elems i { position: absolute; transform: translate(-50%, -50%); font-style: normal; font-size: 12.5px; color: var(--d-faint); display: flex; flex-direction: column; align-items: center; gap: 3px; white-space: nowrap; transition: color .3s; }
 .run-elems i::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: currentColor; transition: all .3s; }
+#display .run-elems i:has(.mini-fan)::before { display: none; }
+.mini-fan { width: 17px; height: 17px; margin: -5px 0 -4px; overflow: visible; }
+.run-elems i.on .mini-fan { animation: fan 1.1s linear infinite; }
 .run-elems i.on.heat { color: var(--d-heat); }
 .run-elems i.on.heat::before { box-shadow: 0 0 10px var(--d-heat); }
 .run-elems i.on.air { color: var(--d-acc2); }
@@ -298,7 +315,7 @@ body:not(.tab-sim) .panel-logo { display: none; }
 .run-elems i.on.lamp::before { box-shadow: 0 0 10px #f2c94c; }
 
 /* confirm */
-.cf-img { position: absolute; left: 50%; top: 72px; width: 70px; height: 70px; transform: translateX(-50%); }
+.cf-img { position: absolute; left: 50%; top: 40px; width: 116px; height: 116px; transform: translateX(-50%); }
 .cf-text { position: absolute; top: 162px; left: 70px; right: 70px; text-align: center; font-size: 28px; font-weight: 600; line-height: 1.45; }
 .cf-btns { position: absolute; top: 274px; left: 50%; transform: translateX(-50%); display: flex; gap: 14px; }
 .cf-b { width: 128px; height: 56px; border-radius: 28px; display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 600; color: var(--d-muted); box-shadow: inset 0 0 0 1.5px var(--d-faint); transition: all .22s cubic-bezier(.3, 1.4, .5, 1); }

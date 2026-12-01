@@ -45,7 +45,8 @@ python image-kit/make_images.py
 - **فقط حالت تیره:** عکس‌های جدید و نهایی روی نمایشگر فقط در حالت تیره دیده می‌شوند. حالت روشن همان آیکون‌های قبلی را نشان می‌دهد. رینگ ولوم و آیکون مرورگر به این حالت‌ها ربطی ندارند.
 - **اولویت:** اگر قبلاً عکسی را از تب «تصاویر» گذاشته‌اید، همان نشان داده می‌شود. برای دیدن عکس پوشه‌ی `new`، در آن تب «بازگشت به دمو» را بزنید.
 - **لوگو:** پرامت ندارد، چون لوگوی واقعی برند شماست و هوش مصنوعی ممکن است شکل و نوشته‌اش را خراب کند. نسخه‌های PNG و JPG آن در `current` هست.
-- **تصویر `chef`:** برای صفحه‌ی پایان پخت تعریف شده، ولی قالب چرخشیِ این صفحه «تصویر بالای صفحه» را نشان نمی‌دهد. پس فعلاً عوض کردنش روی نمایشگر دیده نمی‌شود.
+- **فن چرخان:** چهار حالتی که فن دارند (`mode_fan`، `mode_pizza`، `mode_grillfan` و `mode_defrost`) به دو لایه تقسیم می‌شوند: `…_base` (بدون پره) و `…_blades` (فقط پره‌ها). برنامه فقط لایه‌ی پره‌ها را می‌چرخاند. اگر عکس یکی از این‌ها را عوض کردید، شعاع‌های `FAN` در `make_images.py` را هم بررسی کنید.
+- **چراغ روشن و خاموش:** این دو عکس PNG شفاف در `originals` هستند. ابزار، چراغ خاموش را خودکار و دقیق روی چراغ روشن تنظیم می‌کند. فایل‌های `cutout` خروجی‌اند و هر بار از نو ساخته می‌شوند. برای ویرایش، PNG شفاف و 1024×1024 را در `originals` (یا `new`) بگذارید، نه در `cutout`.
 - **`home_cook` و `mode_conv`:** شکل فعلی‌شان یکی است. در پرامت‌ها عمداً جدا شده‌اند: «پخت دستی» یک فر کامل با ولوم است و «پخت معمولی» آیکون فنیِ المنت‌ها.
 - **گرافیک‌های متحرک:** ۵ تصویر `live_…` در `current` فقط نمونه‌اند و پرامت ندارند: ثانیه‌شمار ساعت، نشانگر جای منو، کمان دما، کمان زمان و حلقه‌ی پخت. این‌ها لحظه‌به‌لحظه با عدد و چرخش ولوم تغییر می‌کنند و یک عکس ثابت نمی‌تواند جایشان را بگیرد. حلقه‌ی نگه‌داشتن ولوم، سایه‌ها و براقیِ شیشه هم جلوه‌های کدی‌اند و تصویر نمونه ندارند.
 
@@ -54,13 +55,13 @@ python image-kit/make_images.py
 
 **منوی خانه:** [✅ پخت دستی](#p-home-cook) · [✅ دستور پخت](#p-home-recipes) · [✅ کاربردی](#p-home-practical) · [✅ چراغ فر: خاموش](#p-home-lamp-off) · [✅ چراغ فر: روشن](#p-home-lamp-on) · [✅ تنظیمات](#p-home-settings) · [✅ ادامه پخت](#p-home-resume)
 
-**حالت‌های پخت:** [پخت معمولی (المنت بالا + پایین)](#p-mode-conv) · [هوای داغ (حلقوی + فن)](#p-mode-fan) · [پیتزا (پایین + حلقوی + فن)](#p-mode-pizza) · [گریل](#p-mode-grill) · [گریل با فن](#p-mode-grillfan) · [سیخ گردان (گریل + سیخ)](#p-mode-spit) · [المنت پایین](#p-mode-bottom) · [المنت بالا](#p-mode-top) · [یخ‌زدایی (فقط فن)](#p-mode-defrost)
+**حالت‌های پخت:** [✅ پخت معمولی (المنت بالا + پایین)](#p-mode-conv) · [✅ هوای داغ (حلقوی + فن)](#p-mode-fan) · [✅ پیتزا (پایین + حلقوی + فن)](#p-mode-pizza) · [✅ گریل](#p-mode-grill) · [✅ گریل با فن](#p-mode-grillfan) · [✅ سیخ گردان (گریل + سیخ)](#p-mode-spit) · [✅ المنت پایین](#p-mode-bottom) · [✅ المنت بالا](#p-mode-top) · [✅ یخ‌زدایی (فقط فن)](#p-mode-defrost)
 
 **غذاها (دستور پخت):** [✅ پیتزا](#p-rec-pizza) · [✅ کیک](#p-rec-cake) · [✅ مرغ بریان](#p-rec-chicken) · [✅ نان](#p-rec-bread) · [✅ کوکی](#p-rec-cookie) · [✅ ماهی](#p-rec-fish) · [✅ لازانیا](#p-rec-lasagna) · [✅ سبزیجات کبابی](#p-rec-veg)
 
-**کاربردی:** [✅ یخ‌زدایی](#p-pr-defrost) · [✅ گرم نگه‌داشتن](#p-pr-keepwarm) · [✅ ورآوردن خمیر](#p-pr-dough) · [برنامه‌های من](#p-pr-saved)
+**کاربردی:** [✅ یخ‌زدایی](#p-pr-defrost) · [✅ گرم نگه‌داشتن](#p-pr-keepwarm) · [✅ ورآوردن خمیر](#p-pr-dough) · [✅ برنامه‌های من](#p-pr-saved)
 
-**حین پخت و پایان پخت:** [دما](#p-ic-temp) · [زمان پخت](#p-ic-time) · [توقف پخت](#p-ic-stop) · [هشدار](#p-warn) · [۵ دقیقه بیشتر](#p-ic-plus) · [ذخیره در برنامه‌های من](#p-ic-save) · [بازگشت به خانه](#p-ic-home) · [سرپوش غذا (نوش جان!)](#p-chef)
+**حین پخت و پایان پخت:** [✅ دما](#p-ic-temp) · [✅ زمان پخت](#p-ic-time) · [✅ توقف پخت](#p-ic-stop) · [✅ هشدار](#p-warn) · [✅ ۵ دقیقه بیشتر](#p-ic-plus) · [✅ ذخیره در برنامه‌های من](#p-ic-save) · [✅ بازگشت به خانه](#p-ic-home) · [✅ سرپوش غذا (نوش جان!)](#p-chef)
 
 **آیکون‌های ریز: تنظیمات و فهرست‌ها:** [زبان](#p-set-lang) · [ساعت](#p-set-clock) · [تاریخ](#p-set-date) · [حساسیت ضربه](#p-set-knock) · [ظاهر صفحه](#p-set-theme) · [حالت تیره](#p-ic-moon) · [حالت روشن](#p-ic-sun) · [شروع فوری](#p-ic-play) · [شروع با تأخیر](#p-ic-delay)
 
@@ -83,7 +84,7 @@ python image-kit/make_images.py
 <img src="current/png/home_cook.png" width="140" alt="home_cook">
 
 - **نام فایل:** `home_cook.png` (یا `home_cook.jpg`)
-- **محل نمایش:** منوی خانه، وسط صفحه، ۱۸۴ پیکسل
+- **محل نمایش:** منوی خانه، وسط صفحه، ۲۴۴ پیکسل
 
 ```text
 Create one premium 3D interface icon: a built-in oven, meaning "manual cooking".
@@ -134,7 +135,7 @@ Any text, letters, numbers, logos, brand marks, watermark or signature; hands, p
 <img src="current/png/home_recipes.png" width="140" alt="home_recipes">
 
 - **نام فایل:** `home_recipes.png` (یا `home_recipes.jpg`)
-- **محل نمایش:** منوی خانه، وسط صفحه، ۱۸۴ پیکسل
+- **محل نمایش:** منوی خانه، وسط صفحه، ۲۴۴ پیکسل
 
 ```text
 Create one premium 3D interface icon: a chef's hat, meaning "recipes".
@@ -182,7 +183,7 @@ Any text, letters, numbers, logos, brand marks, watermark or signature; hands, p
 <img src="current/png/home_practical.png" width="140" alt="home_practical">
 
 - **نام فایل:** `home_practical.png` (یا `home_practical.jpg`)
-- **محل نمایش:** منوی خانه، وسط صفحه، ۱۸۴ پیکسل
+- **محل نمایش:** منوی خانه، وسط صفحه، ۲۴۴ پیکسل
 
 ```text
 Create one premium 3D interface icon: four rounded tiles, meaning "practical functions".
@@ -230,7 +231,7 @@ Any text, letters, numbers, logos, brand marks, watermark or signature; hands, p
 <img src="current/png/home_lamp_off.png" width="140" alt="home_lamp_off">
 
 - **نام فایل:** `home_lamp_off.png` (یا `home_lamp_off.jpg`)
-- **محل نمایش:** منوی خانه و منوی حین پخت، وقتی چراغ خاموش است، ۱۸۴ پیکسل
+- **محل نمایش:** منوی خانه و منوی حین پخت، وقتی چراغ خاموش است، ۲۴۴ پیکسل
 
 ```text
 Create one premium 3D interface icon: a switched-off light bulb, meaning "oven light is off".
@@ -278,7 +279,7 @@ Any text, letters, numbers, logos, brand marks, watermark or signature; hands, p
 <img src="current/png/home_lamp_on.png" width="140" alt="home_lamp_on">
 
 - **نام فایل:** `home_lamp_on.png` (یا `home_lamp_on.jpg`)
-- **محل نمایش:** منوی خانه و منوی حین پخت، وقتی چراغ روشن است، ۱۸۴ پیکسل. **بعد از `home_lamp_off` بسازید و آن عکس را ضمیمه کنید**
+- **محل نمایش:** منوی خانه و منوی حین پخت، وقتی چراغ روشن است، ۲۴۴ پیکسل. **بعد از `home_lamp_off` بسازید و آن عکس را ضمیمه کنید**
 
 ```text
 Create one premium 3D interface icon: a glowing light bulb, meaning "oven light is on".
@@ -327,7 +328,7 @@ Any text, letters, numbers, logos, brand marks, watermark or signature; hands, p
 <img src="current/png/home_settings.png" width="140" alt="home_settings">
 
 - **نام فایل:** `home_settings.png` (یا `home_settings.jpg`)
-- **محل نمایش:** منوی خانه، وسط صفحه، ۱۸۴ پیکسل
+- **محل نمایش:** منوی خانه، وسط صفحه، ۲۴۴ پیکسل
 
 ```text
 Create one premium 3D interface icon: a gear, meaning "settings".
@@ -374,7 +375,7 @@ Any text, letters, numbers, logos, brand marks, watermark or signature; hands, p
 <img src="current/png/home_resume.png" width="140" alt="home_resume">
 
 - **نام فایل:** `home_resume.png` (یا `home_resume.jpg`)
-- **محل نمایش:** منوی خانه، فقط وقتی پخت در جریان است، ۱۸۴ پیکسل
+- **محل نمایش:** منوی خانه، فقط وقتی پخت در جریان است، ۲۴۴ پیکسل
 
 ```text
 Create one premium 3D interface icon: a play symbol inside a glowing ring, meaning "back to the cooking in progress".
@@ -427,7 +428,7 @@ Any text, letters, numbers, logos, brand marks, watermark or signature; hands, p
 <img src="current/png/mode_conv.png" width="140" alt="mode_conv">
 
 - **نام فایل:** `mode_conv.png` (یا `mode_conv.jpg`)
-- **محل نمایش:** فهرست حالت‌های پخت (۱۸۴ پیکسل)، خلاصه (۸۴)، حین پخت (۵۸). **این را اول بسازید**
+- **محل نمایش:** فهرست حالت‌های پخت (۲۴۴ پیکسل)، خلاصه (۱۰۶)، حین پخت (۹۶). **این را اول بسازید**
 
 ```text
 Create one oven cooking-mode icon: conventional heat (top and bottom heat).
@@ -481,7 +482,7 @@ Any text, letters, numbers, logos, brand marks, watermark or signature; hands, p
 <img src="current/png/mode_fan.png" width="140" alt="mode_fan">
 
 - **نام فایل:** `mode_fan.png` (یا `mode_fan.jpg`)
-- **محل نمایش:** فهرست حالت‌های پخت (۱۸۴ پیکسل)، خلاصه (۸۴)، حین پخت (۵۸)
+- **محل نمایش:** فهرست حالت‌های پخت (۲۴۴ پیکسل)، خلاصه (۱۰۶)، حین پخت (۹۶)
 
 ```text
 Create one oven cooking-mode icon: hot air (ring element with convection fan).
@@ -535,7 +536,7 @@ Any text, letters, numbers, logos, brand marks, watermark or signature; hands, p
 <img src="current/png/mode_pizza.png" width="140" alt="mode_pizza">
 
 - **نام فایل:** `mode_pizza.png` (یا `mode_pizza.jpg`)
-- **محل نمایش:** فهرست حالت‌های پخت (۱۸۴ پیکسل)، خلاصه (۸۴)، حین پخت (۵۸)
+- **محل نمایش:** فهرست حالت‌های پخت (۲۴۴ پیکسل)، خلاصه (۱۰۶)، حین پخت (۹۶)
 
 ```text
 Create one oven cooking-mode icon: pizza mode (bottom heat, ring element and convection fan).
@@ -589,7 +590,7 @@ Any text, letters, numbers, logos, brand marks, watermark or signature; hands, p
 <img src="current/png/mode_grill.png" width="140" alt="mode_grill">
 
 - **نام فایل:** `mode_grill.png` (یا `mode_grill.jpg`)
-- **محل نمایش:** فهرست حالت‌های پخت (۱۸۴ پیکسل)، خلاصه (۸۴)، حین پخت (۵۸)
+- **محل نمایش:** فهرست حالت‌های پخت (۲۴۴ پیکسل)، خلاصه (۱۰۶)، حین پخت (۹۶)
 
 ```text
 Create one oven cooking-mode icon: grill.
@@ -643,7 +644,7 @@ Any text, letters, numbers, logos, brand marks, watermark or signature; hands, p
 <img src="current/png/mode_grillfan.png" width="140" alt="mode_grillfan">
 
 - **نام فایل:** `mode_grillfan.png` (یا `mode_grillfan.jpg`)
-- **محل نمایش:** فهرست حالت‌های پخت (۱۸۴ پیکسل)، خلاصه (۸۴)، حین پخت (۵۸)
+- **محل نمایش:** فهرست حالت‌های پخت (۲۴۴ پیکسل)، خلاصه (۱۰۶)، حین پخت (۹۶)
 
 ```text
 Create one oven cooking-mode icon: fan grill (grill with convection fan).
@@ -697,7 +698,7 @@ Any text, letters, numbers, logos, brand marks, watermark or signature; hands, p
 <img src="current/png/mode_spit.png" width="140" alt="mode_spit">
 
 - **نام فایل:** `mode_spit.png` (یا `mode_spit.jpg`)
-- **محل نمایش:** فهرست حالت‌های پخت (۱۸۴ پیکسل)، خلاصه (۸۴)، حین پخت (۵۸)
+- **محل نمایش:** فهرست حالت‌های پخت (۲۴۴ پیکسل)، خلاصه (۱۰۶)، حین پخت (۹۶)
 
 ```text
 Create one oven cooking-mode icon: rotisserie (grill with rotating spit).
@@ -753,7 +754,7 @@ Any text, letters, numbers, logos, brand marks, watermark or signature; hands, p
 <img src="current/png/mode_bottom.png" width="140" alt="mode_bottom">
 
 - **نام فایل:** `mode_bottom.png` (یا `mode_bottom.jpg`)
-- **محل نمایش:** فهرست حالت‌های پخت (۱۸۴ پیکسل)، خلاصه (۸۴)، حین پخت (۵۸)
+- **محل نمایش:** فهرست حالت‌های پخت (۲۴۴ پیکسل)، خلاصه (۱۰۶)، حین پخت (۹۶)
 
 ```text
 Create one oven cooking-mode icon: bottom heat only.
@@ -807,7 +808,7 @@ Any text, letters, numbers, logos, brand marks, watermark or signature; hands, p
 <img src="current/png/mode_top.png" width="140" alt="mode_top">
 
 - **نام فایل:** `mode_top.png` (یا `mode_top.jpg`)
-- **محل نمایش:** فهرست حالت‌های پخت (۱۸۴ پیکسل)، خلاصه (۸۴)، حین پخت (۵۸)
+- **محل نمایش:** فهرست حالت‌های پخت (۲۴۴ پیکسل)، خلاصه (۱۰۶)، حین پخت (۹۶)
 
 ```text
 Create one oven cooking-mode icon: top heat only.
@@ -861,7 +862,7 @@ Any text, letters, numbers, logos, brand marks, watermark or signature; hands, p
 <img src="current/png/mode_defrost.png" width="140" alt="mode_defrost">
 
 - **نام فایل:** `mode_defrost.png` (یا `mode_defrost.jpg`)
-- **محل نمایش:** فهرست حالت‌های پخت (۱۸۴ پیکسل)، خلاصه (۸۴)، حین پخت (۵۸)
+- **محل نمایش:** فهرست حالت‌های پخت (۲۴۴ پیکسل)، خلاصه (۱۰۶)، حین پخت (۹۶)
 
 ```text
 Create one oven cooking-mode icon: defrost (fan only, no heat).
@@ -921,7 +922,7 @@ Any text, letters, numbers, logos, brand marks, watermark or signature; hands, p
 <img src="current/png/rec_pizza.png" width="140" alt="rec_pizza">
 
 - **نام فایل:** `rec_pizza.png` (یا `rec_pizza.jpg`)
-- **محل نمایش:** دستور پخت (۱۸۴ پیکسل)، خلاصه (۸۴)، حین پخت (۵۸)
+- **محل نمایش:** دستور پخت (۲۴۴ پیکسل)، خلاصه (۱۰۶)، حین پخت (۹۶)
 
 ```text
 Create one ultra-realistic studio food photograph: a whole freshly baked pizza.
@@ -968,7 +969,7 @@ Any text, letters, numbers, logos, brand marks, watermark or signature; hands, p
 <img src="current/png/rec_cake.png" width="140" alt="rec_cake">
 
 - **نام فایل:** `rec_cake.png` (یا `rec_cake.jpg`)
-- **محل نمایش:** دستور پخت (۱۸۴ پیکسل)، خلاصه (۸۴)، حین پخت (۵۸)
+- **محل نمایش:** دستور پخت (۲۴۴ پیکسل)، خلاصه (۱۰۶)، حین پخت (۹۶)
 
 ```text
 Create one ultra-realistic studio food photograph: a small chocolate layer cake with cream and a cherry.
@@ -1017,7 +1018,7 @@ Any text, letters, numbers, logos, brand marks, watermark or signature; hands, p
 <img src="current/png/rec_chicken.png" width="140" alt="rec_chicken">
 
 - **نام فایل:** `rec_chicken.png` (یا `rec_chicken.jpg`)
-- **محل نمایش:** دستور پخت (۱۸۴ پیکسل)، خلاصه (۸۴)، حین پخت (۵۸)
+- **محل نمایش:** دستور پخت (۲۴۴ پیکسل)، خلاصه (۱۰۶)، حین پخت (۹۶)
 
 ```text
 Create one ultra-realistic studio food photograph: a whole roast chicken.
@@ -1063,7 +1064,7 @@ Any text, letters, numbers, logos, brand marks, watermark or signature; hands, p
 <img src="current/png/rec_bread.png" width="140" alt="rec_bread">
 
 - **نام فایل:** `rec_bread.png` (یا `rec_bread.jpg`)
-- **محل نمایش:** دستور پخت (۱۸۴ پیکسل)، خلاصه (۸۴)، حین پخت (۵۸)
+- **محل نمایش:** دستور پخت (۲۴۴ پیکسل)، خلاصه (۱۰۶)، حین پخت (۹۶)
 
 ```text
 Create one ultra-realistic studio food photograph: a rustic artisan loaf of bread.
@@ -1110,7 +1111,7 @@ Any text, letters, numbers, logos, brand marks, watermark or signature; hands, p
 <img src="current/png/rec_cookie.png" width="140" alt="rec_cookie">
 
 - **نام فایل:** `rec_cookie.png` (یا `rec_cookie.jpg`)
-- **محل نمایش:** دستور پخت (۱۸۴ پیکسل)، خلاصه (۸۴)، حین پخت (۵۸)
+- **محل نمایش:** دستور پخت (۲۴۴ پیکسل)، خلاصه (۱۰۶)، حین پخت (۹۶)
 
 ```text
 Create one ultra-realistic studio food photograph: a single large chocolate chip cookie.
@@ -1157,7 +1158,7 @@ Any text, letters, numbers, logos, brand marks, watermark or signature; hands, p
 <img src="current/png/rec_fish.png" width="140" alt="rec_fish">
 
 - **نام فایل:** `rec_fish.png` (یا `rec_fish.jpg`)
-- **محل نمایش:** دستور پخت (۱۸۴ پیکسل)، خلاصه (۸۴)، حین پخت (۵۸)
+- **محل نمایش:** دستور پخت (۲۴۴ پیکسل)، خلاصه (۱۰۶)، حین پخت (۹۶)
 
 ```text
 Create one ultra-realistic studio food photograph: a whole oven-roasted fish with lemon.
@@ -1204,7 +1205,7 @@ Any text, letters, numbers, logos, brand marks, watermark or signature; hands, p
 <img src="current/png/rec_lasagna.png" width="140" alt="rec_lasagna">
 
 - **نام فایل:** `rec_lasagna.png` (یا `rec_lasagna.jpg`)
-- **محل نمایش:** دستور پخت (۱۸۴ پیکسل)، خلاصه (۸۴)، حین پخت (۵۸)
+- **محل نمایش:** دستور پخت (۲۴۴ پیکسل)، خلاصه (۱۰۶)، حین پخت (۹۶)
 
 ```text
 Create one ultra-realistic studio food photograph: a thick square portion of lasagna.
@@ -1251,7 +1252,7 @@ Any text, letters, numbers, logos, brand marks, watermark or signature; hands, p
 <img src="current/png/rec_veg.png" width="140" alt="rec_veg">
 
 - **نام فایل:** `rec_veg.png` (یا `rec_veg.jpg`)
-- **محل نمایش:** دستور پخت (۱۸۴ پیکسل)، خلاصه (۸۴)، حین پخت (۵۸)
+- **محل نمایش:** دستور پخت (۲۴۴ پیکسل)، خلاصه (۱۰۶)، حین پخت (۹۶)
 
 ```text
 Create one ultra-realistic studio food photograph: a compact arrangement of roasted vegetables.
@@ -1304,7 +1305,7 @@ Any text, letters, numbers, logos, brand marks, watermark or signature; hands, p
 <img src="current/png/pr_defrost.png" width="140" alt="pr_defrost">
 
 - **نام فایل:** `pr_defrost.png` (یا `pr_defrost.jpg`)
-- **محل نمایش:** منوی کاربردی (۱۸۴ پیکسل)، خلاصه (۸۴)، حین پخت (۵۸)
+- **محل نمایش:** منوی کاربردی (۲۴۴ پیکسل)، خلاصه (۱۰۶)، حین پخت (۹۶)
 
 ```text
 Create one premium 3D interface icon: a snowflake with a melting water drop, meaning "defrost".
@@ -1352,7 +1353,7 @@ Any text, letters, numbers, logos, brand marks, watermark or signature; hands, p
 <img src="current/png/pr_keepwarm.png" width="140" alt="pr_keepwarm">
 
 - **نام فایل:** `pr_keepwarm.png` (یا `pr_keepwarm.jpg`)
-- **محل نمایش:** منوی کاربردی (۱۸۴ پیکسل)، خلاصه (۸۴)، حین پخت (۵۸)
+- **محل نمایش:** منوی کاربردی (۲۴۴ پیکسل)، خلاصه (۱۰۶)، حین پخت (۹۶)
 
 ```text
 Create one premium 3D interface icon: a warm bowl with rising heat, meaning "keep warm".
@@ -1400,7 +1401,7 @@ Any text, letters, numbers, logos, brand marks, watermark or signature; hands, p
 <img src="current/png/pr_dough.png" width="140" alt="pr_dough">
 
 - **نام فایل:** `pr_dough.png` (یا `pr_dough.jpg`)
-- **محل نمایش:** منوی کاربردی (۱۸۴ پیکسل)، خلاصه (۸۴)، حین پخت (۵۸)
+- **محل نمایش:** منوی کاربردی (۲۴۴ پیکسل)، خلاصه (۱۰۶)، حین پخت (۹۶)
 
 ```text
 Create one premium 3D interface icon: dough rising in a bowl, meaning "dough proofing".
@@ -1447,7 +1448,7 @@ Any text, letters, numbers, logos, brand marks, watermark or signature; hands, p
 <img src="current/png/pr_saved.png" width="140" alt="pr_saved">
 
 - **نام فایل:** `pr_saved.png` (یا `pr_saved.jpg`)
-- **محل نمایش:** منوی کاربردی، ۱۸۴ پیکسل
+- **محل نمایش:** منوی کاربردی، ۲۴۴ پیکسل
 
 ```text
 Create one premium 3D interface icon: a star, meaning "my saved programs".
@@ -1501,7 +1502,7 @@ Any text, letters, numbers, logos, brand marks, watermark or signature; hands, p
 <img src="current/png/ic_temp.png" width="140" alt="ic_temp">
 
 - **نام فایل:** `ic_temp.png` (یا `ic_temp.jpg`)
-- **محل نمایش:** حین پخت «تغییر دما» (۱۸۴ پیکسل) و ردیف «اول پیش‌گرم شود» (۲۸)
+- **محل نمایش:** حین پخت «تغییر دما» (۲۴۴ پیکسل) و ردیف «اول پیش‌گرم شود» (۲۸)
 
 ```text
 Create one premium 3D interface icon: a thermometer, meaning "temperature".
@@ -1548,7 +1549,7 @@ Any text, letters, numbers, logos, brand marks, watermark or signature; hands, p
 <img src="current/png/ic_time.png" width="140" alt="ic_time">
 
 - **نام فایل:** `ic_time.png` (یا `ic_time.jpg`)
-- **محل نمایش:** حین پخت «تغییر زمان»، ۱۸۴ پیکسل
+- **محل نمایش:** حین پخت «تغییر زمان»، ۲۴۴ پیکسل
 
 ```text
 Create one premium 3D interface icon: a stopwatch, meaning "cooking time".
@@ -1597,7 +1598,7 @@ Any text, letters, numbers, logos, brand marks, watermark or signature; hands, p
 <img src="current/png/ic_stop.png" width="140" alt="ic_stop">
 
 - **نام فایل:** `ic_stop.png` (یا `ic_stop.jpg`)
-- **محل نمایش:** حین پخت «توقف پخت»، ۱۸۴ پیکسل
+- **محل نمایش:** حین پخت «توقف پخت»، ۲۴۴ پیکسل
 
 ```text
 Create one premium 3D interface icon: a stop symbol, meaning "stop cooking".
@@ -1644,7 +1645,7 @@ Any text, letters, numbers, logos, brand marks, watermark or signature; hands, p
 <img src="current/png/warn.png" width="140" alt="warn">
 
 - **نام فایل:** `warn.png` (یا `warn.jpg`)
-- **محل نمایش:** صفحه‌ی «پخت متوقف شود؟»، ۷۰ پیکسل
+- **محل نمایش:** صفحه‌ی «پخت متوقف شود؟»، ۱۱۶ پیکسل
 
 ```text
 Create one premium 3D interface icon: a warning triangle with an exclamation mark.
@@ -1691,7 +1692,7 @@ Any text, letters, numbers, logos, brand marks, watermark or signature; hands, p
 <img src="current/png/ic_plus.png" width="140" alt="ic_plus">
 
 - **نام فایل:** `ic_plus.png` (یا `ic_plus.jpg`)
-- **محل نمایش:** پایان پخت، ۱۸۴ پیکسل
+- **محل نمایش:** پایان پخت، ۸۴ پیکسل
 
 ```text
 Create one premium 3D interface icon: a plus sign inside a ring, meaning "add 5 more minutes".
@@ -1738,7 +1739,7 @@ Any text, letters, numbers, logos, brand marks, watermark or signature; hands, p
 <img src="current/png/ic_save.png" width="140" alt="ic_save">
 
 - **نام فایل:** `ic_save.png` (یا `ic_save.jpg`)
-- **محل نمایش:** پایان پخت، ۱۸۴ پیکسل
+- **محل نمایش:** پایان پخت، ۸۴ پیکسل
 
 ```text
 Create one premium 3D interface icon: a bookmark, meaning "save to my programs".
@@ -1786,7 +1787,7 @@ Any text, letters, numbers, logos, brand marks, watermark or signature; hands, p
 <img src="current/png/ic_home.png" width="140" alt="ic_home">
 
 - **نام فایل:** `ic_home.png` (یا `ic_home.jpg`)
-- **محل نمایش:** پایان پخت، ۱۸۴ پیکسل
+- **محل نمایش:** پایان پخت، ۸۴ پیکسل
 
 ```text
 Create one premium 3D interface icon: a house, meaning "back to the home screen".
@@ -1834,7 +1835,7 @@ Any text, letters, numbers, logos, brand marks, watermark or signature; hands, p
 <img src="current/png/chef.png" width="140" alt="chef">
 
 - **نام فایل:** `chef.png` (یا `chef.jpg`)
-- **محل نمایش:** صفحه‌ی پایان پخت. **فعلاً روی نمایشگر دیده نمی‌شود** (توضیح در «نکته‌ها»)
+- **محل نمایش:** صفحه‌ی پایان پخت (نوش جان!)، ۱۹۴ پیکسل
 
 ```text
 Create one premium 3D interface icon: a serving cloche with rising heat, meaning "your food is ready, enjoy".

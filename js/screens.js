@@ -14,6 +14,15 @@
     return d;
   };
   const img = (key, cls) => `<img class="${cls || ''}" src="${A.asset(key)}" alt="" draggable="false" decoding="sync">`;
+  /* Same as img(), but when the fan is on in this picture its blades are a separate layer that turns (CSS: .blades). */
+  const pic = (key, cls) => {
+    const f = A.fanOf(key);
+    if (!f) return img(key, cls);
+    return `<span class="fanpic ${cls || ''}"><img src="${f.base}" alt="" draggable="false" decoding="sync"><img class="blades" src="${f.blades}" alt="" draggable="false" decoding="sync"
+      style="width:${f.size}%;height:${f.size}%;left:${f.x - f.size / 2}%;top:${f.y - f.size / 2}%"></span>`;
+  };
+  const MINI_FAN = '<svg class="mini-fan" viewBox="-12 -12 24 24" fill="currentColor">' +
+    [0, 90, 180, 270].map((a) => `<path d="M0 0C-5 -3 -5.5 -10 -.5 -11.5C3 -12 5 -9.5 4.5 -8C2.5 -6.5 1.5 -4 0 0Z" transform="rotate(${a})"/>`).join('') + '<circle r="2.6"/></svg>';
   /* Long titles (some languages) shrink a little instead of running into the round edge. */
   function fitText(el, size) {
     el.style.fontSize = size + 'px';
@@ -197,11 +206,14 @@
          Neighbours peek from the sides; a teal dot travels the rim like the ring you turn. */
       const RD = 219;
       const step = 360 / n;
-      el.innerHTML = `${header}
+      const himg = p.headerImage ? img(p.headerImage, 'dial-himg') : ''; // big picture on top, smaller items below it
+      if (himg) el.classList.add('has-himg');
+      const gap = himg ? 92 : 178, small = himg ? 0.6 : 0.24;
+      el.innerHTML = `${header}${himg}
         <svg class="rim-svg" viewBox="0 0 466 466"><circle class="rim-track" cx="233" cy="233" r="${RD}"/>
           <circle class="rim-arc" cx="233" cy="233" r="${RD}" style="stroke-dasharray:${((2 * Math.PI * RD) / n).toFixed(1)} ${(2 * Math.PI * RD).toFixed(1)}"/></svg>
         <div class="dial-label"></div>
-        <div class="dial-track">${items.map((it) => `<div class="di">${img(itemIcon(it))}</div>`).join('')}</div>
+        <div class="dial-track">${items.map((it) => `<div class="di">${pic(itemIcon(it))}</div>`).join('')}</div>
         <div class="dial-sub"></div>
         <div class="dial-count"></div>`;
       const dis = A.$$('.di', el), arc = el.querySelector('.rim-arc');
@@ -212,8 +224,8 @@
         dis.forEach((c, i) => {
           let off = (((i - focus) % n) + n) % n;
           if (off > n / 2) off -= n;
-          const x = (rtl ? -1 : 1) * off * 178; // neighbours sit between the big picture and the rim
-          c.style.transform = `translate(-50%,-50%) translateX(${x}px) scale(${off ? 0.24 : 1})`;
+          const x = (rtl ? -1 : 1) * off * gap; // neighbours sit between the big picture and the rim
+          c.style.transform = `translate(-50%,-50%) translateX(${x}px) scale(${off ? small : 1})`;
           c.style.opacity = Math.abs(off) > 1 || (n < 3 && off) ? 0 : off ? 0.22 : 1;
           c.classList.toggle('on', off === 0);
         });
@@ -409,7 +421,7 @@
       return A.esc(A.getPath(ctx, f));
     };
     const lab = { temp: s('temp'), time: s('time'), start: s('startMode'), mode: '' };
-    const el = div('', `${img(sel.image, 'sum-img')}<div class="sum-name">${A.esc(t(sel.name))}</div>
+    const el = div('', `${pic(sel.image, 'sum-img')}<div class="sum-name">${A.esc(t(sel.name))}</div>
       <div class="sum-rows">${rows.slice(0, -1)
         .map((r) => `<div class="sr"><span>${A.esc(t(r.label) || lab[r.field] || r.field)}</span><b>${val(r.field)}</b></div>`).join('')}</div>
       <div class="sum-go">${A.esc(t(p.goLabel) || s('start'))}</div>`);
@@ -436,7 +448,7 @@
         <circle class="rr-track" cx="233" cy="233" r="${RR}"/>
         <circle class="rr-val" cx="233" cy="233" r="${RR}" style="stroke-dasharray:0 ${RC}"/>
         <circle class="rr-dot" cx="233" cy="12" r="7"/></svg>
-      <img class="run-mode" alt=""><div class="run-title"></div><div class="run-big"></div><div class="run-sub"></div><div class="run-elems"></div>`);
+      <div class="run-mode"></div><div class="run-title"></div><div class="run-big"></div><div class="run-sub"></div><div class="run-elems"></div>`);
     const q = (c) => el.querySelector(c);
     const ring = q('.rr-val'), dot = q('.rr-dot'), modeImg = q('.run-mode'), title = q('.run-title'), big = q('.run-big'), sub = q('.run-sub'), elems = q('.run-elems');
     let acc = 1, elemKey = '';
@@ -448,7 +460,7 @@
         return;
       }
       const sel = E.ensureSel();
-      if (!modeImg.getAttribute('src')) modeImg.src = A.asset(sel.image);
+      if (!modeImg.firstChild) modeImg.innerHTML = pic(sel.image);
       let ratio = 0, cls = '';
       const T = Math.round(ctx.ovenTemp);
       title.textContent = t(sel.name);
@@ -478,8 +490,9 @@
 
       // active elements sit on a bottom arc, following the round edge
       const r = E.relays();
+      el.classList.toggle('fan-on', !!r.fan); // the fan in the picture turns only while the real fan runs
       const keys = Object.keys(RELAY_LABEL).filter((k) => (k === 'lamp' ? true : (E.mode(c.mode).relays || []).indexOf(k) >= 0));
-      const key = keys.map((k) => k + r[k]).join();
+      const key = keys.join();
       if (key !== elemKey) {
         elemKey = key;
         const span = 15, R2 = 176;
@@ -487,9 +500,10 @@
           const ang = (90 + (i - (keys.length - 1) / 2) * span * (A.lang() === 'fa' ? -1 : 1)) * Math.PI / 180;
           const x = 233 + R2 * Math.cos(ang), y = 233 + R2 * Math.sin(ang);
           const kind = k === 'fan' || k === 'turnspit' ? 'air' : k === 'lamp' ? 'lamp' : 'heat';
-          return `<i class="${kind}${r[k] ? ' on' : ''}" style="left:${x.toFixed(1)}px;top:${y.toFixed(1)}px">${A.esc(t(RELAY_LABEL[k]))}</i>`;
+          return `<i class="${kind}" style="left:${x.toFixed(1)}px;top:${y.toFixed(1)}px">${k === 'fan' ? MINI_FAN : ''}${A.esc(t(RELAY_LABEL[k]))}</i>`;
         }).join('');
       }
+      keys.forEach((k, i) => elems.children[i].classList.toggle('on', !!r[k])); // only the state changes, so the small fan never jumps
     };
     return {
       el,

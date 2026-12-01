@@ -24,7 +24,8 @@
   }
 
   /* Oven glyph: lights up (orange) exactly the heating elements a mode uses; the fan turns teal. */
-  A.ovenIcon = function (relays) {
+  /* part: 'base' = without the fan blades, 'blades' = only the blades, centred (so they can turn). */
+  A.ovenIcon = function (relays, part) {
     const on = (k) => relays.indexOf(k) >= 0;
     let b = `<defs>${GLOW}</defs><rect x="26" y="26" width="148" height="148" rx="34" fill="none" stroke="${FG}" stroke-width="7"/>`;
     if (on('grill')) b += `<g filter="url(#g)">${zig(56, 50, 150, HEAT, 7)}${zig(69, 50, 150, HEAT2, 4)}</g>`;
@@ -35,8 +36,11 @@
       ? `<circle cx="100" cy="101" r="27" fill="none" stroke="${HEAT}" stroke-width="6" filter="url(#g)"/>`
       : `<circle cx="100" cy="101" r="27" fill="none" stroke="${DM}" stroke-width="4"/>`;
     const fc = on('fan') ? TEAL2 : DM;
-    for (let i = 0; i < 4; i++) b += `<path d="M100 101 Q 116 94 105 82 Z" fill="${fc}" transform="rotate(${i * 90} 100 101)"/>`;
-    b += `<circle cx="100" cy="101" r="4.5" fill="${fc}"/>`;
+    let f = '';
+    for (let i = 0; i < 4; i++) f += `<path d="M100 101 Q 116 94 105 82 Z" fill="${fc}" transform="rotate(${i * 90} 100 101)"/>`;
+    f += `<circle cx="100" cy="101" r="4.5" fill="${fc}"/>`;
+    if (part === 'blades') return svg(`<g transform="translate(0 -1)">${f}</g>`);
+    if (part !== 'base') b += f;
     if (on('turnspit'))
       b += `<g filter="url(#g)">${ln('M42 101 H158', HEAT2, 5)}${ln('M134 92 l11 9 l-11 9', HEAT2, 4)}</g>`;
     return svg(b);
@@ -127,9 +131,10 @@
   const DROP_DIR = 'image-kit/new/';
   const LOCAL = location.protocol === 'file:' || /^(localhost|127\.|\[::1\])/.test(location.host);
   A.pictures = A.pictures || {};
+  A.fans = A.fans || {}; // pictures whose fan can turn: { base, blades, x, y, size } (see make_images.py)
   A.dropIns = {};
   /* Fetch the finished pictures early, so menus never show an empty icon. */
-  A.preloadPictures = () => (A._preload = Object.values(A.pictures).map((u) => { const im = new Image(); im.src = u; return im; }));
+  A.preloadPictures = () => (A._preload = Object.keys(A.pictures).flatMap((k) => (A.fans[k] ? [A.fans[k].base, A.fans[k].blades] : A.pictures[k])).map((u) => { const im = new Image(); im.src = u; return im; }));
   A.loadDropIns = function (keys) {
     if (!LOCAL) return Promise.resolve();
     const fresh = /^(localhost|127\.|\[::1\])/.test(location.host) ? '?v=' + Date.now() : ''; // no stale cache while editing locally
@@ -168,5 +173,15 @@
     if (!v && (/\.(png|jpe?g|svg|webp|gif)$/i.test(key) || key.indexOf('data:') === 0)) return key;
     if (!v) v = svg(`<rect x="30" y="30" width="140" height="140" rx="24" fill="none" stroke="${DM}" stroke-width="6" stroke-dasharray="14 10"/><text x="100" y="112" text-anchor="middle" font-size="22" fill="#8a919c" font-family="Arial">${A.esc(key)}</text>`);
     return light && v.indexOf('data:image/svg') === 0 ? lightify(v) : v;
+  };
+
+  /* The two layers of a picture whose fan is on, or null when the shown picture has no turning fan
+     (other modes, your own pictures, image-kit/new previews). */
+  A.fanOf = function (key) {
+    const src = A.asset(key), m = A.project && A.project.modes.find((x) => 'mode_' + x.id === key);
+    if (!m || (m.relays || []).indexOf('fan') < 0) return null;
+    if (A.fans[key] && src === A.pictures[key]) return A.fans[key];
+    const draw = (part) => (isLight() ? lightify(A.ovenIcon(m.relays, part)) : A.ovenIcon(m.relays, part));
+    return src === draw() ? { base: draw('base'), blades: draw('blades'), x: 50, y: 50.5, size: 100 } : null;
   };
 })();
