@@ -76,12 +76,12 @@
 
   /* ---------- app-level toast ---------- */
   let nt;
-  A.notify = function (msg) {
+  A.notify = function (msg, ms) {
     const el = A.$('#appToast');
     el.textContent = msg;
     el.classList.add('show');
     clearTimeout(nt);
-    nt = setTimeout(() => el.classList.remove('show'), 3200);
+    nt = setTimeout(() => el.classList.remove('show'), ms || 3200);
   };
 
   /* ---------- side panel ---------- */
@@ -129,6 +129,60 @@
     try { localStorage.setItem(STORE + '-tab', tab); } catch (e) {}
   }
 
+  /* ---------- full screen: only the ring ----------
+     Uses the browser's real full screen where it exists (Android, iPad, desktop). iPhone browsers may not allow it:
+     there the ring still fills the whole page. Tapping outside the ring shows the exit button. */
+  const root = document.documentElement;
+  const isFull = () => document.body.classList.contains('full');
+  const fsElement = () => document.fullscreenElement || document.webkitFullscreenElement;
+  let fullUiTimer;
+  function showFullUi() {
+    document.body.classList.add('full-ui');
+    clearTimeout(fullUiTimer);
+    fullUiTimer = setTimeout(() => document.body.classList.remove('full-ui'), 3000);
+  }
+  function exitBrowserFull() {
+    const exit = document.exitFullscreen || document.webkitExitFullscreen;
+    if (fsElement() && exit) Promise.resolve(exit.call(document)).catch(() => {});
+  }
+  function setFull(on) {
+    if (on === isFull()) return;
+    document.body.classList.toggle('full', on);
+    if (on) {
+      if (!document.body.classList.contains('tab-sim')) setTab('sim');
+      document.body.classList.remove('drawer-open');
+      const request = root.requestFullscreen || root.webkitRequestFullscreen;
+      const installed = navigator.standalone || matchMedia('(display-mode: standalone)').matches;
+      const tip = !request && !installed;
+      if (request) {
+        try {
+          Promise.resolve(request.call(root, { navigationUI: 'hide' }))
+            .then(() => { if (!isFull()) exitBrowserFull(); }) // closed again before the browser was ready
+            .catch(() => {}); // refused: the in-page version stays on
+        } catch (e) { /* the in-page version stays on */ }
+      }
+      A.notify('برای خروج، بیرون از رینگ ضربه بزنید' +
+        (tip ? '. برای پنهان شدن نوار مرورگر، در منوی اشتراک‌گذاری «Add to Home Screen» را بزنید و برنامه را از آنجا باز کنید.' : ''), tip ? 8000 : 0);
+      showFullUi();
+    } else {
+      exitBrowserFull();
+      A.$('#appToast').classList.remove('show');
+    }
+    A.knob.resize();
+  }
+  function bindFull() {
+    if (!A.$('#btnFull')) return; // an older cached index.html has no full screen buttons
+    A.$('#btnFull').onclick = () => setFull(true);
+    A.$('#btnExitFull').onclick = () => setFull(false);
+    ['fullscreenchange', 'webkitfullscreenchange'].forEach((ev) =>
+      document.addEventListener(ev, () => { if (!fsElement()) setFull(false); })); // e.g. Android back gesture or Esc
+    A.$('#simPane').addEventListener('pointerdown', (e) => {
+      if (isFull()) { if (A.knob.isOutside(e)) showFullUi(); }
+      else if (innerWidth <= 760 && e.target.closest('#knobMount')) document.body.classList.remove('drawer-open');
+    });
+    document.addEventListener('pointermove', (e) => { if (isFull() && e.pointerType === 'mouse' && A.knob.isOutside(e)) showFullUi(); });
+  }
+
   /* ---------- keyboard ---------- */
   function inField(e) {
     const el = e.target;
@@ -142,6 +196,8 @@
       else if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') { e.preventDefault(); A.knob.step(-1); }
       else if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); if (!e.repeat) A.knob.pressStart(); }
       else if (e.key.toLowerCase() === 'k' || e.key === 'ن') { A.knob.knock(); }
+      else if ((e.key.toLowerCase() === 'f' || e.key === 'ب') && !e.repeat) setFull(!isFull());
+      else if (e.key === 'Escape') setFull(false);
     });
     document.addEventListener('keyup', (e) => {
       if (e.key === ' ' || e.key === 'Enter') { if (!inField(e)) e.preventDefault(); A.knob.pressEnd(); }
@@ -155,6 +211,7 @@
     A.editor.init();
     buildSide();
     bindKeys();
+    bindFull();
     A.$$('.tabs button').forEach((b) => (b.onclick = () => setTab(b.dataset.tab)));
     A.$('#btnUndo').onclick = doUndo;
     A.$('#btnExport').onclick = exportProject;
@@ -177,6 +234,14 @@
     let tab = 'sim';
     try { tab = localStorage.getItem(STORE + '-tab') || 'sim'; } catch (e) {}
     setTab(tab);
+    A.preloadPictures();
+    A.loadDropIns(A.editor.allAssetKeys()).then(() => {
+      if (!Object.keys(A.dropIns).length) return;
+      E.refresh();
+      if (document.body.classList.contains('tab-assets')) A.editor.renderAssets();
+      if (document.body.classList.contains('tab-flow')) A.editor.renderGraph();
+      if (document.body.classList.contains('tab-data')) A.editor.renderData();
+    });
 
     let last = performance.now();
     const loop = (now) => {

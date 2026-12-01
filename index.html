@@ -13,7 +13,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/app.css">
+<!-- Change ?v= on every release (css and all js), so a phone never mixes old and new cached files. -->
+<link rel="stylesheet" href="css/app.css?v=20261201b">
 </head>
 <body class="tab-sim">
 <header class="topbar">
@@ -42,6 +43,8 @@
   <section id="simPane">
     <div id="knobMount"></div>
 
+    <button id="btnFull" class="icon full-btn" title="تمام‌صفحه (F)" aria-label="تمام‌صفحه"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>
+    <button id="btnExitFull" class="icon full-btn" title="خروج از تمام‌صفحه" aria-label="خروج از تمام‌صفحه"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     <button id="drawerBtn" class="drawer-btn" title="وضعیت و راهنما"><span class="db-dot"></span><span id="drawerTemp">24°</span></button>
     <aside class="drawer" id="drawer">
       <div class="dr-sec">
@@ -57,6 +60,7 @@
           <div><span>انتخاب / جلو</span><b><kbd>Space</kbd> · کلیک</b></div>
           <div><span>برگشت</span><b>نگه‌داشتن <kbd>Space</kbd> · نگه‌داشتن کلیک</b></div>
           <div><span>ضربه (چراغ)</span><b><kbd>K</kbd></b></div>
+          <div><span>تمام‌صفحه</span><b><kbd>F</kbd> · دکمه‌ی گوشه‌ی پایین</b></div>
           <div><span>موبایل</span><b>انگشت را دور صفحه بچرخانید · ضربه = انتخاب · نگه‌داشتن = برگشت</b></div>
         </div>
       </div>
@@ -86,14 +90,15 @@
 
 <div id="appToast"></div>
 
-<script src="js/util.js"></script>
-<script src="js/icons.js"></script>
-<script src="js/project.js"></script>
+<script src="assets/ui/pictures.js?v=20261201b" onerror="void 0"></script>
+<script src="js/util.js?v=20261201b"></script>
+<script src="js/icons.js?v=20261201b"></script>
+<script src="js/project.js?v=20261201b"></script>
 <script src="project-data.js" onerror="void 0"></script>
-<script src="js/engine.js"></script>
-<script src="js/screens.js"></script>
-<script src="js/knob.js"></script>
-<script src="js/editor.js"></script>
-<script src="js/main.js"></script>
+<script src="js/engine.js?v=20261201b"></script>
+<script src="js/screens.js?v=20261201b"></script>
+<script src="js/knob.js?v=20261201b"></script>
+<script src="js/editor.js?v=20261201b"></script>
+<script src="js/main.js?v=20261201b"></script>
 </body>
 </html>

@@ -146,10 +146,10 @@
     if (!ns.length) return;
     const minX = Math.min(...ns.map((n) => n.x || 0)), minY = Math.min(...ns.map((n) => n.y || 0));
     const maxX = Math.max(...ns.map((n) => (n.x || 0) + 260)), maxY = Math.max(...ns.map((n) => (n.y || 0) + 200));
-    const W = graph.clientWidth, H = graph.clientHeight;
-    ED.zoom = A.clamp(Math.min(W / (maxX - minX + 80), H / (maxY - minY + 80)), 0.25, 1.2);
-    ED.panX = W - 40 - maxX * ED.zoom;
-    ED.panY = 40 - minY * ED.zoom;
+    const W = graph.clientWidth, H = graph.clientHeight, pad = W < 600 ? 12 : 40; // margin in screen pixels
+    ED.zoom = A.clamp(Math.min((W - 2 * pad) / (maxX - minX), (H - 2 * pad) / (maxY - minY)), 0.1, 1.2);
+    ED.panX = W - pad - maxX * ED.zoom;
+    ED.panY = pad - minY * ED.zoom;
     applyView();
     drawEdges();
   }
@@ -157,7 +157,46 @@
 
   function bindGraph() {
     let mode = null, sx = 0, sy = 0, ox = 0, oy = 0, dragId = null, fromPort = null;
+    /* zoom to z, keeping the graph point that was under (x0, y0) under (x, y) */
+    const zoomAt = (z, x, y, x0 = x, y0 = y) => {
+      z = A.clamp(z, 0.1, 2);
+      ED.panX = x - ((x0 - ED.panX) * z) / ED.zoom;
+      ED.panY = y - ((y0 - ED.panY) * z) / ED.zoom;
+      ED.zoom = z;
+      applyView();
+      drawEdges();
+    };
+    /* two fingers: pinch to zoom, drag to pan */
+    const fingers = new Map();
+    let pinch = null;
+    const pinchState = () => {
+      const [a, b] = Array.from(fingers.values()), r = graph.getBoundingClientRect();
+      return { d: Math.max(10, Math.hypot(a.x - b.x, a.y - b.y)), x: (a.x + b.x) / 2 - r.left, y: (a.y + b.y) / 2 - r.top };
+    };
+    const finishMove = () => {
+      const n = P().nodes[dragId];
+      if (mode === 'move' && n && ((n.x || 0) !== ox || (n.y || 0) !== oy)) A.commit();
+    };
+    const dropFinger = (e) => {
+      fingers.delete(e.pointerId);
+      if (mode !== 'pinch') return false;
+      if (fingers.size < 2) { pinch = null; mode = null; }
+      else pinch = pinchState();
+      return true;
+    };
     graph.addEventListener('pointerdown', (e) => {
+      if (e.pointerType === 'touch') {
+        if (e.isPrimary) fingers.clear();
+        fingers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+        if (fingers.size > 1) {
+          finishMove();
+          if (tempPath) { tempPath = ''; drawEdges(); }
+          mode = 'pinch';
+          pinch = pinchState();
+          graph.setPointerCapture(e.pointerId);
+          return;
+        }
+      }
       const port = e.target.closest('.port');
       const head = e.target.closest('.gn-head');
       const gn = e.target.closest('.gn');
@@ -177,7 +216,15 @@
       if (mode) graph.setPointerCapture(e.pointerId);
     });
     graph.addEventListener('pointermove', (e) => {
+      if (fingers.has(e.pointerId)) fingers.set(e.pointerId, { x: e.clientX, y: e.clientY });
       if (!mode) return;
+      if (mode === 'pinch') {
+        if (!fingers.has(e.pointerId)) return;
+        const now = pinchState();
+        zoomAt((ED.zoom * now.d) / pinch.d, now.x, now.y, pinch.x, pinch.y);
+        pinch = now;
+        return;
+      }
       const dx = e.clientX - sx, dy = e.clientY - sy;
       if (mode === 'pan') { ED.panX = ox + dx; ED.panY = oy + dy; applyView(); }
       else if (mode === 'move') {
@@ -194,8 +241,15 @@
         drawEdges();
       }
     });
+    graph.addEventListener('pointercancel', (e) => {
+      if (dropFinger(e)) return;
+      finishMove();
+      if (tempPath) { tempPath = ''; drawEdges(); }
+      mode = null;
+    });
     graph.addEventListener('pointerup', (e) => {
-      if (mode === 'move' && (Math.abs(e.clientX - sx) > 2 || Math.abs(e.clientY - sy) > 2)) A.commit();
+      if (dropFinger(e)) return;
+      finishMove();
       if (mode === 'link') {
         tempPath = '';
         const target = document.elementFromPoint(e.clientX, e.clientY);
@@ -215,13 +269,7 @@
     graph.addEventListener('wheel', (e) => {
       e.preventDefault();
       const r = graph.getBoundingClientRect();
-      const mx = e.clientX - r.left, my = e.clientY - r.top;
-      const z = A.clamp(ED.zoom * (e.deltaY < 0 ? 1.1 : 0.9), 0.2, 2);
-      ED.panX = mx - ((mx - ED.panX) * z) / ED.zoom;
-      ED.panY = my - ((my - ED.panY) * z) / ED.zoom;
-      ED.zoom = z;
-      applyView();
-      drawEdges();
+      zoomAt(ED.zoom * (e.deltaY < 0 ? 1.1 : 0.9), e.clientX - r.left, e.clientY - r.top);
     }, { passive: false });
   }
 
@@ -446,12 +494,13 @@
     return Array.from(set).sort();
   }
   ED.allAssetKeys = allAssetKeys;
-  const GROUPS = [['logo|chef|warn', 'عمومی'], ['home_', 'منوی خانه'], ['mode_', 'حالت‌های پخت'], ['rec_', 'دستورهای پخت'], ['pr_', 'کاربردی'], ['set_', 'تنظیمات']];
+  const GROUPS = [['logo|chef|warn', 'عمومی'], ['home_', 'منوی خانه'], ['mode_', 'حالت‌های پخت'], ['rec_', 'دستورهای پخت'], ['pr_', 'کاربردی'], ['set_', 'تنظیمات'], ['ui_|knob_|favicon', 'ولوم و آیکن‌های ریز']];
   ED.renderAssets = function () {
     const pane = A.$('#assetsPane');
     const keys = allAssetKeys();
     const used = new Set();
-    let h = `<div class="pane-head"><div><h2>تصاویر</h2><p>هر تصویر دمو را می‌توانید با PNG خودتان عوض کنید: روی کارت کلیک کنید یا فایل را روی آن بکشید و رها کنید. تصویر مربع و با پس‌زمینه‌ی شفاف بهترین نتیجه را می‌دهد (مثلاً ۴۰۰×۴۰۰).
+    let h = `<div class="pane-head"><div><h2>تصاویر</h2><p><b>ساده‌ترین راه (روی کامپیوتر خودتان):</b> عکس را با همان نامی که زیر هر کارت نوشته شده (مثل <code>rec_pizza.png</code>) در پوشه‌ی <code>image-kit/new</code> بگذارید و صفحه را تازه کنید. پرامت ساخت همه‌ی عکس‌ها در <code>image-kit/PROMPTS.md</code> است. این عکس‌ها فقط در حالت تیره نشان داده می‌شوند.<br>
+      هر تصویر دمو را می‌توانید مستقیم هم عوض کنید: روی کارت کلیک کنید یا فایل را روی آن بکشید و رها کنید. تصویر مربع و با پس‌زمینه‌ی شفاف بهترین نتیجه را می‌دهد (مثلاً ۴۰۰×۴۰۰).
       اگر فایل‌ها را داخل پوشه‌ی <code>assets</code> کنار برنامه بگذارید، می‌توانید به‌جای بارگذاری فقط مسیرش را بنویسید (مثل <code>assets/pizza.png</code>) تا حجم پروژه کم بماند.</p></div>
       <button data-op="addAsset">+ تصویر جدید</button></div>`;
     GROUPS.concat([['', 'سایر']]).forEach(([pre, title]) => {
@@ -464,8 +513,8 @@
   };
   function card(k) {
     const v = (P().assets || {})[k];
-    const state = !v ? 'دمو' : v.indexOf('data:') === 0 ? 'تصویر شما' : 'مسیر: ' + v;
-    return `<div class="ac${v ? ' custom' : ''}" data-key="${esc(k)}"><label class="ac-prev"><img src="${A.asset(k)}"><input type="file" accept="image/*" hidden></label>
+    const state = !v ? (A.dropIns[k] ? 'پوشه‌ی image-kit/new' : A.pictures[k] ? 'عکس نهایی' : 'دمو') : v.indexOf('data:') === 0 ? 'تصویر شما' : 'مسیر: ' + v;
+    return `<div class="ac${v || A.dropIns[k] || A.pictures[k] ? ' custom' : ''}" data-key="${esc(k)}"><label class="ac-prev"><img src="${A.asset(k)}"><input type="file" accept="image/*" hidden></label>
       <div class="ac-key" dir="ltr">${esc(k)}</div><div class="ac-state">${esc(state)}</div>
       <div class="ac-btns"><button class="sm" data-op="path">مسیر فایل</button>${v ? '<button class="sm" data-op="reset">بازگشت به دمو</button>' : ''}</div></div>`;
   }

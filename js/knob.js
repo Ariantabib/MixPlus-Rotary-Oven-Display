@@ -62,16 +62,29 @@
     lp = mount.querySelector('.lp');
     lpCircle = lp.querySelector('circle');
     A.screens.init(mount.querySelector('#display'));
-    bezel.style.backgroundImage = `url(${steelTexture()})`;
+    K.skin();
     bind();
     new ResizeObserver(K.resize).observe(mount);
     K.resize();
   };
 
+  /* Pictures outside the display: the steel ring and the browser-tab icon. */
+  let skinRing = '', skinFav = '';
+  K.skin = function () {
+    const ring = A.asset('knob_ring', 'dark'), icon = A.asset('favicon', 'dark');
+    const fav = document.querySelector('link[rel=icon]');
+    if (bezel && ring !== skinRing) bezel.style.backgroundImage = `url("${(skinRing = ring)}")`;
+    if (fav && icon !== skinFav) fav.href = skinFav = icon;
+  };
+
   K.resize = function () {
     if (!mount) return;
     const w = mount.clientWidth, h = mount.clientHeight;
-    const k = Math.max(220, Math.min(w * (w < 600 ? 0.9 : 0.82), h * 0.72, 600));
+    const full = document.body.classList.contains('full');
+    const bare = full || h < 420; // little height (phone held sideways): no logo under the ring, so the ring gets all the room
+    mount.classList.toggle('bare', bare);
+    const k = full ? Math.min(w * 0.94, h * 0.94, 900)
+      : Math.max(bare ? 150 : 220, Math.min(w * (w < 600 ? 0.9 : 0.82), h * (bare ? 0.88 : 0.72), 600));
     mount.style.setProperty('--k', k + 'px');
     const disp = mount.querySelector('#display');
     disp.style.transform = `scale(${(k * 0.738) / 466})`;
@@ -129,8 +142,9 @@
     A.engine.input('knock');
   };
 
-  /* Brushed, scratched stainless steel ring, drawn once on a canvas.
+  /* Brushed, scratched stainless steel ring, drawn once on a canvas (demo art for the key "knob_ring").
      The scratches turn with the ring, so you can see which way it rotates. */
+  A.demoAssets.knob_ring = steelTexture();
   function steelTexture() {
     const S = 1024, c = document.createElement('canvas');
     c.width = c.height = S;
@@ -190,18 +204,21 @@
        - tap the screen                    -> click / select
        - hold the screen                   -> back (long press)               */
     const face = mount.querySelector('.face');
-    let mode = null, lastA = 0, acc = 0, sx = 0, sy = 0, armTimer = 0, pid = null;
-    const center = () => {
-      const r = bezel.getBoundingClientRect();
-      return [r.left + r.width / 2, r.top + r.height / 2];
+    let mode = null, lastA = null, acc = 0, sx = 0, sy = 0, armTimer = 0, pid = null;
+    /* Finger position around the knob: angle in degrees, distance from the centre (0.5 = outer edge of the ring).
+       Measured on the stage, which never rotates. */
+    const polar = (e) => {
+      const r = stage.getBoundingClientRect();
+      const x = e.clientX - r.left - r.width / 2, y = e.clientY - r.top - r.height / 2;
+      return { a: (Math.atan2(y, x) * 180) / Math.PI, r: Math.hypot(x, y) / r.width };
     };
-    const angleAt = (e) => {
-      const [cx, cy] = center();
-      return (Math.atan2(e.clientY - cy, e.clientX - cx) * 180) / Math.PI;
-    };
+    K.isOutside = (e) => polar(e).r > 0.56;
+    const DEAD = 0.07;   // so close to the centre the angle is meaningless (it can flip by 180 degrees): ignore it
+    const INNER = 0.34;  // inside this distance a turn follows the finger's travel, so it is not faster near the centre
     const startTurn = (e) => {
+      const p = polar(e);
       mode = 'turn';
-      lastA = angleAt(e);
+      lastA = p.r < DEAD ? null : p.a;
       acc = 0;
       stage.classList.add('turning');
     };
@@ -218,8 +235,8 @@
         mode = 'press?';
         // arm the press a moment later so a swipe can still become a turn
         armTimer = setTimeout(() => { if (mode === 'press?') { mode = 'press'; K.pressStart(); } }, 90);
-      } else if (bezel.contains(e.target) || e.target === bezel) {
-        startTurn(e);
+      } else if (bezel.contains(e.target) || (e.pointerType !== 'mouse' && !K.isOutside(e))) {
+        startTurn(e); // a finger may also land slightly outside the thin ring
       } else {
         pid = null;
       }
@@ -235,12 +252,14 @@
         return;
       }
       if (mode !== 'turn') return;
-      const a = angleAt(e);
-      let da = a - lastA;
+      const p = polar(e);
+      if (p.r < DEAD) { lastA = null; return; }
+      if (lastA === null) { lastA = p.a; return; }
+      let da = p.a - lastA;
       if (da > 180) da -= 360;
       if (da < -180) da += 360;
-      lastA = a;
-      acc += da;
+      lastA = p.a;
+      acc += da * Math.min(1, p.r / INNER);
       while (acc >= K.detent * 0.9) { acc -= K.detent; K.step(1); }
       while (acc <= -K.detent * 0.9) { acc += K.detent; K.step(-1); }
     });
@@ -255,6 +274,12 @@
     };
     stage.addEventListener('pointerup', (e) => end(e, false));
     stage.addEventListener('pointercancel', (e) => end(e, true));
+    stage.addEventListener('lostpointercapture', (e) => end(e, true)); // never stay stuck on a lost finger
+    /* Stop the browser's own gestures (scroll, pull to refresh, iPhone back swipe) while a finger is on the knob.
+       Pointer events still arrive. In the editor tabs only the knob itself is blocked, so the page can scroll. */
+    mount.addEventListener('touchstart', (e) => {
+      if (e.cancelable && (document.body.classList.contains('tab-sim') || stage.contains(e.target))) e.preventDefault();
+    }, { passive: false });
     stage.addEventListener('contextmenu', (e) => e.preventDefault());
     const longFiredNow = () => longFired;
 

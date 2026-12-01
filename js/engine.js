@@ -14,6 +14,7 @@
     P = project;
     A.project = P;
     if (!P.saved) P.saved = [];
+    if (A.knob) A.knob.skin();
     if (keepNav && E.cur && P.nodes[E.cur]) {
       E.history = E.history.filter((id) => P.nodes[id]);
       if (!E.history.length) E.history = [E.cur];
@@ -62,6 +63,7 @@
     if (A.onNodeChange) A.onNodeChange(id);
   }
   E.refresh = function () {
+    if (A.knob) A.knob.skin();
     if (E.cur && P.nodes[E.cur]) A.screens.mount(P.nodes[E.cur], 'none');
   };
 

@@ -13,13 +13,12 @@
     if (html != null) d.innerHTML = html;
     return d;
   };
-  const img = (key, cls) => `<img class="${cls || ''}" src="${A.asset(key)}" alt="" draggable="false">`;
-  const IC = {
-    lamp: '<svg viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 1 3.6 10.8V16H8.4v-2.2A6 6 0 0 1 12 3z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9.5 19h5M10.5 21.5h3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>',
-    check: '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-    power: '<svg viewBox="0 0 24 24"><path d="M12 3v8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M6.4 6.6a8 8 0 1 0 11.2 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
-  };
-  S.icons = IC;
+  const img = (key, cls) => `<img class="${cls || ''}" src="${A.asset(key)}" alt="" draggable="false" decoding="sync">`;
+  /* Long titles (some languages) shrink a little instead of running into the round edge. */
+  function fitText(el, size) {
+    el.style.fontSize = size + 'px';
+    if (el.clientWidth && el.scrollWidth > el.clientWidth) el.style.fontSize = Math.max(17, Math.floor((size * el.clientWidth) / el.scrollWidth)) + 'px';
+  }
   const bump = (el) => { el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump'); };
 
   S.init = function (el) {
@@ -47,6 +46,8 @@
     });
     disp.setAttribute('dir', A.lang() === 'fa' ? 'rtl' : 'ltr');
     disp.classList.toggle('light', ctx.theme === 'light');
+    const label = v.el.querySelector('.dial-label');
+    if (label) fitText(label, 28); // can only be measured once it is on the page
     if (v.enter) v.enter();
     statusKey = null;
     S.tick(0);
@@ -77,7 +78,7 @@
         else txt = c.total ? A.mmss(c.total - c.elapsed) : A.deg(Math.round(ctx.ovenTemp));
         html += `<span class="st-cook"><i></i>${txt}</span>`;
       }
-      if (ctx.lamp && type !== 'clock' && type !== 'running') html += `<span class="st-lamp">${IC.lamp}</span>`;
+      if (ctx.lamp && type !== 'clock' && type !== 'running') html += `<span class="st-lamp">${img('ui_lamp')}</span>`;
     }
     if (html !== statusKey) { statusEl.innerHTML = html; statusKey = html; }
   };
@@ -100,7 +101,7 @@
       ticks += `<line data-i="${i}" x1="${(233 + r1 * Math.cos(a)).toFixed(1)}" y1="${(233 + r1 * Math.sin(a)).toFixed(1)}" x2="${(233 + r2 * Math.cos(a)).toFixed(1)}" y2="${(233 + r2 * Math.sin(a)).toFixed(1)}" class="${i % 5 ? '' : 'h'}"/>`;
     }
     const el = div('', `<svg class="clk-ticks" viewBox="0 0 466 466">${ticks}</svg>
-      <div class="clk-time"></div><div class="clk-date"></div><div class="clk-pw">${IC.power}</div>`);
+      <div class="clk-time"></div><div class="clk-date"></div><div class="clk-pw">${img('ui_power')}</div>`);
     const T = el.querySelector('.clk-time'), D = el.querySelector('.clk-date'), L = A.$$('.clk-ticks line', el);
     let acc = 1, lastS = -1;
     const draw = () => {
@@ -178,8 +179,9 @@
     const items = S.menuItems(node);
     const n = items.length;
     const el = div('lay-' + layout + (p.header ? ' has-head' : ''));
-    let focus = enterDir === 'back' || enterDir === 'none' ? E.mem[node.id] || 0 : +p.focus || 0;
+    let focus = enterDir === 'back' || enterDir === 'none' ? E.mem[E.cur] || 0 : +p.focus || 0;
     if (focus >= n) focus = 0;
+    E.mem[E.cur] = focus; // every menu remembers its own position (a node has no id of its own, E.cur is its key)
     const isChecked = (it) => p.checkField && String(A.getPath(ctx, p.checkField)) === String(it.value != null ? it.value : it.id);
     const header = p.header ? `<div class="m-title">${A.esc(t(p.header))}</div>` : '';
     const wrap = layout !== 'list';
@@ -210,8 +212,8 @@
         dis.forEach((c, i) => {
           let off = (((i - focus) % n) + n) % n;
           if (off > n / 2) off -= n;
-          const x = (rtl ? -1 : 1) * off * 172;
-          c.style.transform = `translate(-50%,-50%) translateX(${x}px) scale(${off ? 0.36 : 1})`;
+          const x = (rtl ? -1 : 1) * off * 178; // neighbours sit between the big picture and the rim
+          c.style.transform = `translate(-50%,-50%) translateX(${x}px) scale(${off ? 0.24 : 1})`;
           c.style.opacity = Math.abs(off) > 1 || (n < 3 && off) ? 0 : off ? 0.22 : 1;
           c.classList.toggle('on', off === 0);
         });
@@ -220,7 +222,9 @@
         arc.style.transform = `rotate(${angle - 90 - step / 2}deg)`;
         if (d) [L, D].forEach((x) => { x.classList.remove('swap'); void x.offsetWidth; x.classList.add('swap'); });
         L.textContent = t(items[focus].label);
+        fitText(L, 28);
         D.textContent = itemSub(items[focus]);
+        el.classList.toggle('no-sub', !D.textContent); // no text below: the picture uses that space
         C.textContent = n > 1 ? num(focus + 1) + ' / ' + num(n) : '';
       };
     } else if (layout === 'grid') {
@@ -234,7 +238,7 @@
          like a drum, so nothing is ever cut by the round edge. */
       const himg = p.headerImage ? img(p.headerImage, 'list-himg') : '';
       el.innerHTML = `${himg}${header}<div class="list-win"><div class="list-sel"></div>${items
-        .map((it) => `<div class="li">${it.icon ? img(itemIcon(it)) : ''}<span>${A.esc(t(it.label))}</span><i class="chk">${IC.check}</i></div>`).join('')}</div>`;
+        .map((it) => `<div class="li">${it.icon ? img(itemIcon(it)) : ''}<span>${A.esc(t(it.label))}</span><i class="chk">${img('ui_check')}</i></div>`).join('')}</div>`;
       if (p.headerImage) el.classList.add('has-himg');
       const lis = A.$$('.li', el);
       const cy = p.headerImage ? 290 : p.header ? 252 : 233;
@@ -261,12 +265,12 @@
         const nf = wrap ? (focus + d + n) % n : A.clamp(focus + d, 0, n - 1);
         if (nf === focus) return bump(el);
         focus = nf;
-        E.mem[node.id] = focus;
+        E.mem[E.cur] = focus;
         update(d);
       },
       press() {
         const it = items[focus];
-        E.mem[node.id] = focus;
+        E.mem[E.cur] = focus;
         A.sound.select();
         const k = 'item:' + it.id;
         if (node.on && node.on[k]) E.trigger(k, it.payload || it);
@@ -395,7 +399,7 @@
     const sel = E.ensureSel();
     const p = node.params || {};
     const rows = (p.rows || []).concat([{ id: 'go' }]);
-    let focus = enterDir === 'fwd' ? rows.length - 1 : E.mem[node.id] != null ? E.mem[node.id] : rows.length - 1;
+    let focus = enterDir === 'fwd' ? rows.length - 1 : E.mem[E.cur] != null ? E.mem[E.cur] : rows.length - 1;
     const m = E.mode(sel.mode);
     const val = (f) => {
       if (f === 'temp') return m.heat === false ? s('noHeat') : A.deg(sel.temp);
@@ -414,8 +418,8 @@
     draw();
     return {
       el,
-      rotate(d) { focus = (focus + d + els.length) % els.length; E.mem[node.id] = focus; draw(); },
-      press() { E.mem[node.id] = focus; A.sound.select(); E.trigger('item:' + rows[focus].id); },
+      rotate(d) { focus = (focus + d + els.length) % els.length; E.mem[E.cur] = focus; draw(); },
+      press() { E.mem[E.cur] = focus; A.sound.select(); E.trigger('item:' + rows[focus].id); },
       long() { E.trigger('long_press'); },
     };
   };
@@ -489,7 +493,7 @@
     };
     return {
       el,
-      enter() { if (ctx.cook) ctx.cook.runNode = node.id; draw(); },
+      enter() { if (ctx.cook) ctx.cook.runNode = E.cur; draw(); },
       tick(dt) { acc += dt; if (acc > 0.2) { acc = 0; draw(); } },
       rotate() {},
       press() { A.sound.select(); E.trigger('press'); },

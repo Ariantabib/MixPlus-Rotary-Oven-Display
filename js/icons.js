@@ -1,7 +1,9 @@
 ﻿/* Demo (placeholder) artwork, drawn as SVG line icons.
    Colour rules: foreground = white (dark theme) / near-black (light theme),
    brand teal = interface accents, orange = anything that means heat.
-   Every key can be replaced by a PNG in the «تصاویر» tab. A key ending in "@light"
+   Finished pictures (transparent WebP) are in assets/ui and listed in assets/ui/pictures.js (made by image-kit/make_images.py).
+   To try a new one on this computer: save it, named after its key, in image-kit/new/ (see image-kit/PROMPTS.md).
+   Every key can also be replaced by a PNG in the «تصاویر» tab. A key ending in "@light"
    (e.g. home_cook@light) is used instead when the oven UI is in light theme. */
 (function () {
   const A = (window.App = window.App || {});
@@ -112,6 +114,36 @@
   };
   A.demoAssets.home_lamp = A.demoAssets.home_lamp_off;
 
+  /* Tiny interface icons (24-unit grid) and the browser-tab icon. */
+  const s24 = (body) => svg(`<g transform="scale(8.3333)" fill="none" stroke-linecap="round">${body}</g>`);
+  A.demoAssets.ui_lamp = s24('<path d="M12 3a6 6 0 0 1 3.6 10.8V16H8.4v-2.2A6 6 0 0 1 12 3z M9.5 19h5M10.5 21.5h3" stroke="#f2c94c" stroke-width="1.8"/>');
+  A.demoAssets.ui_check = s24(`<path d="M5 12.5l4.5 4.5L19 7.5" stroke="${TEAL}" stroke-width="2.6" stroke-linejoin="round"/>`);
+  A.demoAssets.ui_power = s24(`<path d="M12 3v8M6.4 6.6a8 8 0 1 0 11.2 0" stroke="${TEAL}" stroke-width="2"/>`);
+  A.demoAssets.favicon = svg(`<circle cx="100" cy="100" r="94" fill="#050607"/><path d="M84 44h32v40h40v32h-40v40H84v-40H44V84h40z" fill="${TEAL}"/>`);
+
+  /* Drop-in pictures: image-kit/new/<key>.png (or .jpg) is shown instead of everything else, dark theme only.
+     Only on this computer (double-click or local server): the online version loads just the finished pictures.
+     Probed with <img>, so it also works when index.html is opened by double-click (file://). */
+  const DROP_DIR = 'image-kit/new/';
+  const LOCAL = location.protocol === 'file:' || /^(localhost|127\.|\[::1\])/.test(location.host);
+  A.pictures = A.pictures || {};
+  A.dropIns = {};
+  /* Fetch the finished pictures early, so menus never show an empty icon. */
+  A.preloadPictures = () => (A._preload = Object.values(A.pictures).map((u) => { const im = new Image(); im.src = u; return im; }));
+  A.loadDropIns = function (keys) {
+    if (!LOCAL) return Promise.resolve();
+    const fresh = /^(localhost|127\.|\[::1\])/.test(location.host) ? '?v=' + Date.now() : ''; // no stale cache while editing locally
+    const probe = (key, exts) => new Promise((done) => {
+      if (!exts.length) return done();
+      const url = DROP_DIR + key + '.' + exts[0] + fresh;
+      const im = new Image();
+      im.onload = () => { A.dropIns[key] = url; done(); };
+      im.onerror = () => probe(key, exts.slice(1)).then(done);
+      im.src = url;
+    });
+    return Promise.all(keys.map((k) => probe(k, ['png', 'jpg'])));
+  };
+
   /* Light theme: swap the line colours of demo SVGs so they stay visible on a white screen. */
   const SWAP = [[FG, '#1b2127'], [DM, '#c9ced4'], [TEAL2, '#0b8f84'], [LAMP, '#f0b429'], [HEAT2, '#f08a2a'], ['#8fdcff', '#2a9bd6']];
   const lightify = (uri) => SWAP.reduce((u, [a, b]) => u.split(encodeURIComponent(a)).join(encodeURIComponent(b)), uri);
@@ -119,13 +151,15 @@
 
   A.hasAsset = (key) => !!(key && ((A.project && A.project.assets && A.project.assets[key]) || A.demoAssets[key]));
 
-  /* Asset lookup: project override (PNG data URL or path) -> demo art -> generated oven glyph. */
+  /* Asset lookup: project override (PNG data URL or path) -> image-kit/new picture -> finished picture -> demo art -> generated oven glyph. */
   A.asset = function (key, forceTheme) {
     if (!key) return '';
     const P = A.project;
     const light = forceTheme ? forceTheme === 'light' : isLight();
     if (light && P && P.assets && P.assets[key + '@light']) return P.assets[key + '@light'];
     if (P && P.assets && P.assets[key]) return P.assets[key];
+    const k = key === 'home_lamp' ? 'home_lamp_off' : key;
+    if (!light && (A.dropIns[k] || A.pictures[k])) return A.dropIns[k] || A.pictures[k]; // designed for the dark theme
     let v = A.demoAssets[key];
     if (!v && String(key).indexOf('mode_') === 0 && P) {
       const m = P.modes.find((x) => 'mode_' + x.id === key);
