@@ -61,6 +61,8 @@
   A.STR = {
     noTimer: { fa: 'بدون تایمر', en: 'No timer', tr: 'Zamanlayıcı yok' },
     temp: { fa: 'دما', en: 'Temperature', tr: 'Sıcaklık' },
+    probe: { fa: 'دمای داخل گوشت', en: 'Core temperature', tr: 'İç sıcaklık' },
+    probeTarget: { fa: 'دمای هدف میت‌پراب', en: 'Target core temperature', tr: 'Hedef iç sıcaklık' },
     time: { fa: 'زمان پخت', en: 'Cooking time', tr: 'Pişirme süresi' },
     delay: { fa: 'شروع با تأخیر', en: 'Delayed start', tr: 'Gecikmeli başlatma' },
     startMode: { fa: 'شروع', en: 'Start', tr: 'Başlat' },

@@ -202,6 +202,7 @@
        - drag on the steel ring            -> turn
        - swipe in a circle on the screen   -> turn (easier with a finger on a phone)
        - tap the screen                    -> click / select
+       - tap the steel ring on the clock   -> power on
        - hold the screen                   -> back (long press)               */
     const face = mount.querySelector('.face');
     let mode = null, lastA = null, acc = 0, sx = 0, sy = 0, armTimer = 0, pid = null;
@@ -237,6 +238,11 @@
         armTimer = setTimeout(() => { if (mode === 'press?') { mode = 'press'; K.pressStart(); } }, 90);
       } else if (bezel.contains(e.target) || (e.pointerType !== 'mouse' && !K.isOutside(e))) {
         startTurn(e); // a finger may also land slightly outside the thin ring
+        const node = A.project.nodes[A.engine.cur];
+        if (node?.type === 'clock' && node.on?.press) {
+          mode = 'ring?';
+          stage.classList.remove('turning');
+        }
       } else {
         pid = null;
       }
@@ -250,6 +256,11 @@
           startTurn(e);
         }
         return;
+      }
+      if (mode === 'ring?') {
+        if (Math.hypot(e.clientX - sx, e.clientY - sy) <= 12) return;
+        mode = 'turn';
+        stage.classList.add('turning');
       }
       if (mode !== 'turn') return;
       const p = polar(e);
@@ -266,7 +277,7 @@
     const end = (e, cancelled) => {
       if (e.pointerId !== pid) return;
       clearTimeout(armTimer);
-      if (mode === 'press?' && !cancelled) { K.pressStart(); K.pressEnd(); }
+      if ((mode === 'press?' || mode === 'ring?') && !cancelled) { K.pressStart(); K.pressEnd(); }
       else if (mode === 'press') cancelled ? K.pressCancel() : K.pressEnd();
       mode = null;
       pid = null;

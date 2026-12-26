@@ -4,6 +4,14 @@
 
 ![همه‌ی تصاویر فعلی](overview.jpg)
 
+## میت‌پراب — `mode_meat_probe.png`
+
+یکی از تصاویر نهایی حالت‌های پخت را به‌عنوان مرجع جنس و نور ضمیمه کنید. خروجی را با نام `mode_meat_probe.png` بفرستید تا پس‌زمینه‌اش برش بخورد و نسخهٔ شفاف برای سایت آماده شود.
+
+```text
+Create a square 1024 × 1024 product icon for the Meat Probe mode on a MIX+ built-in oven's circular control display. Show one realistic wired oven meat probe: a tapered brushed stainless-steel needle pointing down-left, a short reinforced charcoal grip with a slim teal #0FA99C collar, and one short dark braided cable curving up and to the right into a small silver oven jack plug. The entire cable and both ends must be visible. Use a restrained three-quarter product view with clear edges, soft studio highlights, and simple bold silhouettes that are readable at small size. Place the full assembly in the centre with at least 12% empty space on each side. The reference is for material and lighting only. Place the probe on a uniform pure black #000000 background from edge to edge, with no cast shadow, text, frame, food, hands, or other objects. Keep the cable visibly separated from the black background with a fine neutral rim light.
+```
+
 ## روش کار
 1. پرامت هر تصویر را از داخل کادرش کپی کنید و در ابزار ساخت عکس (ChatGPT، Gemini، Midjourney و…) بچسبانید. پرامت‌ها انگلیسی‌اند، چون مدل‌های عکس معمولاً انگلیسی را دقیق‌تر می‌فهمند.
 2. اگر ابزارتان عکس مرجع قبول می‌کند، عکس فعلی را هم از `current/png` ضمیمه کنید تا ایده و چیدمان همان بماند (اختیاری). برای `home_cook` این کار را نکنید، چون شکل جدیدش عمداً فرق دارد.

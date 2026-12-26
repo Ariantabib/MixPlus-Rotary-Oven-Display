@@ -84,7 +84,7 @@
         let txt;
         if (c.phase === 'delay') txt = A.mmss(c.delayLeft);
         else if (c.phase === 'preheat') txt = A.deg(Math.round(ctx.ovenTemp));
-        else txt = c.total ? A.mmss(c.total - c.elapsed) : A.deg(Math.round(ctx.ovenTemp));
+        else txt = c.probeTemp != null ? A.deg(Math.floor(c.probeTemp)) : c.total ? A.mmss(c.total - c.elapsed) : A.deg(Math.round(ctx.ovenTemp));
         html += `<span class="st-cook"><i></i>${txt}</span>`;
       }
       if (ctx.lamp && type !== 'clock' && type !== 'running') html += `<span class="st-lamp">${img('ui_lamp')}</span>`;
@@ -125,8 +125,9 @@
     return {
       el,
       tick(dt) { acc += dt; if (acc > 0.25) { acc = 0; draw(); } },
-      rotate: draw, press: draw, wake: draw,
-      long() { E.trigger('long_press'); },
+      rotate: draw, wake: draw,
+      press() { if (!E.trigger('press')) draw(); },
+      long() { if (node.on?.long_press) E.trigger('long_press'); },
     };
   };
 
@@ -320,7 +321,7 @@
     const F = E.fields[p.field || 'temp'] || E.fields.temp;
     const orig = F.get();
     let v = orig, lastT = 0;
-    const isTemp = (p.field || 'temp') === 'temp';
+    const isTemp = F.unit === '°C';
     const el = div(isTemp ? 'heat' : '', `${gaugeSvg()}<div class="val-label">${A.esc(t(p.label) || s(F.label))}</div>
       <div class="val-big"></div><div class="val-sub"></div>
       <div class="g-min">${F.fmt(F.min())}</div><div class="g-max">${F.fmt(F.max())}</div>`);
@@ -410,18 +411,20 @@
   S.types.summary = function (node) {
     const sel = E.ensureSel();
     const p = node.params || {};
-    const rows = (p.rows || []).concat([{ id: 'go' }]);
-    let focus = enterDir === 'fwd' ? rows.length - 1 : E.mem[E.cur] != null ? E.mem[E.cur] : rows.length - 1;
     const m = E.mode(sel.mode);
+    const rows = (p.rows || []).filter((row) => row.showIf !== 'probe' || m.probeTarget != null).concat([{ id: 'go' }]);
+    const hasProbeRow = rows.some((row) => row.field === 'probe');
+    let focus = enterDir === 'fwd' ? rows.length - 1 : A.clamp(E.mem[E.cur] ?? rows.length - 1, 0, rows.length - 1);
     const val = (f) => {
       if (f === 'temp') return m.heat === false ? s('noHeat') : A.deg(sel.temp);
+      if (f === 'probe') return A.deg(sel.probeTarget);
       if (f === 'time') return sel.time ? A.durText(sel.time) : s('noTimer');
       if (f === 'start') return sel.start === 'delay' ? s('delayed') + ' ' + A.hm(sel.delay) : s(sel.start === 'preheat' ? 'preheat' : 'now');
       if (f === 'mode') return t(m.name);
       return A.esc(A.getPath(ctx, f));
     };
-    const lab = { temp: s('temp'), time: s('time'), start: s('startMode'), mode: '' };
-    const el = div('', `${pic(sel.image, 'sum-img')}<div class="sum-name">${A.esc(t(sel.name))}</div>
+    const lab = { temp: s('temp'), probe: s('probeTarget'), time: s('time'), start: s('startMode'), mode: '' };
+    const el = div(hasProbeRow ? 'sum-probe' : '', `${pic(sel.image, 'sum-img')}<div class="sum-name">${A.esc(t(sel.name))}</div>
       <div class="sum-rows">${rows.slice(0, -1)
         .map((r) => `<div class="sr"><span>${A.esc(t(r.label) || lab[r.field] || r.field)}</span><b>${val(r.field)}</b></div>`).join('')}</div>
       <div class="sum-go">${A.esc(t(p.goLabel) || s('start'))}</div>`);
@@ -472,6 +475,11 @@
         big.innerHTML = num(T) + '<span>°</span>';
         sub.textContent = s('preheating') + ' · ' + s('target') + ' ' + A.deg(sel.temp);
         ratio = (ctx.ovenTemp - c.startTemp) / Math.max(1, sel.temp - c.startTemp); cls = 'heat';
+      } else if (c.phase === 'cook' && c.probeTemp != null) {
+        big.innerHTML = num(Math.floor(c.probeTemp)) + '<span>°</span>';
+        sub.textContent = s('probe') + ' · ' + s('target') + ' ' + A.deg(sel.probeTarget);
+        if (c.total) sub.textContent += ' · ' + A.mmss(c.total - c.elapsed);
+        ratio = (c.probeTemp - c.startProbeTemp) / Math.max(1, sel.probeTarget - c.startProbeTemp);
       } else if (c.phase === 'cook') {
         const heat = E.mode(c.mode).heat !== false;
         if (c.total) { big.textContent = A.mmss(c.total - c.elapsed); ratio = c.elapsed / c.total; }

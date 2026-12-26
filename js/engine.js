@@ -11,7 +11,7 @@
   const AMB = 24;
 
   E.load = function (project, keepNav) {
-    P = project;
+    P = A.upgradeProject(project);
     A.project = P;
     if (!P.saved) P.saved = [];
     if (A.knob) A.knob.skin();
@@ -110,12 +110,13 @@
       if (!c) return false;
       c.total = c.elapsed + (parseFloat(arg) || 5) * 60;
       c.phase = 'cook'; c.active = true;
+      c.probeTemp = null;
       ctx.sel.time = Math.round(c.total / 60);
     },
     save_program() {
       if (!ctx.sel) return false;
       const s = ctx.sel;
-      P.saved.push({ id: 's' + Date.now(), group: 'saved', name: s.name, mode: s.mode, temp: s.temp, time: s.time, image: s.image, preheat: s.start === 'preheat' });
+      P.saved.push({ id: 's' + Date.now(), group: 'saved', name: s.name, mode: s.mode, temp: s.temp, time: s.time, image: s.image, preheat: s.start === 'preheat', probeTarget: s.probeTarget });
       if (A.commit) A.commit();
       E.toast(A.s('saved'));
     },
@@ -150,7 +151,7 @@
 
   /* ---------- selection (what will be cooked) ---------- */
   function selFromMode(m) {
-    return { kind: 'mode', name: m.name, image: 'mode_' + m.id, mode: m.id, temp: m.temp, time: m.time || 0, start: m.heat === false || m.preheat === false ? 'now' : 'preheat', delay: 60 };
+    return { kind: 'mode', name: m.name, image: 'mode_' + m.id, mode: m.id, temp: m.temp, time: m.time || 0, start: m.heat === false || m.preheat === false ? 'now' : 'preheat', delay: 60, probeTarget: m.probeTarget };
   }
   function selFromProgram(p) {
     const m = E.mode(p.mode);
@@ -158,6 +159,7 @@
       kind: 'program', name: p.name, image: p.image || 'mode_' + m.id, mode: m.id,
       temp: p.temp != null && p.temp !== '' ? +p.temp : m.temp, time: +p.time || 0,
       start: p.preheat === false || m.heat === false ? 'now' : 'preheat', delay: 60,
+      probeTarget: m.probeTarget != null ? p.probeTarget ?? m.probeTarget : undefined,
     };
   }
   E.ensureSel = function () { if (!ctx.sel) ctx.sel = selFromMode(P.modes[0]); return ctx.sel; };
@@ -169,6 +171,12 @@
       get: () => ctx.sel.temp, set: (v) => (ctx.sel.temp = v),
       min: () => E.mode(ctx.sel.mode).min || 30, max: () => E.mode(ctx.sel.mode).max || 250,
       fmt: (v) => A.num(v), disabled: () => E.mode(ctx.sel.mode).heat === false,
+    },
+    probe: {
+      label: 'probeTarget', unit: '°C', step: 1,
+      get: () => ctx.sel.probeTarget ?? 70, set: (v) => (ctx.sel.probeTarget = v),
+      min: () => 30, max: () => 100, fmt: (v) => A.num(v),
+      disabled: () => E.mode(ctx.sel.mode).probeTarget == null,
     },
     time: {
       label: 'time', step: (v, d) => (v + (d > 0 ? 0 : -1) >= 60 ? 5 : 1),
@@ -201,9 +209,11 @@
     const m = E.mode(s.mode);
     ctx.cook = {
       active: true,
+      mode: m.id,
       phase: s.start === 'delay' ? 'delay' : s.start === 'preheat' && m.heat !== false ? 'preheat' : 'cook',
       delayTotal: s.delay * 60, delayLeft: s.delay * 60,
       elapsed: 0, total: s.time * 60, heatOn: false, runNode: null, startTemp: ctx.ovenTemp,
+      probeTemp: s.probeTarget == null ? null : AMB, startProbeTemp: AMB,
     };
     if (P.settings.lampOnCook !== false && s.start !== 'delay') ctx.lamp = true;
   }
@@ -235,7 +245,6 @@
   E.tick = function (dt) {
     const sim = dt * ctx.speed;
     const c = ctx.cook;
-    if (c && !c.mode) c.mode = ctx.sel && ctx.sel.mode;
     let heating = false;
     if (c && c.active && (c.phase === 'preheat' || c.phase === 'cook')) {
       const m = E.mode(c.mode);
@@ -264,7 +273,12 @@
         }
       } else if (c.phase === 'cook') {
         c.elapsed += sim;
-        if (c.total > 0 && c.elapsed >= c.total) finishCook();
+        if (c.probeTemp != null) {
+          // Simulate the food warming more slowly than the oven chamber.
+          c.probeTemp += (ctx.ovenTemp - c.probeTemp) * -Math.expm1(-sim / 300);
+        }
+        const probeDone = c.probeTemp != null && c.probeTemp >= ctx.sel.probeTarget;
+        if (probeDone || (c.total > 0 && c.elapsed >= c.total)) finishCook();
       }
     }
 

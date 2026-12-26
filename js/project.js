@@ -3,10 +3,11 @@
 (function () {
   const A = (window.App = window.App || {});
   const L = (fa, en, tr) => ({ fa, en, tr: tr || en });
+  const probeRow = { id: 'probe', field: 'probe', showIf: 'probe' };
 
   A.defaultProject = function () {
     return A.mirrorX({
-      version: 2,
+      version: 3,
       savedAt: 0,
       meta: { name: 'Fartokar knob UI' },
       settings: { longPressMs: 700, lampOnCook: true },
@@ -22,6 +23,8 @@
         { id: 'grill', name: L('گریل', 'Grill', 'Izgara'), desc: L('گریل بالا · برشته کردن رویه', 'Top grill · browning'), relays: ['grill'], temp: 230, min: 50, max: 250 },
         { id: 'grillfan', name: L('گریل با فن', 'Fan grill', 'Fanlı ızgara'), desc: L('گریل + فن · مرغ و گوشت', 'Grill + fan · meat & poultry'), relays: ['grill', 'fan'], temp: 200, min: 50, max: 250 },
         { id: 'spit', name: L('سیخ گردان', 'Rotisserie', 'Döner şiş'), desc: L('گریل + سیخ گردان · مرغ کامل', 'Grill + spit · whole chicken'), relays: ['grill', 'turnspit'], temp: 220, min: 50, max: 250 },
+        { id: 'spit_empty', name: L('جوجه‌گردان خالی', 'Empty rotisserie', 'Boş çevirme şişi'), desc: L('فقط چرخش سیخ، بدون حرارت', 'Spit rotation only, no heat', 'Isıtmasız şiş çevirme'), relays: ['turnspit'], temp: 0, min: 0, max: 0, heat: false },
+        { id: 'meat_probe', name: L('میت‌پراب', 'Meat probe', 'Et probu'), desc: L('پخت تا دمای هدف داخل گوشت', 'Cook to a target core temperature', 'Hedef iç sıcaklığa kadar pişirme'), relays: ['top', 'bottom'], temp: 180, min: 110, max: 250, probeTarget: 70 },
         { id: 'bottom', name: L('المنت پایین', 'Bottom heat', 'Alt ısıtma'), desc: L('فقط پایین · کف کیک و پای', 'Bottom only · pies'), relays: ['bottom'], temp: 160, min: 30, max: 250 },
         { id: 'top', name: L('المنت بالا', 'Top heat', 'Üst ısıtma'), desc: L('فقط بالا · طلایی کردن رویه', 'Top only · finishing'), relays: ['top'], temp: 180, min: 30, max: 250 },
         { id: 'defrost', name: L('یخ‌زدایی', 'Defrost', 'Buz çözme'), desc: L('فقط فن، بدون حرارت', 'Fan only, no heat'), relays: ['fan'], temp: 0, min: 0, max: 0, heat: false },
@@ -48,8 +51,8 @@
         sleep: { type: 'blank', title: L('صفحه خاموش', 'Screen off'), x: 0, y: 0, on: { wake: { to: 'off' } } },
         off: {
           type: 'clock', title: L('فر خاموش · ساعت', 'Oven off · clock'), x: 0, y: 190,
-          params: { idle: 30, hint: L('برای روشن شدن، فشار دهید و نگه دارید', 'Press and hold to turn on') },
-          on: { long_press: { to: 'welcome', action: 'power_on' }, idle: { to: 'sleep' } },
+          params: { idle: 30, hint: L('برای روشن شدن، یک‌بار فشار دهید', 'Press once to turn on', 'Açmak için bir kez basın') },
+          on: { press: { to: 'home', action: 'power_on' }, idle: { to: 'sleep' } },
         },
         welcome: {
           type: 'splash', title: L('لوگوی روشن شدن', 'Power-on logo'), x: 300, y: 190,
@@ -169,9 +172,10 @@
         },
         setup: {
           type: 'summary', title: L('خلاصه و شروع پخت', 'Cooking setup'), x: 1320, y: 90,
-          params: { rows: [{ id: 'temp', field: 'temp' }, { id: 'time', field: 'time' }, { id: 'start', field: 'start' }] },
+          params: { rows: [{ id: 'temp', field: 'temp' }, { ...probeRow }, { id: 'time', field: 'time' }, { id: 'start', field: 'start' }] },
           on: {
             'item:temp': { to: 'set_temp' },
+            'item:probe': { to: 'set_probe' },
             'item:time': { to: 'set_time' },
             'item:start': { to: 'set_start' },
             'item:go': { to: 'running', action: 'start_cooking' },
@@ -180,6 +184,7 @@
         },
         set_temp: { type: 'value', title: L('تنظیم دما', 'Set temperature'), x: 1680, y: 0, params: { field: 'temp' }, on: { press: { to: '@back' }, long_press: { to: '@back' } } },
         set_time: { type: 'value', title: L('تنظیم زمان', 'Set time'), x: 1680, y: 150, params: { field: 'time' }, on: { press: { to: '@back' }, long_press: { to: '@back' } } },
+        set_probe: { type: 'value', title: L('دمای هدف میت‌پراب', 'Target core temperature', 'Hedef iç sıcaklık'), x: 1680, y: 560, params: { field: 'probe' }, on: { press: { to: '@back' }, long_press: { to: '@back' } } },
         set_start: {
           type: 'menu', title: L('نحوه شروع', 'How to start'), x: 1680, y: 300,
           params: { layout: 'list', header: L('نحوه شروع', 'How to start', 'Başlatma'), checkField: 'sel.start' },
@@ -239,6 +244,29 @@
         },
       },
     });
+  };
+
+  A.upgradeProject = function (p) {
+    if (p.version !== 2) return p;
+    const defaults = A.defaultProject();
+    const clock = p.nodes.off;
+    const legacy = clock?.on?.long_press;
+    if (clock?.type === 'clock' && !clock.on.press && legacy?.to === 'welcome' && legacy.action === 'power_on') {
+      clock.on.press = { ...legacy, to: p.nodes.home && p.nodes.welcome?.on?.timeout?.to === 'home' ? 'home' : legacy.to };
+      delete clock.on.long_press;
+      if (clock.params?.hint?.en === 'Press and hold to turn on') clock.params.hint = defaults.nodes.off.params.hint;
+    }
+    for (const id of ['spit_empty', 'meat_probe']) {
+      if (!p.modes.some((mode) => mode.id === id)) p.modes.push(defaults.modes.find((mode) => mode.id === id));
+    }
+    const setup = p.nodes.setup;
+    if (setup?.type === 'summary' && Array.isArray(setup.params?.rows) && setup.on && !p.nodes.set_probe && !setup.on['item:probe'] && !setup.params.rows.some((row) => row.id === 'probe')) {
+      p.nodes.set_probe = defaults.nodes.set_probe;
+      setup.params.rows.push({ ...probeRow });
+      setup.on['item:probe'] = defaults.nodes.setup.on['item:probe'];
+    }
+    p.version = defaults.version;
+    return p;
   };
 
   /* Flow editor is right-to-left: the first screen sits on the right. */

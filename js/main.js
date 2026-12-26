@@ -10,7 +10,7 @@
     try { local = JSON.parse(localStorage.getItem(STORE) || 'null'); } catch (e) { local = null; }
     const file = window.SAVED_PROJECT && window.SAVED_PROJECT.nodes ? window.SAVED_PROJECT : null;
     const fresh = A.defaultProject();
-    const ok = (p) => p && p.nodes && (p.version || 1) >= fresh.version;
+    const ok = (p) => p && p.nodes && Array.isArray(p.modes) && (p.version || 1) >= 2;
     if (ok(local) && (!ok(file) || (local.savedAt || 0) >= (file.savedAt || 0))) return local;
     if (ok(file)) return A.clone(file);
     return fresh; // older saved projects (before the RTL / theme update) start from the new default
@@ -229,8 +229,8 @@
     };
 
     const p = loadInitial();
-    lastSnap = JSON.stringify(p);
     E.load(p, false);
+    lastSnap = JSON.stringify(p);
     let tab = 'sim';
     try { tab = localStorage.getItem(STORE + '-tab') || 'sim'; } catch (e) {}
     setTab(tab);

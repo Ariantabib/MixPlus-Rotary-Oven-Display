@@ -19,7 +19,7 @@
     },
     value: {
       label: 'تنظیم مقدار', color: '#2fbf71',
-      params: [['field', 'select', 'مقدار', [['temp', 'دما'], ['time', 'زمان پخت'], ['delay', 'تأخیر شروع']]], ['init', 'select', 'نوع خاص', [['', '—'], ['clock', 'ساعت (ساعت:دقیقه)'], ['date', 'تاریخ']]], ['label', 'label', 'عنوان']],
+      params: [['field', 'select', 'مقدار', [['temp', 'دما'], ['probe', 'دمای هدف میت‌پراب'], ['time', 'زمان پخت'], ['delay', 'تأخیر شروع']]], ['init', 'select', 'نوع خاص', [['', '—'], ['clock', 'ساعت (ساعت:دقیقه)'], ['date', 'تاریخ']]], ['label', 'label', 'عنوان']],
     },
     summary: { label: 'خلاصه و شروع پخت', color: '#ffcc33', params: [['goLabel', 'label', 'متن دکمه شروع']] },
     running: { label: 'صفحه پخت', color: '#ff4d4d', params: [] },
@@ -42,7 +42,7 @@
     let a;
     switch (n.type) {
       case 'splash': a = ['timeout']; break;
-      case 'clock': a = ['long_press', 'idle']; break;
+      case 'clock': a = ['press', 'long_press', 'idle']; break;
       case 'blank': a = ['wake']; break;
       case 'menu': a = (n.items || []).map((i) => 'item:' + i.id); if (p.source) a.push('pick'); a.push('long_press'); if (p.idle) a.push('idle'); break;
       case 'value': a = ['press', 'long_press']; break;

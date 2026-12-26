@@ -277,6 +277,7 @@ body:not(.tab-sim) .panel-logo { display: none; }
 .sum-name { position: absolute; top: 130px; left: 0; right: 0; text-align: center; font-size: 25px; font-weight: 600; }
 .sum-rows { position: absolute; top: 178px; left: 50%; transform: translateX(-50%); width: 316px; display: flex; flex-direction: column; gap: 4px; }
 .sr { display: flex; justify-content: space-between; align-items: center; height: 48px; padding: 0 22px; border-radius: 24px; font-size: 15px; color: var(--d-muted); transition: all .2s; }
+.sum-probe .sr { height: 36px; }
 .sr b { color: var(--d-fg); font-size: 18px; font-weight: 500; unicode-bidi: plaintext; }
 .sr.on { background: var(--d-sel); }
 .sr.on b { color: var(--d-acc2); }

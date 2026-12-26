@@ -41,8 +41,11 @@
     f += `<circle cx="100" cy="101" r="4.5" fill="${fc}"/>`;
     if (part === 'blades') return svg(`<g transform="translate(0 -1)">${f}</g>`);
     if (part !== 'base') b += f;
-    if (on('turnspit'))
+    if (on('turnspit') && on('grill'))
       b += `<g filter="url(#g)">${ln('M42 101 H158', HEAT2, 5)}${ln('M134 92 l11 9 l-11 9', HEAT2, 4)}</g>`;
+    else if (on('turnspit'))
+      b += `${ln('M42 101 H158', FG, 5)}${ln('M64 87 V115 M64 87 H78 M64 115 H78 M136 87 V115 M136 87 H122 M136 115 H122', FG, 4)}
+        ${ln('M84 126 A23 23 0 0 0 119 121 M119 121 L108 124 M119 121 L120 132', TEAL2, 5)}`;
     return svg(b);
   };
 
@@ -57,6 +60,9 @@
   const bulb = 'M100 30 a46 46 0 0 1 28 82 v14 h-56 v-14 a46 46 0 0 1 28 -82z';
 
   A.demoAssets = {
+    mode_meat_probe: svg(`${ln('M110 90 C142 90 140 125 156 125 S176 112 176 99 V82', TEAL2, 7)}
+      ${ln('M168 81 H184 V68 H168 Z', FG, 5)}<path d="M37 163 L52 139 L93 98 L100 105 L58 146 Z" fill="${FG}"/>
+      ${ln('M97 101 L112 86', FG, 15)}<circle cx="37" cy="163" r="5" fill="${TEAL2}"/>`),
     logo: 'assets/brand-logo.webp', // MIX+ brand logo (white text — shown as-is in dark theme)
     chef: svg(`<defs>${GLOW}</defs>
       <path d="M40 142 a60 60 0 0 1 120 0 Z" fill="none" stroke="${FG}" stroke-width="8" stroke-linejoin="round"/>${ln('M26 150 H174', FG, 9)}<circle cx="100" cy="74" r="8" fill="${FG}"/>
