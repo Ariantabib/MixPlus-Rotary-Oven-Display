@@ -14,8 +14,33 @@
     return d;
   };
   const img = (key, cls) => `<img class="${cls || ''}" src="${A.asset(key)}" alt="" draggable="false" decoding="sync">`;
-  /* Same as img(), but when the fan is on in this picture its blades are a separate layer that turns (CSS: .blades). */
+  function ovenPicture(mode, cls) {
+    const relays = mode.relays || [];
+    const layer = (name, style = '') =>
+      `<img class="${style}" src="assets/oven/${name}.webp" alt="" draggable="false">`;
+    const heater = (name, active) => layer(active ? name + '-on' : name, name);
+    const spit = relays.includes('turnspit');
+    const probe = mode.probeTarget != null;
+    const fan = relays.includes('fan');
+    const dimRear = spit || probe;
+    return `<span class="fanpic oven-picture ${dimRear ? 'dim-rear' : ''} ${cls || ''}">
+      ${img('assets/ui/mode_fan_base.webp', 'oven-frame')}
+      ${layer('rails')}
+      ${heater('lower', relays.includes('bottom'))}
+      ${heater('upper', relays.includes('top') || relays.includes('grill'))}
+      ${heater('rear', relays.includes('ring'))}
+      ${layer('stationary', 'still')}
+      ${fan ? layer('rotating', 'moving') : ''}
+      ${spit ? '<span class="skewer">' + layer('forks', 'forks') + layer('axis') + '</span>' : ''}
+      ${probe ? layer('probe', 'probe') : ''}
+    </span>`;
+  }
+
   const pic = (key, cls) => {
+    if (key && key.startsWith('mode_') && E.ctx.theme !== 'light' && !A.project.assets?.[key] && !A.dropIns[key]) {
+      const mode = A.project.modes.find((m) => 'mode_' + m.id === key);
+      if (mode) return ovenPicture(mode, cls);
+    }
     const f = A.fanOf(key);
     if (!f) return img(key, cls);
     return `<span class="fanpic ${cls || ''}"><img src="${f.base}" alt="" draggable="false" decoding="sync"><img class="blades" src="${f.blades}" alt="" draggable="false" decoding="sync"
@@ -209,7 +234,10 @@
       const step = 360 / n;
       const himg = p.headerImage ? img(p.headerImage, 'dial-himg') : ''; // big picture on top, smaller items below it
       if (himg) el.classList.add('has-himg');
-      const gap = himg ? 92 : 178, small = himg ? 0.6 : 0.24;
+      const isMode = p.source === 'modes';
+      el.classList.toggle('mode-carousel', isMode);
+      const gap = himg ? 92 : isMode ? 183 : 178;
+      const small = himg ? 0.6 : isMode ? 0.19 : 0.24;
       el.innerHTML = `${header}${himg}
         <svg class="rim-svg" viewBox="0 0 466 466"><circle class="rim-track" cx="233" cy="233" r="${RD}"/>
           <circle class="rim-arc" cx="233" cy="233" r="${RD}" style="stroke-dasharray:${((2 * Math.PI * RD) / n).toFixed(1)} ${(2 * Math.PI * RD).toFixed(1)}"/></svg>
@@ -238,7 +266,7 @@
         fitText(L, 28);
         D.textContent = itemSub(items[focus]);
         el.classList.toggle('no-sub', !D.textContent); // no text below: the picture uses that space
-        C.textContent = n > 1 ? num(focus + 1) + ' / ' + num(n) : '';
+        C.textContent = !isMode && n > 1 ? num(focus + 1) + ' / ' + num(n) : '';
       };
     } else if (layout === 'grid') {
       const cols = +p.cols || (n <= 4 ? 2 : 3);
@@ -498,6 +526,7 @@
 
       // active elements sit on a bottom arc, following the round edge
       const r = E.relays();
+      el.classList.toggle('spit-on', !!r.turnspit);
       el.classList.toggle('fan-on', !!r.fan); // the fan in the picture turns only while the real fan runs
       const keys = Object.keys(RELAY_LABEL).filter((k) => (k === 'lamp' ? true : (E.mode(c.mode).relays || []).indexOf(k) >= 0));
       const key = keys.join();
