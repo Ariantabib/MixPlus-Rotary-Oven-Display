@@ -1,6 +1,6 @@
 # پرامت‌های ساخت تصاویر MIX+
 
-برای هر یک از **۵۰ تصویر قابل‌تعویضی که با کد ساخته شده**، اینجا یک پرامت کامل و جدا هست. هر پرامت همه‌چیز را در خودش دارد (شکل، سبک، رنگ، نور، زاویه و پس‌زمینه‌ی مشکی) و لازم نیست چیزی به آن اضافه کنید.
+برای هر یک از **۴۷ تصویر قابل‌تعویضی که با کد ساخته شده**، اینجا یک پرامت کامل و جدا هست. هر پرامت همه‌چیز را در خودش دارد (شکل، سبک، رنگ، نور، زاویه و پس‌زمینه‌ی مشکی) و لازم نیست چیزی به آن اضافه کنید.
 
 ![همه‌ی تصاویر فعلی](overview.jpg)
 
@@ -50,7 +50,6 @@ python image-kit/make_images.py
 ## نکته‌ها
 - **نام فایل:** ویندوز معمولاً پسوند فایل را پنهان می‌کند. اگر پسوند را نمی‌بینید، موقع تغییر نام فقط بنویسید `rec_pizza`، وگرنه نام فایل `rec_pizza.png.png` می‌شود و شبیه‌ساز پیدایش نمی‌کند. فایل WebP یا JPEG را در Paint باز کنید و با فرمت PNG یا JPG ذخیره کنید. اگر پسوند فایل `.jpeg` شد، آن را به `.jpg` تغییر دهید.
 - **پس‌زمینه:** باید مشکی خالص باشد. اگر مشکیِ عکس خیلی کم روشن‌تر از `#000000` باشد، شبیه‌ساز روی نمایشگر آن را مشکی نشان می‌دهد. خاکستریِ واضح را با [پرامت‌های اصلاح](#fix) درست کنید.
-- **فقط حالت تیره:** عکس‌های جدید و نهایی روی نمایشگر فقط در حالت تیره دیده می‌شوند. حالت روشن همان آیکون‌های قبلی را نشان می‌دهد. رینگ ولوم و آیکون مرورگر به این حالت‌ها ربطی ندارند.
 - **اولویت:** اگر قبلاً عکسی را از تب «تصاویر» گذاشته‌اید، همان نشان داده می‌شود. برای دیدن عکس پوشه‌ی `new`، در آن تب «بازگشت به دمو» را بزنید.
 - **لوگو:** پرامت ندارد، چون لوگوی واقعی برند شماست و هوش مصنوعی ممکن است شکل و نوشته‌اش را خراب کند. نسخه‌های PNG و JPG آن در `current` هست.
 - **فن چرخان:** چهار حالتی که فن دارند (`mode_fan`، `mode_pizza`، `mode_grillfan` و `mode_defrost`) به دو لایه تقسیم می‌شوند: `…_base` (بدون پره) و `…_blades` (فقط پره‌ها). برنامه فقط لایه‌ی پره‌ها را می‌چرخاند. اگر عکس یکی از این‌ها را عوض کردید، شعاع‌های `FAN` در `make_images.py` را هم بررسی کنید.
@@ -71,7 +70,7 @@ python image-kit/make_images.py
 
 **حین پخت و پایان پخت:** [✅ دما](#p-ic-temp) · [✅ زمان پخت](#p-ic-time) · [✅ توقف پخت](#p-ic-stop) · [✅ هشدار](#p-warn) · [✅ ۵ دقیقه بیشتر](#p-ic-plus) · [✅ ذخیره در برنامه‌های من](#p-ic-save) · [✅ بازگشت به خانه](#p-ic-home) · [✅ سرپوش غذا (نوش جان!)](#p-chef)
 
-**آیکون‌های ریز: تنظیمات و فهرست‌ها:** [زبان](#p-set-lang) · [ساعت](#p-set-clock) · [تاریخ](#p-set-date) · [حساسیت ضربه](#p-set-knock) · [ظاهر صفحه](#p-set-theme) · [حالت تیره](#p-ic-moon) · [حالت روشن](#p-ic-sun) · [شروع فوری](#p-ic-play) · [شروع با تأخیر](#p-ic-delay)
+**آیکون‌های ریز: تنظیمات و فهرست‌ها:** [زبان](#p-set-lang) · [ساعت](#p-set-clock) · [تاریخ](#p-set-date) · [حساسیت ضربه](#p-set-knock) · [شروع فوری](#p-ic-play) · [شروع با تأخیر](#p-ic-delay)
 
 **نشانگرهای خیلی ریز:** [نشانگر روشن بودن چراغ](#p-ui-lamp) · [تیک انتخاب](#p-ui-check) · [روشن کردن فر](#p-ui-power) · [آیکون تب مرورگر](#p-favicon)
 
@@ -436,7 +435,7 @@ Any text, letters, numbers, logos, brand marks, watermark or signature; hands, p
 <img src="current/png/mode_conv.png" width="140" alt="mode_conv">
 
 - **نام فایل:** `mode_conv.png` (یا `mode_conv.jpg`)
-- **محل نمایش:** فهرست حالت‌های پخت (۲۴۴ پیکسل)، خلاصه (۱۰۶)، حین پخت (۹۶). **این را اول بسازید**
+- **محل نمایش:** فهرست حالت‌های پخت (۲۴۴ پیکسل)، خلاصه (۹۶)، حین پخت (۹۶). **این را اول بسازید**
 
 ```text
 Create one oven cooking-mode icon: conventional heat (top and bottom heat).
@@ -490,7 +489,7 @@ Any text, letters, numbers, logos, brand marks, watermark or signature; hands, p
 <img src="current/png/mode_fan.png" width="140" alt="mode_fan">
 
 - **نام فایل:** `mode_fan.png` (یا `mode_fan.jpg`)
-- **محل نمایش:** فهرست حالت‌های پخت (۲۴۴ پیکسل)، خلاصه (۱۰۶)، حین پخت (۹۶)
+- **محل نمایش:** فهرست حالت‌های پخت (۲۴۴ پیکسل)، خلاصه (۹۶)، حین پخت (۹۶)
 
 ```text
 Create one oven cooking-mode icon: hot air (ring element with convection fan).
@@ -544,7 +543,7 @@ Any text, letters, numbers, logos, brand marks, watermark or signature; hands, p
 <img src="current/png/mode_pizza.png" width="140" alt="mode_pizza">
 
 - **نام فایل:** `mode_pizza.png` (یا `mode_pizza.jpg`)
-- **محل نمایش:** فهرست حالت‌های پخت (۲۴۴ پیکسل)، خلاصه (۱۰۶)، حین پخت (۹۶)
+- **محل نمایش:** فهرست حالت‌های پخت (۲۴۴ پیکسل)، خلاصه (۹۶)، حین پخت (۹۶)
 
 ```text
 Create one oven cooking-mode icon: pizza mode (bottom heat, ring element and convection fan).
@@ -598,7 +597,7 @@ Any text, letters, numbers, logos, brand marks, watermark or signature; hands, p
 <img src="current/png/mode_grill.png" width="140" alt="mode_grill">
 
 - **نام فایل:** `mode_grill.png` (یا `mode_grill.jpg`)
-- **محل نمایش:** فهرست حالت‌های پخت (۲۴۴ پیکسل)، خلاصه (۱۰۶)، حین پخت (۹۶)
+- **محل نمایش:** فهرست حالت‌های پخت (۲۴۴ پیکسل)، خلاصه (۹۶)، حین پخت (۹۶)
 
 ```text
 Create one oven cooking-mode icon: grill.
@@ -652,7 +651,7 @@ Any text, letters, numbers, logos, brand marks, watermark or signature; hands, p
 <img src="current/png/mode_grillfan.png" width="140" alt="mode_grillfan">
 
 - **نام فایل:** `mode_grillfan.png` (یا `mode_grillfan.jpg`)
-- **محل نمایش:** فهرست حالت‌های پخت (۲۴۴ پیکسل)، خلاصه (۱۰۶)، حین پخت (۹۶)
+- **محل نمایش:** فهرست حالت‌های پخت (۲۴۴ پیکسل)، خلاصه (۹۶)، حین پخت (۹۶)
 
 ```text
 Create one oven cooking-mode icon: fan grill (grill with convection fan).
@@ -706,7 +705,7 @@ Any text, letters, numbers, logos, brand marks, watermark or signature; hands, p
 <img src="current/png/mode_spit.png" width="140" alt="mode_spit">
 
 - **نام فایل:** `mode_spit.png` (یا `mode_spit.jpg`)
-- **محل نمایش:** فهرست حالت‌های پخت (۲۴۴ پیکسل)، خلاصه (۱۰۶)، حین پخت (۹۶)
+- **محل نمایش:** فهرست حالت‌های پخت (۲۴۴ پیکسل)، خلاصه (۹۶)، حین پخت (۹۶)
 
 ```text
 Create one oven cooking-mode icon: rotisserie (grill with rotating spit).
@@ -762,7 +761,7 @@ Any text, letters, numbers, logos, brand marks, watermark or signature; hands, p
 <img src="current/png/mode_bottom.png" width="140" alt="mode_bottom">
 
 - **نام فایل:** `mode_bottom.png` (یا `mode_bottom.jpg`)
-- **محل نمایش:** فهرست حالت‌های پخت (۲۴۴ پیکسل)، خلاصه (۱۰۶)، حین پخت (۹۶)
+- **محل نمایش:** فهرست حالت‌های پخت (۲۴۴ پیکسل)، خلاصه (۹۶)، حین پخت (۹۶)
 
 ```text
 Create one oven cooking-mode icon: bottom heat only.
@@ -816,7 +815,7 @@ Any text, letters, numbers, logos, brand marks, watermark or signature; hands, p
 <img src="current/png/mode_top.png" width="140" alt="mode_top">
 
 - **نام فایل:** `mode_top.png` (یا `mode_top.jpg`)
-- **محل نمایش:** فهرست حالت‌های پخت (۲۴۴ پیکسل)، خلاصه (۱۰۶)، حین پخت (۹۶)
+- **محل نمایش:** فهرست حالت‌های پخت (۲۴۴ پیکسل)، خلاصه (۹۶)، حین پخت (۹۶)
 
 ```text
 Create one oven cooking-mode icon: top heat only.
@@ -870,7 +869,7 @@ Any text, letters, numbers, logos, brand marks, watermark or signature; hands, p
 <img src="current/png/mode_defrost.png" width="140" alt="mode_defrost">
 
 - **نام فایل:** `mode_defrost.png` (یا `mode_defrost.jpg`)
-- **محل نمایش:** فهرست حالت‌های پخت (۲۴۴ پیکسل)، خلاصه (۱۰۶)، حین پخت (۹۶)
+- **محل نمایش:** فهرست حالت‌های پخت (۲۴۴ پیکسل)، خلاصه (۹۶)، حین پخت (۹۶)
 
 ```text
 Create one oven cooking-mode icon: defrost (fan only, no heat).
@@ -930,7 +929,7 @@ Any text, letters, numbers, logos, brand marks, watermark or signature; hands, p
 <img src="current/png/rec_pizza.png" width="140" alt="rec_pizza">
 
 - **نام فایل:** `rec_pizza.png` (یا `rec_pizza.jpg`)
-- **محل نمایش:** دستور پخت (۲۴۴ پیکسل)، خلاصه (۱۰۶)، حین پخت (۹۶)
+- **محل نمایش:** دستور پخت (۲۴۴ پیکسل)، خلاصه (۹۶)، حین پخت (۹۶)
 
 ```text
 Create one ultra-realistic studio food photograph: a whole freshly baked pizza.
@@ -977,7 +976,7 @@ Any text, letters, numbers, logos, brand marks, watermark or signature; hands, p
 <img src="current/png/rec_cake.png" width="140" alt="rec_cake">
 
 - **نام فایل:** `rec_cake.png` (یا `rec_cake.jpg`)
-- **محل نمایش:** دستور پخت (۲۴۴ پیکسل)، خلاصه (۱۰۶)، حین پخت (۹۶)
+- **محل نمایش:** دستور پخت (۲۴۴ پیکسل)، خلاصه (۹۶)، حین پخت (۹۶)
 
 ```text
 Create one ultra-realistic studio food photograph: a small chocolate layer cake with cream and a cherry.
@@ -1026,7 +1025,7 @@ Any text, letters, numbers, logos, brand marks, watermark or signature; hands, p
 <img src="current/png/rec_chicken.png" width="140" alt="rec_chicken">
 
 - **نام فایل:** `rec_chicken.png` (یا `rec_chicken.jpg`)
-- **محل نمایش:** دستور پخت (۲۴۴ پیکسل)، خلاصه (۱۰۶)، حین پخت (۹۶)
+- **محل نمایش:** دستور پخت (۲۴۴ پیکسل)، خلاصه (۹۶)، حین پخت (۹۶)
 
 ```text
 Create one ultra-realistic studio food photograph: a whole roast chicken.
@@ -1072,7 +1071,7 @@ Any text, letters, numbers, logos, brand marks, watermark or signature; hands, p
 <img src="current/png/rec_bread.png" width="140" alt="rec_bread">
 
 - **نام فایل:** `rec_bread.png` (یا `rec_bread.jpg`)
-- **محل نمایش:** دستور پخت (۲۴۴ پیکسل)، خلاصه (۱۰۶)، حین پخت (۹۶)
+- **محل نمایش:** دستور پخت (۲۴۴ پیکسل)، خلاصه (۹۶)، حین پخت (۹۶)
 
 ```text
 Create one ultra-realistic studio food photograph: a rustic artisan loaf of bread.
@@ -1119,7 +1118,7 @@ Any text, letters, numbers, logos, brand marks, watermark or signature; hands, p
 <img src="current/png/rec_cookie.png" width="140" alt="rec_cookie">
 
 - **نام فایل:** `rec_cookie.png` (یا `rec_cookie.jpg`)
-- **محل نمایش:** دستور پخت (۲۴۴ پیکسل)، خلاصه (۱۰۶)، حین پخت (۹۶)
+- **محل نمایش:** دستور پخت (۲۴۴ پیکسل)، خلاصه (۹۶)، حین پخت (۹۶)
 
 ```text
 Create one ultra-realistic studio food photograph: a single large chocolate chip cookie.
@@ -1166,7 +1165,7 @@ Any text, letters, numbers, logos, brand marks, watermark or signature; hands, p
 <img src="current/png/rec_fish.png" width="140" alt="rec_fish">
 
 - **نام فایل:** `rec_fish.png` (یا `rec_fish.jpg`)
-- **محل نمایش:** دستور پخت (۲۴۴ پیکسل)، خلاصه (۱۰۶)، حین پخت (۹۶)
+- **محل نمایش:** دستور پخت (۲۴۴ پیکسل)، خلاصه (۹۶)، حین پخت (۹۶)
 
 ```text
 Create one ultra-realistic studio food photograph: a whole oven-roasted fish with lemon.
@@ -1213,7 +1212,7 @@ Any text, letters, numbers, logos, brand marks, watermark or signature; hands, p
 <img src="current/png/rec_lasagna.png" width="140" alt="rec_lasagna">
 
 - **نام فایل:** `rec_lasagna.png` (یا `rec_lasagna.jpg`)
-- **محل نمایش:** دستور پخت (۲۴۴ پیکسل)، خلاصه (۱۰۶)، حین پخت (۹۶)
+- **محل نمایش:** دستور پخت (۲۴۴ پیکسل)، خلاصه (۹۶)، حین پخت (۹۶)
 
 ```text
 Create one ultra-realistic studio food photograph: a thick square portion of lasagna.
@@ -1260,7 +1259,7 @@ Any text, letters, numbers, logos, brand marks, watermark or signature; hands, p
 <img src="current/png/rec_veg.png" width="140" alt="rec_veg">
 
 - **نام فایل:** `rec_veg.png` (یا `rec_veg.jpg`)
-- **محل نمایش:** دستور پخت (۲۴۴ پیکسل)، خلاصه (۱۰۶)، حین پخت (۹۶)
+- **محل نمایش:** دستور پخت (۲۴۴ پیکسل)، خلاصه (۹۶)، حین پخت (۹۶)
 
 ```text
 Create one ultra-realistic studio food photograph: a compact arrangement of roasted vegetables.
@@ -1313,7 +1312,7 @@ Any text, letters, numbers, logos, brand marks, watermark or signature; hands, p
 <img src="current/png/pr_defrost.png" width="140" alt="pr_defrost">
 
 - **نام فایل:** `pr_defrost.png` (یا `pr_defrost.jpg`)
-- **محل نمایش:** منوی کاربردی (۲۴۴ پیکسل)، خلاصه (۱۰۶)، حین پخت (۹۶)
+- **محل نمایش:** منوی کاربردی (۲۴۴ پیکسل)، خلاصه (۹۶)، حین پخت (۹۶)
 
 ```text
 Create one premium 3D interface icon: a snowflake with a melting water drop, meaning "defrost".
@@ -1361,7 +1360,7 @@ Any text, letters, numbers, logos, brand marks, watermark or signature; hands, p
 <img src="current/png/pr_keepwarm.png" width="140" alt="pr_keepwarm">
 
 - **نام فایل:** `pr_keepwarm.png` (یا `pr_keepwarm.jpg`)
-- **محل نمایش:** منوی کاربردی (۲۴۴ پیکسل)، خلاصه (۱۰۶)، حین پخت (۹۶)
+- **محل نمایش:** منوی کاربردی (۲۴۴ پیکسل)، خلاصه (۹۶)، حین پخت (۹۶)
 
 ```text
 Create one premium 3D interface icon: a warm bowl with rising heat, meaning "keep warm".
@@ -1409,7 +1408,7 @@ Any text, letters, numbers, logos, brand marks, watermark or signature; hands, p
 <img src="current/png/pr_dough.png" width="140" alt="pr_dough">
 
 - **نام فایل:** `pr_dough.png` (یا `pr_dough.jpg`)
-- **محل نمایش:** منوی کاربردی (۲۴۴ پیکسل)، خلاصه (۱۰۶)، حین پخت (۹۶)
+- **محل نمایش:** منوی کاربردی (۲۴۴ پیکسل)، خلاصه (۹۶)، حین پخت (۹۶)
 
 ```text
 Create one premium 3D interface icon: dough rising in a bowl, meaning "dough proofing".
@@ -2079,146 +2078,9 @@ AVOID:
 Any text, letters, numbers, logos, brand marks, watermark or signature; hands, people or animals; extra objects, duplicates or several versions in one image; icon sheets, mock-ups, phone or screen frames; 3D effects, gradients, shadows, thin hairlines, sketchy or hand-drawn lines, decorative extras; blur, noise, film grain, jagged edges; any background other than pure #000000.
 ```
 
-<a id="p-set-theme"></a>
-
-## ۴۱. ظاهر صفحه
-
-<img src="current/png/set_theme.png" width="140" alt="set_theme">
-
-- **نام فایل:** `set_theme.png` (یا `set_theme.jpg`)
-- **محل نمایش:** تنظیمات، ۲۸ پیکسل
-
-```text
-Create one bold, minimal interface pictogram: a half-filled circle, meaning "screen appearance".
-
-If a reference image is attached, use it only for the idea and the layout. Redraw it completely in the style described below; do not copy its flat look.
-
-SUBJECT:
-One perfect circle split exactly in half by a vertical edge through its centre.
-- Outline: one complete white circle.
-- Right half: completely filled with solid teal that directly touches the white outline (no gap), with a perfectly straight vertical left edge.
-- Left half: pure black and empty.
-No sun, no moon, no rays, no extra dividing line, no gradient between the two halves and no other marks.
-
-STYLE:
-Bold minimalist pictogram from the interface of a luxury built-in oven. Pure flat 2D vector look, straight front view, no perspective, no 3D, no bevel, no texture and no lighting effects. It is displayed extremely small (28 x 28 px), so simplicity matters more than detail: only the few shapes listed in the subject section, nothing else.
-
-LINE AND SHAPE RULES (the subject section wins if it says something different):
-- All lines have one single uniform thickness of about 8 to 9% of the image width, with fully round caps and smooth round joins.
-- Every gap between two separate shapes is at least as wide as one line, so nothing merges when the icon is scaled down.
-- Geometry is mathematically clean: true circles, straight lines, exact symmetry where described, optically centred.
-- Solid, fully opaque, evenly filled colours: no gradients, no outlines around the lines, no glow, no shadow.
-
-COLOURS (use only these):
-- White #EEF1F5 for the circle outline
-- Brand teal #0FA99C for the filled right half
-
-QUALITY:
-Looks like a professionally drawn vector icon exported to a bitmap: razor-sharp edges, perfect anti-aliasing, high contrast against the black.
-
-BACKGROUND (very important):
-One single flat colour: pure solid black, exact hex #000000 (RGB 0, 0, 0), filling the whole square from edge to edge. No gradient, no vignette, no dark grey, no navy tint, no floor, no table, no wall, no horizon line, no reflection under the subject, no cast shadow, no dust, no background pattern, no border, no badge, and no circle, tile or card behind the subject. No glow or light spill on the background at all. The four corners and all four edges must be pure #000000.
-
-FORMAT:
-Square 1:1 image, at least 1024 x 1024 px, opaque (no transparency and no checkerboard pattern). Exactly one subject, perfectly centred. It fills about 78% of the width or height (whichever is larger), with clear black margins on every side. Nothing touches or is cropped by the edges.
-
-AVOID:
-Any text, letters, numbers, logos, brand marks, watermark or signature; hands, people or animals; extra objects, duplicates or several versions in one image; icon sheets, mock-ups, phone or screen frames; 3D effects, gradients, shadows, thin hairlines, sketchy or hand-drawn lines, decorative extras; blur, noise, film grain, jagged edges; any background other than pure #000000.
-```
-
-<a id="p-ic-moon"></a>
-
-## ۴۲. حالت تیره
-
-<img src="current/png/ic_moon.png" width="140" alt="ic_moon">
-
-- **نام فایل:** `ic_moon.png` (یا `ic_moon.jpg`)
-- **محل نمایش:** تنظیمات ← ظاهر صفحه، ۲۸ پیکسل
-
-```text
-Create one bold, minimal interface pictogram: a crescent moon, meaning "dark theme".
-
-If a reference image is attached, use it only for the idea and the layout. Redraw it completely in the style described below; do not copy its flat look.
-
-SUBJECT:
-One single crescent moon.
-- Shape: a clean, plump crescent made from one large circle with a slightly smaller circle cut out of its upper right. The open side faces the upper right, and the thickest part of the crescent is at the lower left, where it is about 28% of the moon's width. Both tips are softly rounded.
-- Fill: the crescent is completely solid, with no outline.
-The crescent is optically centred in the image. No stars, no face, no clouds, no craters and no full-moon disc behind it.
-
-STYLE:
-Bold minimalist pictogram from the interface of a luxury built-in oven. Pure flat 2D vector look, straight front view, no perspective, no 3D, no bevel, no texture and no lighting effects. It is displayed extremely small (28 x 28 px), so simplicity matters more than detail: only the few shapes listed in the subject section, nothing else.
-
-LINE AND SHAPE RULES (the subject section wins if it says something different):
-- All lines have one single uniform thickness of about 8 to 9% of the image width, with fully round caps and smooth round joins.
-- Every gap between two separate shapes is at least as wide as one line, so nothing merges when the icon is scaled down.
-- Geometry is mathematically clean: true circles, straight lines, exact symmetry where described, optically centred.
-- Solid, fully opaque, evenly filled colours: no gradients, no outlines around the lines, no glow, no shadow.
-
-COLOURS (use only these):
-- Light teal #5FD8CC for the whole crescent
-
-QUALITY:
-Looks like a professionally drawn vector icon exported to a bitmap: razor-sharp edges, perfect anti-aliasing, high contrast against the black.
-
-BACKGROUND (very important):
-One single flat colour: pure solid black, exact hex #000000 (RGB 0, 0, 0), filling the whole square from edge to edge. No gradient, no vignette, no dark grey, no navy tint, no floor, no table, no wall, no horizon line, no reflection under the subject, no cast shadow, no dust, no background pattern, no border, no badge, and no circle, tile or card behind the subject. No glow or light spill on the background at all. The four corners and all four edges must be pure #000000.
-
-FORMAT:
-Square 1:1 image, at least 1024 x 1024 px, opaque (no transparency and no checkerboard pattern). Exactly one subject, perfectly centred. It fills about 78% of the width or height (whichever is larger), with clear black margins on every side. Nothing touches or is cropped by the edges.
-
-AVOID:
-Any text, letters, numbers, logos, brand marks, watermark or signature; hands, people or animals; extra objects, duplicates or several versions in one image; icon sheets, mock-ups, phone or screen frames; 3D effects, gradients, shadows, thin hairlines, sketchy or hand-drawn lines, decorative extras; blur, noise, film grain, jagged edges; any background other than pure #000000.
-```
-
-<a id="p-ic-sun"></a>
-
-## ۴۳. حالت روشن
-
-<img src="current/png/ic_sun.png" width="140" alt="ic_sun">
-
-- **نام فایل:** `ic_sun.png` (یا `ic_sun.jpg`)
-- **محل نمایش:** تنظیمات ← ظاهر صفحه، ۲۸ پیکسل
-
-```text
-Create one bold, minimal interface pictogram: a sun, meaning "light theme".
-
-If a reference image is attached, use it only for the idea and the layout. Redraw it completely in the style described below; do not copy its flat look.
-
-SUBJECT:
-One simple, perfectly symmetrical sun.
-- Core: one solid circle in the exact centre, about 34% of the image width in diameter.
-- Rays: exactly eight identical, short, straight rays with round ends, at exact 45-degree steps (up, down, left, right and the four diagonals). Each ray is about 13% of the image width long, including its round ends, and points straight away from the centre. The gap between the core and every ray is the same and clearly visible.
-No face, no clouds, no triangular or wavy rays and no glow.
-
-STYLE:
-Bold minimalist pictogram from the interface of a luxury built-in oven. Pure flat 2D vector look, straight front view, no perspective, no 3D, no bevel, no texture and no lighting effects. It is displayed extremely small (28 x 28 px), so simplicity matters more than detail: only the few shapes listed in the subject section, nothing else.
-
-LINE AND SHAPE RULES (the subject section wins if it says something different):
-- All lines have one single uniform thickness of about 7 to 8% of the image width, with fully round caps and smooth round joins.
-- Every gap between two separate shapes is at least as wide as one line, so nothing merges when the icon is scaled down.
-- Geometry is mathematically clean: true circles, straight lines, exact symmetry where described, optically centred.
-- Solid, fully opaque, evenly filled colours: no gradients, no outlines around the lines, no glow, no shadow.
-
-COLOURS (use only these):
-- Warm amber #FFC078 for the core and all rays
-
-QUALITY:
-Looks like a professionally drawn vector icon exported to a bitmap: razor-sharp edges, perfect anti-aliasing, high contrast against the black.
-
-BACKGROUND (very important):
-One single flat colour: pure solid black, exact hex #000000 (RGB 0, 0, 0), filling the whole square from edge to edge. No gradient, no vignette, no dark grey, no navy tint, no floor, no table, no wall, no horizon line, no reflection under the subject, no cast shadow, no dust, no background pattern, no border, no badge, and no circle, tile or card behind the subject. No glow or light spill on the background at all. The four corners and all four edges must be pure #000000.
-
-FORMAT:
-Square 1:1 image, at least 1024 x 1024 px, opaque (no transparency and no checkerboard pattern). Exactly one subject, perfectly centred. It fills about 80% of the width or height (whichever is larger), with clear black margins on every side. Nothing touches or is cropped by the edges.
-
-AVOID:
-Any text, letters, numbers, logos, brand marks, watermark or signature; hands, people or animals; extra objects, duplicates or several versions in one image; icon sheets, mock-ups, phone or screen frames; 3D effects, gradients, shadows, thin hairlines, sketchy or hand-drawn lines, decorative extras; blur, noise, film grain, jagged edges; any background other than pure #000000.
-```
-
 <a id="p-ic-play"></a>
 
-## ۴۴. شروع فوری
+## ۴۱. شروع فوری
 
 <img src="current/png/ic_play.png" width="140" alt="ic_play">
 
@@ -2264,7 +2126,7 @@ Any text, letters, numbers, logos, brand marks, watermark or signature; hands, p
 
 <a id="p-ic-delay"></a>
 
-## ۴۵. شروع با تأخیر
+## ۴۲. شروع با تأخیر
 
 <img src="current/png/ic_delay.png" width="140" alt="ic_delay">
 
@@ -2316,7 +2178,7 @@ Any text, letters, numbers, logos, brand marks, watermark or signature; hands, p
 
 <a id="p-ui-lamp"></a>
 
-## ۴۶. نشانگر روشن بودن چراغ
+## ۴۳. نشانگر روشن بودن چراغ
 
 <img src="current/png/ui_lamp.png" width="140" alt="ui_lamp">
 
@@ -2361,7 +2223,7 @@ Any text, letters, numbers, logos, brand marks, watermark or signature; hands, p
 
 <a id="p-ui-check"></a>
 
-## ۴۷. تیک انتخاب
+## ۴۴. تیک انتخاب
 
 <img src="current/png/ui_check.png" width="140" alt="ui_check">
 
@@ -2406,7 +2268,7 @@ Any text, letters, numbers, logos, brand marks, watermark or signature; hands, p
 
 <a id="p-ui-power"></a>
 
-## ۴۸. روشن کردن فر
+## ۴۵. روشن کردن فر
 
 <img src="current/png/ui_power.png" width="140" alt="ui_power">
 
@@ -2451,7 +2313,7 @@ Any text, letters, numbers, logos, brand marks, watermark or signature; hands, p
 
 <a id="p-favicon"></a>
 
-## ۴۹. آیکون تب مرورگر
+## ۴۶. آیکون تب مرورگر
 
 <img src="current/png/favicon.png" width="140" alt="favicon">
 
@@ -2502,7 +2364,7 @@ Any text, letters, numbers, logos, brand marks, watermark or signature; hands, p
 
 <a id="p-knob-ring"></a>
 
-## ۵۰. رینگ استیل
+## ۴۷. رینگ استیل
 
 <img src="current/png/knob_ring.png" width="140" alt="knob_ring">
 

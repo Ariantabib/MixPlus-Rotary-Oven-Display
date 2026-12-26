@@ -13,7 +13,7 @@
     const ok = (p) => p && p.nodes && Array.isArray(p.modes) && (p.version || 1) >= 2;
     if (ok(local) && (!ok(file) || (local.savedAt || 0) >= (file.savedAt || 0))) return local;
     if (ok(file)) return A.clone(file);
-    return fresh; // older saved projects (before the RTL / theme update) start from the new default
+    return fresh; // older saved projects (before the RTL update) start from the new default
   }
   A.save = A.debounce(() => {
     try { localStorage.setItem(STORE, JSON.stringify(A.project)); }
@@ -31,8 +31,6 @@
     A.editor.ED_reset && A.editor.ED_reset();
     A.editor.renderGraph();
     A.editor.renderInspector();
-    if (document.body.classList.contains('tab-assets')) A.editor.renderAssets();
-    if (document.body.classList.contains('tab-data')) A.editor.renderData();
   }
   function doUndo() {
     if (!undo.length) return A.notify('چیزی برای برگشت نیست');
@@ -120,11 +118,10 @@
 
   /* ---------- tabs ---------- */
   function setTab(tab) {
+    if (tab !== 'flow') tab = 'sim';
     document.body.className = document.body.className.replace(/\btab-\w+/g, '').trim() + ' tab-' + tab;
     A.$$('.tabs button').forEach((b) => b.classList.toggle('on', b.dataset.tab === tab));
     if (tab === 'flow') { A.editor.renderGraph(); A.editor.renderInspector(); }
-    if (tab === 'assets') A.editor.renderAssets();
-    if (tab === 'data') A.editor.renderData();
     setTimeout(() => { A.knob.resize(); if (tab === 'flow') A.editor.drawEdges(); }, 30);
     try { localStorage.setItem(STORE + '-tab', tab); } catch (e) {}
   }
@@ -238,9 +235,7 @@
     A.loadDropIns(A.editor.allAssetKeys()).then(() => {
       if (!Object.keys(A.dropIns).length) return;
       E.refresh();
-      if (document.body.classList.contains('tab-assets')) A.editor.renderAssets();
       if (document.body.classList.contains('tab-flow')) A.editor.renderGraph();
-      if (document.body.classList.contains('tab-data')) A.editor.renderData();
     });
 
     let last = performance.now();

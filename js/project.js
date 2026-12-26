@@ -121,9 +121,8 @@
             { id: 'clock', label: L('ساعت', 'Clock', 'Saat'), icon: 'set_clock' },
             { id: 'date', label: L('تاریخ', 'Date', 'Tarih'), icon: 'set_date' },
             { id: 'knock', label: L('حساسیت ضربه', 'Knock sensitivity', 'Vuruş hassasiyeti'), icon: 'set_knock' },
-            { id: 'theme', label: L('ظاهر صفحه', 'Appearance', 'Görünüm'), icon: 'set_theme' },
           ],
-          on: { 'item:theme': { to: 'set_theme' }, 'item:lang': { to: 'set_lang' }, 'item:clock': { to: 'set_clock' }, 'item:date': { to: 'set_date' }, 'item:knock': { to: 'set_knock' }, long_press: { to: '@back' } },
+          on: { 'item:lang': { to: 'set_lang' }, 'item:clock': { to: 'set_clock' }, 'item:date': { to: 'set_date' }, 'item:knock': { to: 'set_knock' }, long_press: { to: '@back' } },
         },
         set_lang: {
           type: 'menu', title: L('زبان', 'Language'), x: 1320, y: 760,
@@ -154,19 +153,6 @@
             'item:high': { to: '@back', action: 'set', arg: 'knock=high' },
             'item:medium': { to: '@back', action: 'set', arg: 'knock=medium' },
             'item:low': { to: '@back', action: 'set', arg: 'knock=low' },
-            long_press: { to: '@back' },
-          },
-        },
-        set_theme: {
-          type: 'menu', title: L('ظاهر صفحه', 'Appearance'), x: 1320, y: 1440,
-          params: { layout: 'list', header: L('ظاهر صفحه', 'Appearance', 'Görünüm'), checkField: 'theme' },
-          items: [
-            { id: 'dark', label: L('تیره', 'Dark', 'Koyu'), icon: 'ic_moon' },
-            { id: 'light', label: L('روشن', 'Light', 'Açık'), icon: 'ic_sun' },
-          ],
-          on: {
-            'item:dark': { to: '@back', action: 'set', arg: 'theme=dark' },
-            'item:light': { to: '@back', action: 'set', arg: 'theme=light' },
             long_press: { to: '@back' },
           },
         },
@@ -247,6 +233,19 @@
   };
 
   A.upgradeProject = function (p) {
+    // Remove obsolete settings from imported projects and browser snapshots.
+    delete p.nodes.set_theme;
+    if (p.start === 'set_theme') p.start = 'off';
+    for (const node of Object.values(p.nodes)) {
+      for (const [trigger, edge] of Object.entries(node.on || {})) {
+        if (edge?.to !== 'set_theme' && !/^theme=/.test(edge?.arg || '')) continue;
+        delete node.on[trigger];
+        if (node.items) node.items = node.items.filter(item => 'item:' + item.id !== trigger);
+      }
+    }
+    for (const key of Object.keys(p.assets || {})) {
+      if (key.endsWith('@light') || ['set_theme', 'ic_sun', 'ic_moon'].includes(key)) delete p.assets[key];
+    }
     if (p.version !== 2) return p;
     const defaults = A.defaultProject();
     const clock = p.nodes.off;

@@ -1,10 +1,9 @@
 ﻿/* Demo (placeholder) artwork, drawn as SVG line icons.
-   Colour rules: foreground = white (dark theme) / near-black (light theme),
+   Colour rules: foreground = white,
    brand teal = interface accents, orange = anything that means heat.
    Finished pictures (transparent WebP) are in assets/ui and listed in assets/ui/pictures.js (made by image-kit/make_images.py).
    To try a new one on this computer: save it, named after its key, in image-kit/new/ (see image-kit/PROMPTS.md).
-   Every key can also be replaced by a PNG in the «تصاویر» tab. A key ending in "@light"
-   (e.g. home_cook@light) is used instead when the oven UI is in light theme. */
+   Project assets can override individual keys with PNG paths. */
 (function () {
   const A = (window.App = window.App || {});
   const svg = (body) =>
@@ -63,7 +62,7 @@
     mode_meat_probe: svg(`${ln('M110 90 C142 90 140 125 156 125 S176 112 176 99 V82', TEAL2, 7)}
       ${ln('M168 81 H184 V68 H168 Z', FG, 5)}<path d="M37 163 L52 139 L93 98 L100 105 L58 146 Z" fill="${FG}"/>
       ${ln('M97 101 L112 86', FG, 15)}<circle cx="37" cy="163" r="5" fill="${TEAL2}"/>`),
-    logo: 'assets/brand-logo.webp', // MIX+ brand logo (white text — shown as-is in dark theme)
+    logo: 'assets/brand-logo.webp', // MIX+ brand logo (white text)
     chef: svg(`<defs>${GLOW}</defs>
       <path d="M40 142 a60 60 0 0 1 120 0 Z" fill="none" stroke="${FG}" stroke-width="8" stroke-linejoin="round"/>${ln('M26 150 H174', FG, 9)}<circle cx="100" cy="74" r="8" fill="${FG}"/>
       <g filter="url(#g)" fill="${TEAL2}"><path d="M42 50 l4 10 l10 4 l-10 4 l-4 10 l-4 -10 l-10 -4 l10 -4z"/><path d="M160 40 l3 8 l8 3 l-8 3 l-3 8 l-3 -8 l-8 -3 l8 -3z"/></g>
@@ -103,9 +102,6 @@
     set_date: svg(`<rect x="36" y="44" width="128" height="120" rx="20" fill="none" stroke="${FG}" stroke-width="9"/>${ln('M36 84 H164', FG, 9)}${ln('M70 30 V56 M130 30 V56', FG, 9)}
       <rect x="62" y="104" width="20" height="18" rx="5" fill="${TEAL}"/><rect x="94" y="104" width="20" height="18" rx="5" fill="${DM}"/><rect x="126" y="104" width="20" height="18" rx="5" fill="${DM}"/><rect x="62" y="134" width="20" height="18" rx="5" fill="${DM}"/>`),
     set_knock: svg(`<circle cx="82" cy="110" r="34" fill="none" stroke="${FG}" stroke-width="9"/>${ln('M134 70 a56 56 0 0 1 0 84 M150 50 a84 84 0 0 1 0 124', TEAL, 8)}`),
-    set_theme: svg(`<circle cx="100" cy="100" r="64" fill="none" stroke="${FG}" stroke-width="9"/><path d="M100 36 a64 64 0 0 1 0 128 z" fill="${TEAL}"/>`),
-    ic_sun: svg(`<circle cx="100" cy="100" r="34" fill="none" stroke="${HEAT2}" stroke-width="9"/>${ln('M100 24 V42 M100 158 V176 M24 100 H42 M158 100 H176 M46 46 l12 12 M142 142 l12 12 M46 154 l12 -12 M142 58 l12 -12', HEAT2, 9)}`),
-    ic_moon: svg(`<path d="M128 34 a70 70 0 1 0 38 108 a58 58 0 0 1 -38 -108z" fill="none" stroke="${TEAL2}" stroke-width="9" stroke-linejoin="round"/>`),
 
     rec_pizza: svg(`<circle cx="100" cy="100" r="78" fill="#e3a052"/><circle cx="100" cy="100" r="66" fill="#ffcf5c"/>
       <g fill="#d9412e"><circle cx="76" cy="78" r="11"/><circle cx="124" cy="74" r="10"/><circle cx="118" cy="122" r="12"/><circle cx="78" cy="126" r="10"/><circle cx="100" cy="100" r="9"/></g>
@@ -131,7 +127,7 @@
   A.demoAssets.ui_power = s24(`<path d="M12 3v8M6.4 6.6a8 8 0 1 0 11.2 0" stroke="${TEAL}" stroke-width="2"/>`);
   A.demoAssets.favicon = svg(`<circle cx="100" cy="100" r="94" fill="#050607"/><path d="M84 44h32v40h40v32h-40v40H84v-40H44V84h40z" fill="${TEAL}"/>`);
 
-  /* Drop-in pictures: image-kit/new/<key>.png (or .jpg) is shown instead of everything else, dark theme only.
+  /* Drop-in pictures: image-kit/new/<key>.png (or .jpg) is shown instead of everything else.
      Only on this computer (double-click or local server): the online version loads just the finished pictures.
      Probed with <img>, so it also works when index.html is opened by double-click (file://). */
   const DROP_DIR = 'image-kit/new/';
@@ -155,22 +151,15 @@
     return Promise.all(keys.map((k) => probe(k, ['png', 'jpg'])));
   };
 
-  /* Light theme: swap the line colours of demo SVGs so they stay visible on a white screen. */
-  const SWAP = [[FG, '#1b2127'], [DM, '#c9ced4'], [TEAL2, '#0b8f84'], [LAMP, '#f0b429'], [HEAT2, '#f08a2a'], ['#8fdcff', '#2a9bd6']];
-  const lightify = (uri) => SWAP.reduce((u, [a, b]) => u.split(encodeURIComponent(a)).join(encodeURIComponent(b)), uri);
-  const isLight = () => A.engine && A.engine.ctx.theme === 'light';
-
   A.hasAsset = (key) => !!(key && ((A.project && A.project.assets && A.project.assets[key]) || A.demoAssets[key]));
 
   /* Asset lookup: project override (PNG data URL or path) -> image-kit/new picture -> finished picture -> demo art -> generated oven glyph. */
-  A.asset = function (key, forceTheme) {
+  A.asset = function (key) {
     if (!key) return '';
     const P = A.project;
-    const light = forceTheme ? forceTheme === 'light' : isLight();
-    if (light && P && P.assets && P.assets[key + '@light']) return P.assets[key + '@light'];
     if (P && P.assets && P.assets[key]) return P.assets[key];
     const k = key === 'home_lamp' ? 'home_lamp_off' : key;
-    if (!light && (A.dropIns[k] || A.pictures[k])) return A.dropIns[k] || A.pictures[k]; // designed for the dark theme
+    if (A.dropIns[k] || A.pictures[k]) return A.dropIns[k] || A.pictures[k];
     let v = A.demoAssets[key];
     if (!v && String(key).indexOf('mode_') === 0 && P) {
       const m = P.modes.find((x) => 'mode_' + x.id === key);
@@ -178,7 +167,7 @@
     }
     if (!v && (/\.(png|jpe?g|svg|webp|gif)$/i.test(key) || key.indexOf('data:') === 0)) return key;
     if (!v) v = svg(`<rect x="30" y="30" width="140" height="140" rx="24" fill="none" stroke="${DM}" stroke-width="6" stroke-dasharray="14 10"/><text x="100" y="112" text-anchor="middle" font-size="22" fill="#8a919c" font-family="Arial">${A.esc(key)}</text>`);
-    return light && v.indexOf('data:image/svg') === 0 ? lightify(v) : v;
+    return v;
   };
 
   /* The two layers of a picture whose fan is on, or null when the shown picture has no turning fan
@@ -187,7 +176,7 @@
     const src = A.asset(key), m = A.project && A.project.modes.find((x) => 'mode_' + x.id === key);
     if (!m || (m.relays || []).indexOf('fan') < 0) return null;
     if (A.fans[key] && src === A.pictures[key]) return A.fans[key];
-    const draw = (part) => (isLight() ? lightify(A.ovenIcon(m.relays, part)) : A.ovenIcon(m.relays, part));
+    const draw = (part) => A.ovenIcon(m.relays, part);
     return src === draw() ? { base: draw('base'), blades: draw('blades'), x: 50, y: 50.5, size: 100 } : null;
   };
 })();

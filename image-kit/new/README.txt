@@ -54,9 +54,6 @@
   set_clock.png   (ساعت)
   set_date.png   (تاریخ)
   set_knock.png   (حساسیت ضربه)
-  set_theme.png   (ظاهر صفحه)
-  ic_moon.png   (حالت تیره)
-  ic_sun.png   (حالت روشن)
   ic_play.png   (شروع فوری)
   ic_delay.png   (شروع با تأخیر)
 

@@ -1,4 +1,4 @@
-/* Made by image-kit/make_images.py: transparent pictures that replace the demo icons (dark theme). */
+/* Made by image-kit/make_images.py: transparent pictures that replace the demo icons. */
 (window.App = window.App || {}).pictures = {
   "chef": "assets/ui/chef.webp",
   "home_cook": "assets/ui/home_cook.webp",

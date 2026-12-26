@@ -4,7 +4,7 @@
   const A = (window.App = window.App || {});
   const E = (A.engine = { history: [], cur: null, view: null, mem: {}, enterAt: 0, idleFired: false });
   const ctx = (E.ctx = {
-    lang: 'fa', theme: 'dark', knock: 'medium', lamp: false, power: false, clockOffset: 0,
+    lang: 'fa', knock: 'medium', lamp: false, power: false, clockOffset: 0,
     sel: null, cook: null, ovenTemp: 24, speed: 10, lastInput: 0,
   });
   let P = null;

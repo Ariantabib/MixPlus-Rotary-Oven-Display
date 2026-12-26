@@ -1,0 +1,392 @@
+[
+  {
+    "id": "sleep",
+    "option": "",
+    "name": "sleep"
+  },
+  {
+    "id": "off",
+    "option": "",
+    "name": "off"
+  },
+  {
+    "id": "welcome",
+    "option": "",
+    "name": "welcome"
+  },
+  {
+    "id": "home",
+    "option": "cook",
+    "name": "home__cook"
+  },
+  {
+    "id": "home",
+    "option": "recipes",
+    "name": "home__recipes"
+  },
+  {
+    "id": "home",
+    "option": "practical",
+    "name": "home__practical"
+  },
+  {
+    "id": "home",
+    "option": "lamp",
+    "name": "home__lamp"
+  },
+  {
+    "id": "home",
+    "option": "settings",
+    "name": "home__settings"
+  },
+  {
+    "id": "modes",
+    "option": "conv",
+    "name": "modes__conv"
+  },
+  {
+    "id": "modes",
+    "option": "fan",
+    "name": "modes__fan"
+  },
+  {
+    "id": "modes",
+    "option": "pizza",
+    "name": "modes__pizza"
+  },
+  {
+    "id": "modes",
+    "option": "grill",
+    "name": "modes__grill"
+  },
+  {
+    "id": "modes",
+    "option": "grillfan",
+    "name": "modes__grillfan"
+  },
+  {
+    "id": "modes",
+    "option": "spit",
+    "name": "modes__spit"
+  },
+  {
+    "id": "modes",
+    "option": "spit_empty",
+    "name": "modes__spit_empty"
+  },
+  {
+    "id": "modes",
+    "option": "meat_probe",
+    "name": "modes__meat_probe"
+  },
+  {
+    "id": "modes",
+    "option": "bottom",
+    "name": "modes__bottom"
+  },
+  {
+    "id": "modes",
+    "option": "top",
+    "name": "modes__top"
+  },
+  {
+    "id": "modes",
+    "option": "defrost",
+    "name": "modes__defrost"
+  },
+  {
+    "id": "recipes",
+    "option": "pizza",
+    "name": "recipes__pizza"
+  },
+  {
+    "id": "recipes",
+    "option": "cake",
+    "name": "recipes__cake"
+  },
+  {
+    "id": "recipes",
+    "option": "chicken",
+    "name": "recipes__chicken"
+  },
+  {
+    "id": "recipes",
+    "option": "bread",
+    "name": "recipes__bread"
+  },
+  {
+    "id": "recipes",
+    "option": "cookie",
+    "name": "recipes__cookie"
+  },
+  {
+    "id": "recipes",
+    "option": "fish",
+    "name": "recipes__fish"
+  },
+  {
+    "id": "recipes",
+    "option": "lasagna",
+    "name": "recipes__lasagna"
+  },
+  {
+    "id": "recipes",
+    "option": "veg",
+    "name": "recipes__veg"
+  },
+  {
+    "id": "practical",
+    "option": "defrost",
+    "name": "practical__defrost"
+  },
+  {
+    "id": "practical",
+    "option": "keepwarm",
+    "name": "practical__keepwarm"
+  },
+  {
+    "id": "practical",
+    "option": "dough",
+    "name": "practical__dough"
+  },
+  {
+    "id": "practical",
+    "option": "saved",
+    "name": "practical__saved"
+  },
+  {
+    "id": "saved",
+    "option": "",
+    "name": "saved"
+  },
+  {
+    "id": "settings",
+    "option": "lang",
+    "name": "settings__lang"
+  },
+  {
+    "id": "settings",
+    "option": "clock",
+    "name": "settings__clock"
+  },
+  {
+    "id": "settings",
+    "option": "date",
+    "name": "settings__date"
+  },
+  {
+    "id": "settings",
+    "option": "knock",
+    "name": "settings__knock"
+  },
+  {
+    "id": "set_lang",
+    "option": "fa",
+    "name": "set_lang__fa"
+  },
+  {
+    "id": "set_lang",
+    "option": "en",
+    "name": "set_lang__en"
+  },
+  {
+    "id": "set_lang",
+    "option": "tr",
+    "name": "set_lang__tr"
+  },
+  {
+    "id": "set_clock",
+    "option": "",
+    "name": "set_clock"
+  },
+  {
+    "id": "set_date",
+    "option": "",
+    "name": "set_date"
+  },
+  {
+    "id": "set_knock",
+    "option": "high",
+    "name": "set_knock__high"
+  },
+  {
+    "id": "set_knock",
+    "option": "medium",
+    "name": "set_knock__medium"
+  },
+  {
+    "id": "set_knock",
+    "option": "low",
+    "name": "set_knock__low"
+  },
+  {
+    "id": "setup",
+    "option": "",
+    "name": "setup"
+  },
+  {
+    "id": "set_temp",
+    "option": "",
+    "name": "set_temp"
+  },
+  {
+    "id": "set_time",
+    "option": "",
+    "name": "set_time"
+  },
+  {
+    "id": "set_probe",
+    "option": "",
+    "name": "set_probe"
+  },
+  {
+    "id": "set_start",
+    "option": "now",
+    "name": "set_start__now"
+  },
+  {
+    "id": "set_start",
+    "option": "preheat",
+    "name": "set_start__preheat"
+  },
+  {
+    "id": "set_start",
+    "option": "delay",
+    "name": "set_start__delay"
+  },
+  {
+    "id": "set_delay",
+    "option": "",
+    "name": "set_delay"
+  },
+  {
+    "id": "running",
+    "option": "",
+    "name": "running"
+  },
+  {
+    "id": "run_menu",
+    "option": "temp",
+    "name": "run_menu__temp"
+  },
+  {
+    "id": "run_menu",
+    "option": "time",
+    "name": "run_menu__time"
+  },
+  {
+    "id": "run_menu",
+    "option": "lamp",
+    "name": "run_menu__lamp"
+  },
+  {
+    "id": "run_menu",
+    "option": "stop",
+    "name": "run_menu__stop"
+  },
+  {
+    "id": "stop_confirm",
+    "option": "",
+    "name": "stop_confirm"
+  },
+  {
+    "id": "finished",
+    "option": "plus5",
+    "name": "finished__plus5"
+  },
+  {
+    "id": "finished",
+    "option": "save",
+    "name": "finished__save"
+  },
+  {
+    "id": "finished",
+    "option": "home",
+    "name": "finished__home"
+  },
+  {
+    "id": "set_clock",
+    "option": "minute",
+    "name": "set_clock__minute"
+  },
+  {
+    "id": "set_date",
+    "option": "month",
+    "name": "set_date__month"
+  },
+  {
+    "id": "set_date",
+    "option": "year",
+    "name": "set_date__year"
+  },
+  {
+    "id": "set_time",
+    "option": "timed",
+    "name": "set_time__timed"
+  },
+  {
+    "id": "set_temp",
+    "option": "disabled",
+    "name": "set_temp__disabled"
+  },
+  {
+    "id": "home",
+    "option": "lamp_on",
+    "name": "home__lamp_on"
+  },
+  {
+    "id": "home",
+    "option": "resume",
+    "name": "home__resume"
+  },
+  {
+    "id": "saved",
+    "option": "sample",
+    "name": "saved__sample"
+  },
+  {
+    "id": "setup",
+    "option": "probe",
+    "name": "setup__probe"
+  },
+  {
+    "id": "setup",
+    "option": "edit",
+    "name": "setup__edit"
+  },
+  {
+    "id": "setup",
+    "option": "noheat",
+    "name": "setup__noheat"
+  },
+  {
+    "id": "stop_confirm",
+    "option": "yes",
+    "name": "stop_confirm__yes"
+  },
+  {
+    "id": "running",
+    "option": "preheat",
+    "name": "running__preheat"
+  },
+  {
+    "id": "running",
+    "option": "delay",
+    "name": "running__delay"
+  },
+  {
+    "id": "running",
+    "option": "untimed",
+    "name": "running__untimed"
+  },
+  {
+    "id": "running",
+    "option": "probe",
+    "name": "running__probe"
+  },
+  {
+    "id": "running",
+    "option": "spit",
+    "name": "running__spit"
+  }
+]

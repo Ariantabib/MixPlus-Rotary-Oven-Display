@@ -1,0 +1,497 @@
+﻿/* Node-based flow editor. Every change applies live to the simulator. */
+(function () {
+  const A = window.App, E = A.engine, esc = A.esc, t = A.t;
+  const ED = (A.editor = { zoom: 0.62, panX: 30, panY: 30, sel: null, fitted: false, open: { conns: true } });
+  let graph, world, svgEl, nodesEl, insp;
+
+  const TYPES = {
+    clock: { label: 'ساعت / فر خاموش', color: '#5b8def', params: [['idle', 'num', 'بی‌کاری تا خاموش شدن صفحه (ثانیه)'], ['hint', 'label', 'متن راهنما']] },
+    blank: { label: 'صفحه خاموش', color: '#6b7280', params: [] },
+    splash: { label: 'لوگو / اسپلش', color: '#a07cff', params: [['image', 'asset', 'تصویر'], ['text', 'label', 'متن زیر تصویر'], ['duration', 'num', 'مدت نمایش (ثانیه)']] },
+    menu: {
+      label: 'منو', color: '#ff8a2a', items: true,
+      params: [
+        ['layout', 'select', 'چیدمان', [['ring', 'حلقه‌ای (دور صفحه)'], ['carousel', 'کاروسل (یکی‌یکی)'], ['grid', 'شبکه‌ای'], ['list', 'فهرست']]],
+        ['source', 'select', 'منبع خودکار آیتم‌ها', [['', '— فقط آیتم‌های دستی —'], ['modes', 'حالت‌های پخت'], ['programs:recipe', 'دستورهای پخت'], ['programs:practical', 'برنامه‌های کاربردی'], ['saved', 'برنامه‌های من (ذخیره‌شده)']]],
+        ['header', 'label', 'عنوان بالای صفحه'], ['headerImage', 'asset', 'تصویر بالای صفحه'],
+        ['checkField', 'text', 'تیک کنار گزینه فعلی (مثلاً lang)'], ['idle', 'num', 'بی‌کاری (ثانیه، خالی = ندارد)'], ['empty', 'label', 'متن وقتی آیتمی نیست'],
+      ],
+    },
+    value: {
+      label: 'تنظیم مقدار', color: '#2fbf71',
+      params: [['field', 'select', 'مقدار', [['temp', 'دما'], ['probe', 'دمای هدف میت‌پراب'], ['time', 'زمان پخت'], ['delay', 'تأخیر شروع']]], ['init', 'select', 'نوع خاص', [['', '—'], ['clock', 'ساعت (ساعت:دقیقه)'], ['date', 'تاریخ']]], ['label', 'label', 'عنوان']],
+    },
+    summary: { label: 'خلاصه و شروع پخت', color: '#ffcc33', params: [['goLabel', 'label', 'متن دکمه شروع']] },
+    running: { label: 'صفحه پخت', color: '#ff4d4d', params: [] },
+    confirm: { label: 'تأیید', color: '#e05dc6', params: [['text', 'label', 'پرسش'], ['yes', 'label', 'متن بله'], ['no', 'label', 'متن خیر'], ['icon', 'asset', 'آیکن']] },
+  };
+  const TR_NAMES = { press: 'فشار', long_press: 'نگه‌داشتن', timeout: 'پایان زمان', idle: 'بی‌کاری', wake: 'هر حرکت', pick: 'انتخاب آیتم', done: 'پایان پخت', yes: 'بله', no: 'خیر' };
+  const SPECIAL = { '@back': '↩ صفحه قبل', '@home': '⌂ خانه', '@stay': '• همین صفحه' };
+  const ACTIONS = {
+    '': '— بدون عمل —', power_on: 'روشن کردن فر', power_off: 'خاموش کردن فر', lamp_toggle: 'چراغ روشن/خاموش',
+    select_mode: 'انتخاب حالت پخت', select_program: 'انتخاب برنامه (arg = شناسه)', select_saved: 'انتخاب برنامه ذخیره‌شده',
+    start_cooking: 'شروع پخت', stop_cooking: 'توقف پخت', end_cooking: 'پایان پخت', add_time: 'افزودن زمان (arg = دقیقه)',
+    save_program: 'ذخیره در برنامه‌های من', set: 'تنظیم مقدار (arg مثل lang=fa)', apply_clock: 'ثبت ساعت', apply_date: 'ثبت تاریخ',
+  };
+  ED.TYPES = TYPES;
+  const P = () => A.project;
+
+  function triggers(n) {
+    const p = n.params || {};
+    let a;
+    switch (n.type) {
+      case 'splash': a = ['timeout']; break;
+      case 'clock': a = ['press', 'long_press', 'idle']; break;
+      case 'blank': a = ['wake']; break;
+      case 'menu': a = (n.items || []).map((i) => 'item:' + i.id); if (p.source) a.push('pick'); a.push('long_press'); if (p.idle) a.push('idle'); break;
+      case 'value': a = ['press', 'long_press']; break;
+      case 'summary': a = (p.rows || []).map((r) => 'item:' + r.id).concat(['item:go', 'long_press']); break;
+      case 'running': a = ['press', 'long_press', 'done']; break;
+      case 'confirm': a = ['yes', 'no']; break;
+      default: a = [];
+    }
+    Object.keys(n.on || {}).forEach((k) => { if (a.indexOf(k) < 0) a.push(k); });
+    return a;
+  }
+  ED.triggers = triggers;
+  function trLabel(n, tr) {
+    if (tr.indexOf('item:') === 0) {
+      const id = tr.slice(5);
+      const it = (n.items || []).find((i) => i.id === id);
+      if (it) return '▸ ' + t(it.label);
+      const rowN = { go: 'دکمه شروع', temp: 'ردیف دما', time: 'ردیف زمان', start: 'ردیف نحوه شروع' };
+      return '▸ ' + (rowN[id] || id);
+    }
+    return TR_NAMES[tr] || tr;
+  }
+
+  /* ==================== graph ==================== */
+  ED.init = function () {
+    graph = A.$('#graph'); world = A.$('#graphWorld'); svgEl = A.$('#graphEdges'); nodesEl = A.$('#graphNodes'); insp = A.$('#inspector');
+    const sel = A.$('#newType');
+    sel.innerHTML = Object.entries(TYPES).map(([k, d]) => `<option value="${k}">${d.label}</option>`).join('');
+    A.$('#btnAddNode').onclick = () => addNode(sel.value);
+    A.$('#btnFit').onclick = fit;
+    bindGraph();
+    bindInspector();
+  };
+
+  function applyView() { world.style.transform = `translate(${ED.panX}px,${ED.panY}px) scale(${ED.zoom})`; }
+
+  ED.renderGraph = function () {
+    if (!nodesEl) return;
+    const p = P();
+    nodesEl.innerHTML = Object.entries(p.nodes).map(([id, n]) => nodeHTML(id, n)).join('');
+    applyView();
+    drawEdges();
+    if (!ED.fitted && graph.clientWidth) { ED.fitted = true; fit(); }
+  };
+  function nodeHTML(id, n) {
+    const d = TYPES[n.type] || { label: n.type, color: '#888' };
+    const p = P();
+    const ports = triggers(n).map((tr) => {
+      const e = (n.on || {})[tr];
+      const sp = e && e.to && SPECIAL[e.to] ? `<em class="sp">${SPECIAL[e.to]}</em>` : '';
+      const act = e && e.action ? `<em class="act">⚡ ${esc((ACTIONS[e.action] || e.action).split(' (')[0])}</em>` : '';
+      return `<div class="gp" data-tr="${esc(tr)}"><span>${esc(trLabel(n, tr))}</span>${act}${sp}<i class="port${e && e.to ? ' on' : ''}"></i></div>`;
+    }).join('');
+    const thumb = n.type === 'menu' && n.items && n.items[0] && n.items[0].icon ? n.items[0].icon : n.params && (n.params.image || n.params.headerImage);
+    return `<div class="gn${id === ED.sel ? ' sel' : ''}${id === E.cur ? ' live' : ''}" data-id="${esc(id)}" style="left:${n.x || 0}px;top:${n.y || 0}px;--c:${d.color}">
+      <i class="gn-in"></i>
+      <div class="gn-head">${thumb ? `<img src="${A.asset(thumb)}">` : ''}<div><b>${esc(t(n.title) || id)}</b><small>${esc(d.label)} · ${esc(id)}${p.start === id ? ' · ▶ شروع' : ''}</small></div></div>
+      <div class="gn-ports">${ports}</div></div>`;
+  }
+  const portCenter = (el, wr) => {
+    const r = el.getBoundingClientRect();
+    return { x: (r.left + r.width / 2 - wr.left) / ED.zoom, y: (r.top + r.height / 2 - wr.top) / ED.zoom };
+  };
+  let tempPath = '', firedKey = '';
+  function drawEdges() {
+    const wr = world.getBoundingClientRect();
+    let out = '';
+    for (const [id, n] of Object.entries(P().nodes)) {
+      for (const [tr, e] of Object.entries(n.on || {})) {
+        if (!e || !e.to || e.to[0] === '@' || !P().nodes[e.to]) continue;
+        const pe = nodesEl.querySelector(`.gn[data-id="${CSS.escape(id)}"] .gp[data-tr="${CSS.escape(tr)}"] .port`);
+        const te = nodesEl.querySelector(`.gn[data-id="${CSS.escape(e.to)}"] .gn-in`);
+        if (!pe || !te) continue;
+        const a = portCenter(pe, wr), b = portCenter(te, wr);
+        const dx = Math.max(70, Math.abs(b.x - a.x) * 0.45);
+        const key = id + '|' + tr;
+        out += `<path class="ge${key === firedKey ? ' fired' : ''}${id === ED.sel || e.to === ED.sel ? ' hl' : ''}" d="M${a.x} ${a.y} C${a.x - dx} ${a.y} ${b.x + dx} ${b.y} ${b.x} ${b.y}"/>`;
+      }
+    }
+    svgEl.innerHTML = out + tempPath;
+  }
+  ED.drawEdges = drawEdges;
+
+  A.onEdgeFired = function (from, tr) {
+    firedKey = from + '|' + tr;
+    if (document.body.classList.contains('tab-flow')) drawEdges();
+    clearTimeout(ED._ft);
+    ED._ft = setTimeout(() => { firedKey = ''; if (document.body.classList.contains('tab-flow')) drawEdges(); }, 900);
+  };
+  ED.markLive = function (id) {
+    if (!nodesEl) return;
+    A.$$('.gn.live', nodesEl).forEach((g) => g.classList.remove('live'));
+    const g = nodesEl.querySelector(`.gn[data-id="${CSS.escape(id)}"]`);
+    if (g) g.classList.add('live');
+  };
+
+  function fit() {
+    const ns = Object.values(P().nodes);
+    if (!ns.length) return;
+    const minX = Math.min(...ns.map((n) => n.x || 0)), minY = Math.min(...ns.map((n) => n.y || 0));
+    const maxX = Math.max(...ns.map((n) => (n.x || 0) + 260)), maxY = Math.max(...ns.map((n) => (n.y || 0) + 200));
+    const W = graph.clientWidth, H = graph.clientHeight, pad = W < 600 ? 12 : 40; // margin in screen pixels
+    ED.zoom = A.clamp(Math.min((W - 2 * pad) / (maxX - minX), (H - 2 * pad) / (maxY - minY)), 0.1, 1.2);
+    ED.panX = W - pad - maxX * ED.zoom;
+    ED.panY = pad - minY * ED.zoom;
+    applyView();
+    drawEdges();
+  }
+  ED.fit = fit;
+
+  function bindGraph() {
+    let mode = null, sx = 0, sy = 0, ox = 0, oy = 0, dragId = null, fromPort = null;
+    /* zoom to z, keeping the graph point that was under (x0, y0) under (x, y) */
+    const zoomAt = (z, x, y, x0 = x, y0 = y) => {
+      z = A.clamp(z, 0.1, 2);
+      ED.panX = x - ((x0 - ED.panX) * z) / ED.zoom;
+      ED.panY = y - ((y0 - ED.panY) * z) / ED.zoom;
+      ED.zoom = z;
+      applyView();
+      drawEdges();
+    };
+    /* two fingers: pinch to zoom, drag to pan */
+    const fingers = new Map();
+    let pinch = null;
+    const pinchState = () => {
+      const [a, b] = Array.from(fingers.values()), r = graph.getBoundingClientRect();
+      return { d: Math.max(10, Math.hypot(a.x - b.x, a.y - b.y)), x: (a.x + b.x) / 2 - r.left, y: (a.y + b.y) / 2 - r.top };
+    };
+    const finishMove = () => {
+      const n = P().nodes[dragId];
+      if (mode === 'move' && n && ((n.x || 0) !== ox || (n.y || 0) !== oy)) A.commit();
+    };
+    const dropFinger = (e) => {
+      fingers.delete(e.pointerId);
+      if (mode !== 'pinch') return false;
+      if (fingers.size < 2) { pinch = null; mode = null; }
+      else pinch = pinchState();
+      return true;
+    };
+    graph.addEventListener('pointerdown', (e) => {
+      if (e.pointerType === 'touch') {
+        if (e.isPrimary) fingers.clear();
+        fingers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+        if (fingers.size > 1) {
+          finishMove();
+          if (tempPath) { tempPath = ''; drawEdges(); }
+          mode = 'pinch';
+          pinch = pinchState();
+          graph.setPointerCapture(e.pointerId);
+          return;
+        }
+      }
+      const port = e.target.closest('.port');
+      const head = e.target.closest('.gn-head');
+      const gn = e.target.closest('.gn');
+      sx = e.clientX; sy = e.clientY;
+      if (port) {
+        mode = 'link';
+        fromPort = { id: gn.dataset.id, tr: port.closest('.gp').dataset.tr, el: port };
+      } else if (gn) {
+        select(gn.dataset.id);
+        if (head || !e.target.closest('.gp')) {
+          mode = 'move'; dragId = gn.dataset.id;
+          ox = P().nodes[dragId].x || 0; oy = P().nodes[dragId].y || 0;
+        } else mode = null;
+      } else {
+        mode = 'pan'; ox = ED.panX; oy = ED.panY;
+      }
+      if (mode) graph.setPointerCapture(e.pointerId);
+    });
+    graph.addEventListener('pointermove', (e) => {
+      if (fingers.has(e.pointerId)) fingers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (!mode) return;
+      if (mode === 'pinch') {
+        if (!fingers.has(e.pointerId)) return;
+        const now = pinchState();
+        zoomAt((ED.zoom * now.d) / pinch.d, now.x, now.y, pinch.x, pinch.y);
+        pinch = now;
+        return;
+      }
+      const dx = e.clientX - sx, dy = e.clientY - sy;
+      if (mode === 'pan') { ED.panX = ox + dx; ED.panY = oy + dy; applyView(); }
+      else if (mode === 'move') {
+        const n = P().nodes[dragId];
+        n.x = Math.round(ox + dx / ED.zoom); n.y = Math.round(oy + dy / ED.zoom);
+        const g = nodesEl.querySelector(`.gn[data-id="${CSS.escape(dragId)}"]`);
+        g.style.left = n.x + 'px'; g.style.top = n.y + 'px';
+        drawEdges();
+      } else if (mode === 'link') {
+        const wr = world.getBoundingClientRect();
+        const a = portCenter(fromPort.el, wr);
+        const b = { x: (e.clientX - wr.left) / ED.zoom, y: (e.clientY - wr.top) / ED.zoom };
+        tempPath = `<path class="ge temp" d="M${a.x} ${a.y} C${a.x - 80} ${a.y} ${b.x + 80} ${b.y} ${b.x} ${b.y}"/>`;
+        drawEdges();
+      }
+    });
+    graph.addEventListener('pointercancel', (e) => {
+      if (dropFinger(e)) return;
+      finishMove();
+      if (tempPath) { tempPath = ''; drawEdges(); }
+      mode = null;
+    });
+    graph.addEventListener('pointerup', (e) => {
+      if (dropFinger(e)) return;
+      finishMove();
+      if (mode === 'link') {
+        tempPath = '';
+        const target = document.elementFromPoint(e.clientX, e.clientY);
+        const gn = target && target.closest('.gn');
+        const n = P().nodes[fromPort.id];
+        n.on = n.on || {};
+        if (gn && gn.dataset.id !== undefined) n.on[fromPort.tr] = Object.assign({}, n.on[fromPort.tr], { to: gn.dataset.id });
+        else if (Math.abs(e.clientX - sx) + Math.abs(e.clientY - sy) > 6) delete n.on[fromPort.tr];
+        changed(fromPort.id);
+      }
+      mode = null;
+    });
+    graph.addEventListener('dblclick', (e) => {
+      const gn = e.target.closest('.gn');
+      if (gn) { E.jump(gn.dataset.id); }
+    });
+    graph.addEventListener('wheel', (e) => {
+      e.preventDefault();
+      const r = graph.getBoundingClientRect();
+      zoomAt(ED.zoom * (e.deltaY < 0 ? 1.1 : 0.9), e.clientX - r.left, e.clientY - r.top);
+    }, { passive: false });
+  }
+
+  function select(id) {
+    ED.sel = id;
+    A.$$('.gn.sel', nodesEl).forEach((g) => g.classList.remove('sel'));
+    const g = nodesEl.querySelector(`.gn[data-id="${CSS.escape(id)}"]`);
+    if (g) g.classList.add('sel');
+    drawEdges();
+    renderInspector();
+  }
+  ED.select = select;
+
+  /* Called after any edit: save, redraw, refresh the simulator. */
+  function changed(id, opts) {
+    A.commit();
+    ED.renderGraph();
+    if (!(opts && opts.keepInspector)) renderInspector();
+    E.refresh();
+  }
+
+  function addNode(type) {
+    const p = P();
+    let i = 1;
+    while (p.nodes[type + '_' + i]) i++;
+    const id = type + '_' + i;
+    const r = graph.getBoundingClientRect();
+    const x = Math.round((r.width / 2 - ED.panX) / ED.zoom - 120), y = Math.round((r.height / 2 - ED.panY) / ED.zoom - 60);
+    const base = { type, title: { fa: TYPES[type].label + ' جدید', en: 'New ' + type }, x, y, params: {}, on: {} };
+    if (type === 'menu') { base.params.layout = 'list'; base.items = [{ id: 'a', label: { fa: 'گزینه ۱', en: 'Option 1' } }]; base.on.long_press = { to: '@back' }; }
+    if (type === 'splash') { base.params = { image: 'logo', duration: 2 }; base.on.timeout = { to: '@back' }; }
+    if (type === 'value') { base.params = { field: 'temp' }; base.on = { press: { to: '@back' }, long_press: { to: '@back' } }; }
+    if (type === 'summary') base.params.rows = [{ id: 'temp', field: 'temp' }, { id: 'time', field: 'time' }, { id: 'start', field: 'start' }];
+    if (type === 'confirm') { base.params = { text: { fa: 'مطمئن هستید؟', en: 'Are you sure?' }, icon: 'warn' }; base.on = { yes: { to: '@back' }, no: { to: '@back' } }; }
+    p.nodes[id] = base;
+    ED.sel = id;
+    changed(id);
+  }
+
+  function renameNode(oldId, newId) {
+    const p = P();
+    newId = newId.trim().replace(/[^\w-]/g, '_');
+    if (!newId || newId === oldId) return;
+    if (p.nodes[newId] || newId[0] === '@') return A.notify('این شناسه قبلاً استفاده شده');
+    p.nodes[newId] = p.nodes[oldId];
+    delete p.nodes[oldId];
+    Object.values(p.nodes).forEach((n) => Object.values(n.on || {}).forEach((e) => { if (e && e.to === oldId) e.to = newId; }));
+    if (p.start === oldId) p.start = newId;
+    E.history = E.history.map((h) => (h === oldId ? newId : h));
+    if (E.cur === oldId) E.cur = newId;
+    ED.sel = newId;
+    changed(newId);
+  }
+  function deleteNode(id) {
+    const p = P();
+    if (!confirm('صفحه «' + id + '» حذف شود؟')) return;
+    delete p.nodes[id];
+    Object.values(p.nodes).forEach((n) => Object.keys(n.on || {}).forEach((k) => { if (n.on[k] && n.on[k].to === id) delete n.on[k]; }));
+    if (p.start === id) p.start = Object.keys(p.nodes)[0];
+    ED.sel = null;
+    A.commit();
+    E.load(p, !!p.nodes[E.cur]);
+    ED.renderGraph();
+    renderInspector();
+  }
+
+  /* ==================== inspector ==================== */
+  function assetOptions(cur) {
+    const keys = allAssetKeys();
+    return `<option value="">— بدون تصویر —</option>` + keys.map((k) => `<option value="${esc(k)}"${k === cur ? ' selected' : ''}>${esc(k)}</option>`).join('') +
+      (cur && keys.indexOf(cur) < 0 ? `<option selected>${esc(cur)}</option>` : '');
+  }
+  function labelInputs(key, val) {
+    val = val && typeof val === 'object' ? val : { fa: val || '' };
+    return `<div class="lab2"><input data-k="${key}.fa" value="${esc(val.fa || '')}" placeholder="فارسی"><input data-k="${key}.en" dir="ltr" value="${esc(val.en || '')}" placeholder="English"></div>`;
+  }
+  const referenceImages = {"sleep":"sleep","off":"off","welcome":"welcome","home":"home__cook","modes":"modes__conv","recipes":"recipes__pizza","practical":"practical__defrost","saved":"saved","settings":"settings__lang","set_lang":"set_lang__fa","set_clock":"set_clock","set_date":"set_date","set_knock":"set_knock__high","setup":"setup","set_temp":"set_temp","set_time":"set_time","set_probe":"set_probe","set_start":"set_start__now","set_delay":"set_delay","running":"running","run_menu":"run_menu__temp","stop_confirm":"stop_confirm","finished":"finished__plus5"};
+  function renderInspector() {
+    if (!insp) return;
+    const id = ED.sel, n = id && P().nodes[id];
+    if (!n) {
+      insp.innerHTML = `<details class="insp-empty" data-sec="help"${ED.open.help !== false ? ' open' : ''}><summary>راهنمای ویرایشگر فلو</summary>
+        <p>هر کارت یک «صفحه» روی نمایشگر ولوم است. هر ردیف کارت یک «اتفاق» است (فشار، نگه‌داشتن، انتخاب یک گزینه…).</p>
+        <ul><li>از دایره‌ی کنار هر ردیف بکشید و روی کارت مقصد رها کنید تا وصل شود.</li><li>برای قطع اتصال، از دایره بکشید و در فضای خالی رها کنید.</li>
+        <li>روی کارت کلیک کنید تا تنظیماتش اینجا باز شود؛ دوبار کلیک = نمایش آن در شبیه‌ساز.</li><li>چرخ ماوس = بزرگ‌نمایی، کشیدن فضای خالی = جابه‌جایی.</li>
+        <li>کارتی که در شبیه‌ساز باز است با حاشیه‌ی فیروزه‌ای مشخص می‌شود و مسیر طی‌شده چشمک می‌زند.</li><li>فلو از راست به چپ است: ورودی هر کارت سمت راست و خروجی‌هایش سمت چپ.</li></ul></details>`;
+      return;
+    }
+    const d = TYPES[n.type] || { params: [] };
+    const p = n.params || {};
+    let h = `<div class="insp-head" style="--c:${d.color}"><b>${esc(t(n.title) || id)}</b><small>${esc(d.label || n.type)}</small></div>
+      <div class="insp-btns"><button data-op="jump">▶ نمایش در شبیه‌ساز</button><button data-op="start"${P().start === id ? ' disabled' : ''}>شروع فلو از اینجا</button><button data-op="del" class="danger">حذف</button></div>
+      <label>شناسه (انگلیسی)</label><input data-rename value="${esc(id)}" dir="ltr">
+      <label>نام صفحه</label>${labelInputs('title', n.title)}`;
+    if (Object.hasOwn(referenceImages, id)) {
+      h += '<a style="display:block;color:#5fd8cc;text-align:center;padding:12px" target="_blank" rel="noopener" href="../index.html#'+id+'"><img style="display:block;width:168px;margin:0 auto 8px" src="../screens/'+referenceImages[id]+'.png">تصویر مرجع و مشخصات این صفحه ↗</a>';
+    }
+    const sec = (k, title) => `<details data-sec="${k}"${ED.open[k] ? ' open' : ''}><summary>${title}</summary>`;
+    if (d.params.length) h += sec('params', 'تنظیمات صفحه');
+    d.params.forEach(([k, ty, lab, opts]) => {
+      h += `<label>${lab}</label>`;
+      if (ty === 'label') h += labelInputs('params.' + k, p[k]);
+      else if (ty === 'num') h += `<input type="number" step="any" data-k="params.${k}" data-num value="${p[k] != null ? esc(p[k]) : ''}" dir="ltr">`;
+      else if (ty === 'text') h += `<input data-k="params.${k}" value="${esc(p[k] || '')}" dir="ltr">`;
+      else if (ty === 'asset') h += `<div class="asset-pick"><img src="${A.asset(p[k])}"><select data-k="params.${k}">${assetOptions(p[k])}</select></div>`;
+      else if (ty === 'select') h += `<select data-k="params.${k}">${opts.map(([v, l]) => `<option value="${v}"${(p[k] || '') === v ? ' selected' : ''}>${l}</option>`).join('')}</select>`;
+    });
+    if (d.params.length) h += '</details>';
+    if (d.items) {
+      h += sec('items', 'گزینه‌های منو') + `<div class="items"><button class="sm" data-op="addItem">+ گزینه</button>`;
+      (n.items || []).forEach((it, i) => {
+        h += `<div class="item-row" data-i="${i}">
+          <div class="ir-top"><img src="${A.asset(it.icon)}"><input data-ik="id" value="${esc(it.id)}" dir="ltr" title="شناسه">
+          <button class="sm" data-op="up">▲</button><button class="sm" data-op="down">▼</button><button class="sm danger" data-op="delItem">✕</button></div>
+          <div class="lab2"><input data-ik="label.fa" value="${esc(typeof it.label === 'object' ? it.label.fa || '' : it.label || '')}" placeholder="عنوان فارسی"><input data-ik="label.en" dir="ltr" value="${esc(typeof it.label === 'object' ? it.label.en || '' : '')}" placeholder="English"></div>
+          <div class="lab2"><select data-ik="icon">${assetOptions(it.icon)}</select><select data-ik="showIf"><option value="">همیشه نمایش</option><option value="cooking"${it.showIf === 'cooking' ? ' selected' : ''}>فقط حین پخت</option><option value="!cooking"${it.showIf === '!cooking' ? ' selected' : ''}>فقط وقتی پخت نیست</option></select></div>
+        </div>`;
+      });
+      h += `</div></details>`;
+    }
+    h += sec('conns', 'اتصال‌ها: با کدام حرکت، به کجا، با چه عمل') + `<div class="trs">`;
+    const targets = Object.keys(P().nodes);
+    triggers(n).forEach((tr) => {
+      const e = (n.on || {})[tr] || {};
+      h += `<div class="tr-row" data-tr="${esc(tr)}"><div class="tr-name">${esc(trLabel(n, tr))}</div>
+        <select data-tk="to"><option value="">— وصل نیست —</option>${Object.entries(SPECIAL).map(([k, l]) => `<option value="${k}"${e.to === k ? ' selected' : ''}>${l}</option>`).join('')}
+          ${targets.map((x) => `<option value="${esc(x)}"${e.to === x ? ' selected' : ''}>${esc(t(P().nodes[x].title) || x)} (${esc(x)})</option>`).join('')}</select>
+        <div class="lab2"><select data-tk="action">${Object.entries(ACTIONS).map(([k, l]) => `<option value="${k}"${(e.action || '') === k ? ' selected' : ''}>${l}</option>`).join('')}</select>
+        <input data-tk="arg" value="${esc(e.arg || '')}" placeholder="arg" dir="ltr"></div></div>`;
+    });
+    h += `</div></details><details class="raw"><summary>JSON پیشرفته این صفحه</summary><textarea dir="ltr" spellcheck="false">${esc(JSON.stringify(n, null, 2))}</textarea><button data-op="applyJson">اعمال JSON</button></details>`;
+    insp.innerHTML = h;
+  }
+  ED.renderInspector = renderInspector;
+
+  function bindInspector() {
+    const onEdit = (e, live) => {
+      const id = ED.sel, n = id && P().nodes[id];
+      if (!n) return;
+      const el = e.target;
+      if (el.dataset.k) {
+        let v = el.value;
+        if (el.dataset.num !== undefined) v = v === '' ? undefined : +v;
+        if (v === undefined || v === '') {
+          const ks = el.dataset.k.split('.');
+          const last = ks.pop();
+          const obj = A.getPath(n, ks.join('.'));
+          if (obj && typeof obj === 'object' && !/\.(fa|en)$/.test(el.dataset.k)) delete obj[last];
+          else A.setPath(n, el.dataset.k, v || '');
+        } else A.setPath(n, el.dataset.k, v);
+      } else if (el.dataset.ik) {
+        const i = +el.closest('.item-row').dataset.i;
+        const it = n.items[i];
+        if (el.dataset.ik === 'id') {
+          const old = it.id, nv = el.value.trim().replace(/[^\w-]/g, '_');
+          if (!nv || n.items.some((x, j) => j !== i && x.id === nv)) return;
+          it.id = nv;
+          if (n.on && n.on['item:' + old]) { n.on['item:' + nv] = n.on['item:' + old]; delete n.on['item:' + old]; }
+        } else {
+          if (el.dataset.ik.indexOf('label.') === 0 && typeof it.label !== 'object') it.label = { fa: it.label || '' };
+          A.setPath(it, el.dataset.ik, el.value);
+          if (!el.value && (el.dataset.ik === 'showIf' || el.dataset.ik === 'icon')) delete it[el.dataset.ik];
+        }
+      } else if (el.dataset.tk) {
+        const tr = el.closest('.tr-row').dataset.tr;
+        n.on = n.on || {};
+        const edge = (n.on[tr] = n.on[tr] || {});
+        edge[el.dataset.tk] = el.value;
+        if (!edge[el.dataset.tk]) delete edge[el.dataset.tk];
+        if (!edge.to && !edge.action) delete n.on[tr];
+      } else return;
+      A.commit();
+      if (live) { // typing: keep focus in the field
+        ED.renderGraph();
+        E.refresh();
+      } else changed(id);
+    };
+    insp.addEventListener('input', (e) => { if (e.target.matches('input:not([data-rename])')) onEdit(e, true); });
+    insp.addEventListener('change', (e) => {
+      if (e.target.matches('[data-rename]')) return renameNode(ED.sel, e.target.value);
+      if (e.target.matches('select')) onEdit(e, false);
+      else if (e.target.matches('input')) renderInspector();
+    });
+    insp.addEventListener('toggle', (e) => { const k = e.target.dataset && e.target.dataset.sec; if (k) ED.open[k] = e.target.open; }, true);
+    insp.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-op]');
+      if (!b) return;
+      const id = ED.sel, n = P().nodes[id];
+      const op = b.dataset.op;
+      if (op === 'jump') E.jump(id);
+      else if (op === 'start') { P().start = id; changed(id); }
+      else if (op === 'del') deleteNode(id);
+      else if (op === 'addItem') {
+        n.items = n.items || [];
+        let k = n.items.length + 1;
+        while (n.items.some((x) => x.id === 'opt' + k)) k++;
+        n.items.push({ id: 'opt' + k, label: { fa: 'گزینه ' + A.num(k), en: 'Option ' + k } });
+        changed(id);
+      } else if (op === 'applyJson') {
+        try {
+          const nn = JSON.parse(insp.querySelector('.raw textarea').value);
+          nn.x = n.x; nn.y = n.y;
+          P().nodes[id] = nn;
+          changed(id);
+        } catch (err) { A.notify('JSON نامعتبر است: ' + err.message); }
+      } else {
+        const row = b.closest('.item-row');
+        if (!row) return;
+        const i = +row.dataset.i;
+        if (op === 'delItem') { const it = n.items.splice(i, 1)[0]; if (n.on) delete n.on['item:' + it.id]; }
+        if (op === 'up' && i > 0) n.items.splice(i - 1, 0, n.items.splice(i, 1)[0]);
+        if (op === 'down' && i < n.items.length - 1) n.items.splice(i + 1, 0, n.items.splice(i, 1)[0]);
+        changed(id);
+      }
+    });
+  }
+
+  function allAssetKeys() {
+    const p = P();
+    const set = new Set(Object.keys(A.demoAssets));
+    Object.keys(p.assets || {}).forEach((k) => set.add(k));
+    p.modes.forEach((m) => set.add('mode_' + m.id));
+    p.programs.forEach((x) => x.image && set.add(x.image));
+    Object.values(p.nodes).forEach((n) => (n.items || []).forEach((it) => it.icon && set.add(it.icon)));
+    return Array.from(set).sort();
+  }
+  ED.allAssetKeys = allAssetKeys;
+})();

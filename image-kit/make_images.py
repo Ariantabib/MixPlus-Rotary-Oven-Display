@@ -260,7 +260,7 @@ def main():
             fans[k] = {'base': 'assets/ui/%s_base.webp' % k, 'blades': 'assets/ui/%s_blades.webp' % k,
                        'x': at(mid, cx), 'y': at(mid, cy), 'size': round(100 * size / side, 3)}
     with open(os.path.join(WEB, 'pictures.js'), 'w', encoding='utf-8', newline='\n') as f:
-        f.write('/* Made by image-kit/make_images.py: transparent pictures that replace the demo icons (dark theme). */\n'
+        f.write('/* Made by image-kit/make_images.py: transparent pictures that replace the demo icons. */\n'
                 '(window.App = window.App || {}).pictures = ' + json.dumps(pictures, indent=2) + ';\n'
                 '/* Pictures with a turning fan: two layers; centre (x, y) and size of the fan in % of the picture. */\n'
                 'window.App.fans = ' + json.dumps(fans, indent=2) + ';\n')

@@ -1,0 +1,237 @@
+{
+  "noTimer": {
+    "fa": "بدون تایمر",
+    "en": "No timer",
+    "tr": "Zamanlayıcı yok"
+  },
+  "temp": {
+    "fa": "دما",
+    "en": "Temperature",
+    "tr": "Sıcaklık"
+  },
+  "probe": {
+    "fa": "دمای داخل گوشت",
+    "en": "Core temperature",
+    "tr": "İç sıcaklık"
+  },
+  "probeTarget": {
+    "fa": "دمای هدف میت‌پراب",
+    "en": "Target core temperature",
+    "tr": "Hedef iç sıcaklık"
+  },
+  "time": {
+    "fa": "زمان پخت",
+    "en": "Cooking time",
+    "tr": "Pişirme süresi"
+  },
+  "delay": {
+    "fa": "شروع با تأخیر",
+    "en": "Delayed start",
+    "tr": "Gecikmeli başlatma"
+  },
+  "startMode": {
+    "fa": "شروع",
+    "en": "Start",
+    "tr": "Başlat"
+  },
+  "start": {
+    "fa": "شروع پخت",
+    "en": "Start",
+    "tr": "Başlat"
+  },
+  "now": {
+    "fa": "فوری",
+    "en": "Now",
+    "tr": "Hemen"
+  },
+  "preheat": {
+    "fa": "با پیش‌گرم",
+    "en": "Preheat first",
+    "tr": "Ön ısıtma"
+  },
+  "delayed": {
+    "fa": "با تأخیر",
+    "en": "Delayed",
+    "tr": "Gecikmeli"
+  },
+  "endsAt": {
+    "fa": "پایان ساعت",
+    "en": "Ends at",
+    "tr": "Bitiş"
+  },
+  "startsAt": {
+    "fa": "شروع ساعت",
+    "en": "Starts at",
+    "tr": "Başlangıç"
+  },
+  "preheating": {
+    "fa": "پیش‌گرم",
+    "en": "Preheating",
+    "tr": "Ön ısıtma"
+  },
+  "cooking": {
+    "fa": "در حال پخت",
+    "en": "Cooking",
+    "tr": "Pişiriliyor"
+  },
+  "waiting": {
+    "fa": "در انتظار شروع",
+    "en": "Waiting to start",
+    "tr": "Başlamayı bekliyor"
+  },
+  "target": {
+    "fa": "هدف",
+    "en": "Target",
+    "tr": "Hedef"
+  },
+  "now2": {
+    "fa": "فعلی",
+    "en": "Now",
+    "tr": "Şimdi"
+  },
+  "elapsed": {
+    "fa": "گذشته",
+    "en": "Elapsed",
+    "tr": "Geçen"
+  },
+  "noHeat": {
+    "fa": "بدون حرارت",
+    "en": "No heat",
+    "tr": "Isıtma yok"
+  },
+  "noCook": {
+    "fa": "پختی در جریان نیست",
+    "en": "Nothing is cooking",
+    "tr": "Pişirme yok"
+  },
+  "lampOn": {
+    "fa": "چراغ روشن شد",
+    "en": "Light on",
+    "tr": "Lamba açık"
+  },
+  "lampOff": {
+    "fa": "چراغ خاموش شد",
+    "en": "Light off",
+    "tr": "Lamba kapalı"
+  },
+  "on": {
+    "fa": "روشن",
+    "en": "On",
+    "tr": "Açık"
+  },
+  "off": {
+    "fa": "خاموش",
+    "en": "Off",
+    "tr": "Kapalı"
+  },
+  "preheatDone": {
+    "fa": "فر آماده است؛ غذا را بگذارید",
+    "en": "Oven is ready — put food in",
+    "tr": "Fırın hazır"
+  },
+  "delayDone": {
+    "fa": "پخت شروع شد",
+    "en": "Cooking started",
+    "tr": "Pişirme başladı"
+  },
+  "stopped": {
+    "fa": "پخت متوقف شد",
+    "en": "Cooking stopped",
+    "tr": "Pişirme durduruldu"
+  },
+  "saved": {
+    "fa": "در «برنامه‌های من» ذخیره شد",
+    "en": "Saved to My programs",
+    "tr": "Kaydedildi"
+  },
+  "stopFirst": {
+    "fa": "اول پخت را متوقف کنید",
+    "en": "Stop cooking first",
+    "tr": "Önce pişirmeyi durdurun"
+  },
+  "left": {
+    "fa": "باقی‌مانده",
+    "en": "left",
+    "tr": "kaldı"
+  },
+  "hRotate": {
+    "fa": "چرخش",
+    "en": "Turn",
+    "tr": "Çevir"
+  },
+  "hSelect": {
+    "fa": "انتخاب",
+    "en": "Select",
+    "tr": "Seç"
+  },
+  "hOpen": {
+    "fa": "ورود",
+    "en": "Open",
+    "tr": "Aç"
+  },
+  "hBack": {
+    "fa": "بازگشت",
+    "en": "Back",
+    "tr": "Geri"
+  },
+  "hAdjust": {
+    "fa": "تنظیم",
+    "en": "Adjust",
+    "tr": "Ayarla"
+  },
+  "hOk": {
+    "fa": "تأیید",
+    "en": "OK",
+    "tr": "Tamam"
+  },
+  "hCancel": {
+    "fa": "انصراف",
+    "en": "Cancel",
+    "tr": "İptal"
+  },
+  "hNext": {
+    "fa": "بعدی",
+    "en": "Next",
+    "tr": "Sonraki"
+  },
+  "hOptions": {
+    "fa": "گزینه‌ها",
+    "en": "Options",
+    "tr": "Seçenekler"
+  },
+  "hStop": {
+    "fa": "توقف",
+    "en": "Stop",
+    "tr": "Durdur"
+  },
+  "hPower": {
+    "fa": "روشن کردن",
+    "en": "Turn on",
+    "tr": "Aç"
+  },
+  "hour": {
+    "fa": "ساعت",
+    "en": "Hour",
+    "tr": "Saat"
+  },
+  "minute": {
+    "fa": "دقیقه",
+    "en": "Minute",
+    "tr": "Dakika"
+  },
+  "year": {
+    "fa": "سال",
+    "en": "Year",
+    "tr": "Yıl"
+  },
+  "month": {
+    "fa": "ماه",
+    "en": "Month",
+    "tr": "Ay"
+  },
+  "day": {
+    "fa": "روز",
+    "en": "Day",
+    "tr": "Gün"
+  }
+}

@@ -71,7 +71,7 @@
   /* Pictures outside the display: the steel ring and the browser-tab icon. */
   let skinRing = '', skinFav = '';
   K.skin = function () {
-    const ring = A.asset('knob_ring', 'dark'), icon = A.asset('favicon', 'dark');
+    const ring = A.asset('knob_ring'), icon = A.asset('favicon');
     const fav = document.querySelector('link[rel=icon]');
     if (bezel && ring !== skinRing) bezel.style.backgroundImage = `url("${(skinRing = ring)}")`;
     if (fav && icon !== skinFav) fav.href = skinFav = icon;

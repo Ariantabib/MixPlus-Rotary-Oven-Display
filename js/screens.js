@@ -37,7 +37,7 @@
   }
 
   const pic = (key, cls) => {
-    if (key && key.startsWith('mode_') && E.ctx.theme !== 'light' && !A.project.assets?.[key] && !A.dropIns[key]) {
+    if (key && key.startsWith('mode_') && !A.project.assets?.[key] && !A.dropIns[key]) {
       const mode = A.project.modes.find((m) => 'mode_' + m.id === key);
       if (mode) return ovenPicture(mode, cls);
     }
@@ -79,7 +79,6 @@
       else { o.classList.add('leave'); setTimeout(() => o.remove(), 260); }
     });
     disp.setAttribute('dir', A.lang() === 'fa' ? 'rtl' : 'ltr');
-    disp.classList.toggle('light', ctx.theme === 'light');
     const label = v.el.querySelector('.dial-label');
     if (label) fitText(label, 28); // can only be measured once it is on the page
     if (v.enter) v.enter();

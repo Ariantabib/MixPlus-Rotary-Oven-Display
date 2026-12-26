@@ -1,0 +1,50 @@
+[
+  {
+    "id": "fan",
+    "frames": 26,
+    "columns": 6,
+    "period_ms": 1300,
+    "frame_ms": 50,
+    "canvas": [
+      290,
+      290
+    ],
+    "destination": [
+      72,
+      66,
+      146,
+      146
+    ],
+    "loop": true,
+    "order": "row-major, left to right, zero based",
+    "modes": [
+      "fan",
+      "pizza",
+      "grillfan",
+      "defrost"
+    ]
+  },
+  {
+    "id": "spit",
+    "frames": 60,
+    "columns": 6,
+    "period_ms": 4000,
+    "frame_ms": 66.66666666666667,
+    "canvas": [
+      290,
+      290
+    ],
+    "destination": [
+      0,
+      88,
+      290,
+      98
+    ],
+    "loop": true,
+    "order": "row-major, left to right, zero based",
+    "modes": [
+      "spit",
+      "spit_empty"
+    ]
+  }
+]

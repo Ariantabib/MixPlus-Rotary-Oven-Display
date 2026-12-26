@@ -1,0 +1,8752 @@
+{
+  "sleep": [],
+  "off": [
+    {
+      "element": "clk-time",
+      "text": "۱۰:۰۳",
+      "rect": [
+        111,
+        152,
+        244,
+        118
+      ],
+      "font": "118px",
+      "weight": "300",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "B",
+      "text": ":",
+      "rect": [
+        193,
+        119,
+        36,
+        184
+      ],
+      "font": "118px",
+      "weight": "200",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "clk-date",
+      "text": "شنبه، ۵ دی ۱۴۰۵",
+      "rect": [
+        173,
+        286,
+        121,
+        28
+      ],
+      "font": "18px",
+      "weight": "400",
+      "color": "rgb(123, 132, 142)"
+    },
+    {
+      "element": "IMG",
+      "text": "",
+      "image": "inline",
+      "rect": [
+        220,
+        370,
+        26,
+        26
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(15, 169, 156)"
+    }
+  ],
+  "welcome": [
+    {
+      "element": "splash-img",
+      "text": "",
+      "image": "assets/brand-logo.webp",
+      "rect": [
+        115,
+        173,
+        236,
+        120
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    }
+  ],
+  "home__cook": [
+    {
+      "element": "dial-label",
+      "text": "پخت دستی",
+      "rect": [
+        108,
+        61,
+        250,
+        35
+      ],
+      "font": "28px",
+      "weight": "600",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "di on",
+      "text": "",
+      "rect": [
+        111,
+        103,
+        244,
+        244
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "IMG",
+      "text": "",
+      "image": "assets/ui/home_cook.webp",
+      "rect": [
+        111,
+        103,
+        244,
+        244
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "dial-sub",
+      "text": "حالت، دما و زمان را خودتان انتخاب کنید",
+      "rect": [
+        92,
+        353,
+        282,
+        23
+      ],
+      "font": "15px",
+      "weight": "400",
+      "color": "rgb(123, 132, 142)"
+    },
+    {
+      "element": "dial-count",
+      "text": "۱ / ۵",
+      "rect": [
+        0,
+        404,
+        466,
+        18
+      ],
+      "font": "12px",
+      "weight": "400",
+      "color": "rgb(43, 48, 54)"
+    }
+  ],
+  "home__recipes": [
+    {
+      "element": "dial-label",
+      "text": "دستور پخت",
+      "rect": [
+        108,
+        61,
+        250,
+        35
+      ],
+      "font": "28px",
+      "weight": "600",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "di on",
+      "text": "",
+      "rect": [
+        111,
+        103,
+        244,
+        244
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "IMG",
+      "text": "",
+      "image": "assets/ui/home_recipes.webp",
+      "rect": [
+        111,
+        103,
+        244,
+        244
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "dial-sub",
+      "text": "برنامه‌های آماده برای هر غذا",
+      "rect": [
+        92,
+        353,
+        282,
+        23
+      ],
+      "font": "15px",
+      "weight": "400",
+      "color": "rgb(123, 132, 142)"
+    },
+    {
+      "element": "dial-count",
+      "text": "۲ / ۵",
+      "rect": [
+        0,
+        404,
+        466,
+        18
+      ],
+      "font": "12px",
+      "weight": "400",
+      "color": "rgb(43, 48, 54)"
+    }
+  ],
+  "home__practical": [
+    {
+      "element": "dial-label",
+      "text": "کاربردی",
+      "rect": [
+        108,
+        61,
+        250,
+        35
+      ],
+      "font": "28px",
+      "weight": "600",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "di on",
+      "text": "",
+      "rect": [
+        111,
+        103,
+        244,
+        244
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "IMG",
+      "text": "",
+      "image": "assets/ui/home_practical.webp",
+      "rect": [
+        111,
+        103,
+        244,
+        244
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "dial-sub",
+      "text": "یخ‌زدایی، گرم‌نگه‌داشتن، خمیر",
+      "rect": [
+        92,
+        353,
+        282,
+        23
+      ],
+      "font": "15px",
+      "weight": "400",
+      "color": "rgb(123, 132, 142)"
+    },
+    {
+      "element": "dial-count",
+      "text": "۳ / ۵",
+      "rect": [
+        0,
+        404,
+        466,
+        18
+      ],
+      "font": "12px",
+      "weight": "400",
+      "color": "rgb(43, 48, 54)"
+    }
+  ],
+  "home__lamp": [
+    {
+      "element": "dial-label",
+      "text": "چراغ فر",
+      "rect": [
+        108,
+        61,
+        250,
+        35
+      ],
+      "font": "28px",
+      "weight": "600",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "di on",
+      "text": "",
+      "rect": [
+        111,
+        103,
+        244,
+        244
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "IMG",
+      "text": "",
+      "image": "assets/ui/home_lamp_off.webp",
+      "rect": [
+        111,
+        103,
+        244,
+        244
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "dial-sub",
+      "text": "خاموش",
+      "rect": [
+        92,
+        353,
+        282,
+        23
+      ],
+      "font": "15px",
+      "weight": "400",
+      "color": "rgb(123, 132, 142)"
+    },
+    {
+      "element": "dial-count",
+      "text": "۴ / ۵",
+      "rect": [
+        0,
+        404,
+        466,
+        18
+      ],
+      "font": "12px",
+      "weight": "400",
+      "color": "rgb(43, 48, 54)"
+    }
+  ],
+  "home__settings": [
+    {
+      "element": "dial-label",
+      "text": "تنظیمات",
+      "rect": [
+        108,
+        61,
+        250,
+        35
+      ],
+      "font": "28px",
+      "weight": "600",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "di on",
+      "text": "",
+      "rect": [
+        111,
+        103,
+        244,
+        244
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "IMG",
+      "text": "",
+      "image": "assets/ui/home_settings.webp",
+      "rect": [
+        111,
+        103,
+        244,
+        244
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "dial-sub",
+      "text": "زبان، ساعت، تاریخ، ضربه",
+      "rect": [
+        92,
+        353,
+        282,
+        23
+      ],
+      "font": "15px",
+      "weight": "400",
+      "color": "rgb(123, 132, 142)"
+    },
+    {
+      "element": "dial-count",
+      "text": "۵ / ۵",
+      "rect": [
+        0,
+        404,
+        466,
+        18
+      ],
+      "font": "12px",
+      "weight": "400",
+      "color": "rgb(43, 48, 54)"
+    }
+  ],
+  "modes__conv": [
+    {
+      "element": "m-title",
+      "text": "حالت پخت",
+      "rect": [
+        0,
+        392,
+        466,
+        28
+      ],
+      "font": "21px",
+      "weight": "600",
+      "color": "rgb(95, 216, 204)"
+    },
+    {
+      "element": "dial-label",
+      "text": "پخت معمولی",
+      "rect": [
+        108,
+        36,
+        250,
+        35
+      ],
+      "font": "28px",
+      "weight": "600",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "di on",
+      "text": "",
+      "rect": [
+        111,
+        95,
+        244,
+        244
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "oven-frame",
+      "text": "",
+      "image": "assets/ui/mode_fan_base.webp",
+      "rect": [
+        88,
+        72,
+        290,
+        290
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "IMG",
+      "text": "",
+      "image": "assets/oven/rails.webp",
+      "rect": [
+        88,
+        72,
+        290,
+        290
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "lower",
+      "text": "",
+      "image": "assets/oven/lower-on.webp",
+      "rect": [
+        88,
+        72,
+        290,
+        290
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "upper",
+      "text": "",
+      "image": "assets/oven/upper-on.webp",
+      "rect": [
+        88,
+        72,
+        290,
+        290
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "rear",
+      "text": "",
+      "image": "assets/oven/rear.webp",
+      "rect": [
+        88,
+        72,
+        290,
+        290
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "still",
+      "text": "",
+      "image": "assets/oven/stationary.webp",
+      "rect": [
+        88,
+        72,
+        290,
+        290
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "dial-sub",
+      "text": "المنت بالا + پایین · کیک، نان، شیرینی",
+      "rect": [
+        79,
+        364,
+        308,
+        22
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(123, 132, 142)"
+    }
+  ],
+  "modes__fan": [
+    {
+      "element": "m-title",
+      "text": "حالت پخت",
+      "rect": [
+        0,
+        392,
+        466,
+        28
+      ],
+      "font": "21px",
+      "weight": "600",
+      "color": "rgb(95, 216, 204)"
+    },
+    {
+      "element": "dial-label",
+      "text": "هوای داغ",
+      "rect": [
+        108,
+        36,
+        250,
+        35
+      ],
+      "font": "28px",
+      "weight": "600",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "di on",
+      "text": "",
+      "rect": [
+        111,
+        95,
+        244,
+        244
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "oven-frame",
+      "text": "",
+      "image": "assets/ui/mode_fan_base.webp",
+      "rect": [
+        88,
+        72,
+        290,
+        290
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "IMG",
+      "text": "",
+      "image": "assets/oven/rails.webp",
+      "rect": [
+        88,
+        72,
+        290,
+        290
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "lower",
+      "text": "",
+      "image": "assets/oven/lower.webp",
+      "rect": [
+        88,
+        72,
+        290,
+        290
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "upper",
+      "text": "",
+      "image": "assets/oven/upper.webp",
+      "rect": [
+        88,
+        72,
+        290,
+        290
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "rear",
+      "text": "",
+      "image": "assets/oven/rear-on.webp",
+      "rect": [
+        88,
+        72,
+        290,
+        290
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "moving",
+      "text": "",
+      "image": "assets/oven/rotating.webp",
+      "rect": [
+        88,
+        72,
+        290,
+        290
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "dial-sub",
+      "text": "فن + المنت حلقوی · پخت چند طبقه",
+      "rect": [
+        79,
+        364,
+        308,
+        22
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(123, 132, 142)"
+    }
+  ],
+  "modes__pizza": [
+    {
+      "element": "m-title",
+      "text": "حالت پخت",
+      "rect": [
+        0,
+        392,
+        466,
+        28
+      ],
+      "font": "21px",
+      "weight": "600",
+      "color": "rgb(95, 216, 204)"
+    },
+    {
+      "element": "dial-label",
+      "text": "پیتزا",
+      "rect": [
+        108,
+        36,
+        250,
+        35
+      ],
+      "font": "28px",
+      "weight": "600",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "di on",
+      "text": "",
+      "rect": [
+        111,
+        95,
+        244,
+        244
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "oven-frame",
+      "text": "",
+      "image": "assets/ui/mode_fan_base.webp",
+      "rect": [
+        88,
+        72,
+        290,
+        290
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "IMG",
+      "text": "",
+      "image": "assets/oven/rails.webp",
+      "rect": [
+        88,
+        72,
+        290,
+        290
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "lower",
+      "text": "",
+      "image": "assets/oven/lower-on.webp",
+      "rect": [
+        88,
+        72,
+        290,
+        290
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "upper",
+      "text": "",
+      "image": "assets/oven/upper.webp",
+      "rect": [
+        88,
+        72,
+        290,
+        290
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "rear",
+      "text": "",
+      "image": "assets/oven/rear-on.webp",
+      "rect": [
+        88,
+        72,
+        290,
+        290
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "moving",
+      "text": "",
+      "image": "assets/oven/rotating.webp",
+      "rect": [
+        88,
+        72,
+        290,
+        290
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "dial-sub",
+      "text": "فن + پایین + حلقوی · کف ترد",
+      "rect": [
+        79,
+        364,
+        308,
+        22
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(123, 132, 142)"
+    }
+  ],
+  "modes__grill": [
+    {
+      "element": "m-title",
+      "text": "حالت پخت",
+      "rect": [
+        0,
+        392,
+        466,
+        28
+      ],
+      "font": "21px",
+      "weight": "600",
+      "color": "rgb(95, 216, 204)"
+    },
+    {
+      "element": "dial-label",
+      "text": "گریل",
+      "rect": [
+        108,
+        36,
+        250,
+        35
+      ],
+      "font": "28px",
+      "weight": "600",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "di on",
+      "text": "",
+      "rect": [
+        111,
+        95,
+        244,
+        244
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "oven-frame",
+      "text": "",
+      "image": "assets/ui/mode_fan_base.webp",
+      "rect": [
+        88,
+        72,
+        290,
+        290
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "IMG",
+      "text": "",
+      "image": "assets/oven/rails.webp",
+      "rect": [
+        88,
+        72,
+        290,
+        290
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "lower",
+      "text": "",
+      "image": "assets/oven/lower.webp",
+      "rect": [
+        88,
+        72,
+        290,
+        290
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "upper",
+      "text": "",
+      "image": "assets/oven/upper-on.webp",
+      "rect": [
+        88,
+        72,
+        290,
+        290
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "rear",
+      "text": "",
+      "image": "assets/oven/rear.webp",
+      "rect": [
+        88,
+        72,
+        290,
+        290
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "still",
+      "text": "",
+      "image": "assets/oven/stationary.webp",
+      "rect": [
+        88,
+        72,
+        290,
+        290
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "dial-sub",
+      "text": "گریل بالا · برشته کردن رویه",
+      "rect": [
+        79,
+        364,
+        308,
+        22
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(123, 132, 142)"
+    }
+  ],
+  "modes__grillfan": [
+    {
+      "element": "m-title",
+      "text": "حالت پخت",
+      "rect": [
+        0,
+        392,
+        466,
+        28
+      ],
+      "font": "21px",
+      "weight": "600",
+      "color": "rgb(95, 216, 204)"
+    },
+    {
+      "element": "dial-label",
+      "text": "گریل با فن",
+      "rect": [
+        108,
+        36,
+        250,
+        35
+      ],
+      "font": "28px",
+      "weight": "600",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "di on",
+      "text": "",
+      "rect": [
+        111,
+        95,
+        244,
+        244
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "oven-frame",
+      "text": "",
+      "image": "assets/ui/mode_fan_base.webp",
+      "rect": [
+        88,
+        72,
+        290,
+        290
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "IMG",
+      "text": "",
+      "image": "assets/oven/rails.webp",
+      "rect": [
+        88,
+        72,
+        290,
+        290
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "lower",
+      "text": "",
+      "image": "assets/oven/lower.webp",
+      "rect": [
+        88,
+        72,
+        290,
+        290
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "upper",
+      "text": "",
+      "image": "assets/oven/upper-on.webp",
+      "rect": [
+        88,
+        72,
+        290,
+        290
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "rear",
+      "text": "",
+      "image": "assets/oven/rear.webp",
+      "rect": [
+        88,
+        72,
+        290,
+        290
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "moving",
+      "text": "",
+      "image": "assets/oven/rotating.webp",
+      "rect": [
+        88,
+        72,
+        290,
+        290
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "dial-sub",
+      "text": "گریل + فن · مرغ و گوشت",
+      "rect": [
+        79,
+        364,
+        308,
+        22
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(123, 132, 142)"
+    }
+  ],
+  "modes__spit": [
+    {
+      "element": "m-title",
+      "text": "حالت پخت",
+      "rect": [
+        0,
+        392,
+        466,
+        28
+      ],
+      "font": "21px",
+      "weight": "600",
+      "color": "rgb(95, 216, 204)"
+    },
+    {
+      "element": "dial-label",
+      "text": "سیخ گردان",
+      "rect": [
+        108,
+        36,
+        250,
+        35
+      ],
+      "font": "28px",
+      "weight": "600",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "di on",
+      "text": "",
+      "rect": [
+        111,
+        95,
+        244,
+        244
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "oven-frame",
+      "text": "",
+      "image": "assets/ui/mode_fan_base.webp",
+      "rect": [
+        88,
+        72,
+        290,
+        290
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "IMG",
+      "text": "",
+      "image": "assets/oven/rails.webp",
+      "rect": [
+        88,
+        72,
+        290,
+        290
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "lower",
+      "text": "",
+      "image": "assets/oven/lower.webp",
+      "rect": [
+        88,
+        72,
+        290,
+        290
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "upper",
+      "text": "",
+      "image": "assets/oven/upper-on.webp",
+      "rect": [
+        88,
+        72,
+        290,
+        290
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "rear",
+      "text": "",
+      "image": "assets/oven/rear.webp",
+      "rect": [
+        88,
+        72,
+        290,
+        290
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "still",
+      "text": "",
+      "image": "assets/oven/stationary.webp",
+      "rect": [
+        88,
+        72,
+        290,
+        290
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "forks",
+      "text": "",
+      "image": "assets/oven/forks.webp",
+      "rect": [
+        88,
+        72,
+        290,
+        290
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "IMG",
+      "text": "",
+      "image": "assets/oven/axis.webp",
+      "rect": [
+        88,
+        72,
+        290,
+        290
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "dial-sub",
+      "text": "گریل + سیخ گردان · مرغ کامل",
+      "rect": [
+        79,
+        364,
+        308,
+        22
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(123, 132, 142)"
+    }
+  ],
+  "modes__spit_empty": [
+    {
+      "element": "m-title",
+      "text": "حالت پخت",
+      "rect": [
+        0,
+        392,
+        466,
+        28
+      ],
+      "font": "21px",
+      "weight": "600",
+      "color": "rgb(95, 216, 204)"
+    },
+    {
+      "element": "dial-label",
+      "text": "جوجه‌گردان خالی",
+      "rect": [
+        108,
+        36,
+        250,
+        35
+      ],
+      "font": "28px",
+      "weight": "600",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "di on",
+      "text": "",
+      "rect": [
+        111,
+        95,
+        244,
+        244
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "oven-frame",
+      "text": "",
+      "image": "assets/ui/mode_fan_base.webp",
+      "rect": [
+        88,
+        72,
+        290,
+        290
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "IMG",
+      "text": "",
+      "image": "assets/oven/rails.webp",
+      "rect": [
+        88,
+        72,
+        290,
+        290
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "lower",
+      "text": "",
+      "image": "assets/oven/lower.webp",
+      "rect": [
+        88,
+        72,
+        290,
+        290
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "upper",
+      "text": "",
+      "image": "assets/oven/upper.webp",
+      "rect": [
+        88,
+        72,
+        290,
+        290
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "rear",
+      "text": "",
+      "image": "assets/oven/rear.webp",
+      "rect": [
+        88,
+        72,
+        290,
+        290
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "still",
+      "text": "",
+      "image": "assets/oven/stationary.webp",
+      "rect": [
+        88,
+        72,
+        290,
+        290
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "forks",
+      "text": "",
+      "image": "assets/oven/forks.webp",
+      "rect": [
+        88,
+        72,
+        290,
+        290
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "IMG",
+      "text": "",
+      "image": "assets/oven/axis.webp",
+      "rect": [
+        88,
+        72,
+        290,
+        290
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "dial-sub",
+      "text": "فقط چرخش سیخ، بدون حرارت",
+      "rect": [
+        79,
+        364,
+        308,
+        22
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(123, 132, 142)"
+    }
+  ],
+  "modes__meat_probe": [
+    {
+      "element": "m-title",
+      "text": "حالت پخت",
+      "rect": [
+        0,
+        392,
+        466,
+        28
+      ],
+      "font": "21px",
+      "weight": "600",
+      "color": "rgb(95, 216, 204)"
+    },
+    {
+      "element": "dial-label",
+      "text": "میت‌پراب",
+      "rect": [
+        108,
+        36,
+        250,
+        35
+      ],
+      "font": "28px",
+      "weight": "600",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "di on",
+      "text": "",
+      "rect": [
+        111,
+        95,
+        244,
+        244
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "oven-frame",
+      "text": "",
+      "image": "assets/ui/mode_fan_base.webp",
+      "rect": [
+        88,
+        72,
+        290,
+        290
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "IMG",
+      "text": "",
+      "image": "assets/oven/rails.webp",
+      "rect": [
+        88,
+        72,
+        290,
+        290
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "lower",
+      "text": "",
+      "image": "assets/oven/lower-on.webp",
+      "rect": [
+        88,
+        72,
+        290,
+        290
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "upper",
+      "text": "",
+      "image": "assets/oven/upper-on.webp",
+      "rect": [
+        88,
+        72,
+        290,
+        290
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "rear",
+      "text": "",
+      "image": "assets/oven/rear.webp",
+      "rect": [
+        88,
+        72,
+        290,
+        290
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "still",
+      "text": "",
+      "image": "assets/oven/stationary.webp",
+      "rect": [
+        88,
+        72,
+        290,
+        290
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "probe",
+      "text": "",
+      "image": "assets/oven/probe.webp",
+      "rect": [
+        88,
+        72,
+        290,
+        290
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "dial-sub",
+      "text": "پخت تا دمای هدف داخل گوشت",
+      "rect": [
+        79,
+        364,
+        308,
+        22
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(123, 132, 142)"
+    }
+  ],
+  "modes__bottom": [
+    {
+      "element": "m-title",
+      "text": "حالت پخت",
+      "rect": [
+        0,
+        392,
+        466,
+        28
+      ],
+      "font": "21px",
+      "weight": "600",
+      "color": "rgb(95, 216, 204)"
+    },
+    {
+      "element": "dial-label",
+      "text": "المنت پایین",
+      "rect": [
+        108,
+        36,
+        250,
+        35
+      ],
+      "font": "28px",
+      "weight": "600",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "di on",
+      "text": "",
+      "rect": [
+        111,
+        95,
+        244,
+        244
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "oven-frame",
+      "text": "",
+      "image": "assets/ui/mode_fan_base.webp",
+      "rect": [
+        88,
+        72,
+        290,
+        290
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "IMG",
+      "text": "",
+      "image": "assets/oven/rails.webp",
+      "rect": [
+        88,
+        72,
+        290,
+        290
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "lower",
+      "text": "",
+      "image": "assets/oven/lower-on.webp",
+      "rect": [
+        88,
+        72,
+        290,
+        290
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "upper",
+      "text": "",
+      "image": "assets/oven/upper.webp",
+      "rect": [
+        88,
+        72,
+        290,
+        290
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "rear",
+      "text": "",
+      "image": "assets/oven/rear.webp",
+      "rect": [
+        88,
+        72,
+        290,
+        290
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "still",
+      "text": "",
+      "image": "assets/oven/stationary.webp",
+      "rect": [
+        88,
+        72,
+        290,
+        290
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "dial-sub",
+      "text": "فقط پایین · کف کیک و پای",
+      "rect": [
+        79,
+        364,
+        308,
+        22
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(123, 132, 142)"
+    }
+  ],
+  "modes__top": [
+    {
+      "element": "m-title",
+      "text": "حالت پخت",
+      "rect": [
+        0,
+        392,
+        466,
+        28
+      ],
+      "font": "21px",
+      "weight": "600",
+      "color": "rgb(95, 216, 204)"
+    },
+    {
+      "element": "dial-label",
+      "text": "المنت بالا",
+      "rect": [
+        108,
+        36,
+        250,
+        35
+      ],
+      "font": "28px",
+      "weight": "600",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "di on",
+      "text": "",
+      "rect": [
+        111,
+        95,
+        244,
+        244
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "oven-frame",
+      "text": "",
+      "image": "assets/ui/mode_fan_base.webp",
+      "rect": [
+        88,
+        72,
+        290,
+        290
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "IMG",
+      "text": "",
+      "image": "assets/oven/rails.webp",
+      "rect": [
+        88,
+        72,
+        290,
+        290
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "lower",
+      "text": "",
+      "image": "assets/oven/lower.webp",
+      "rect": [
+        88,
+        72,
+        290,
+        290
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "upper",
+      "text": "",
+      "image": "assets/oven/upper-on.webp",
+      "rect": [
+        88,
+        72,
+        290,
+        290
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "rear",
+      "text": "",
+      "image": "assets/oven/rear.webp",
+      "rect": [
+        88,
+        72,
+        290,
+        290
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "still",
+      "text": "",
+      "image": "assets/oven/stationary.webp",
+      "rect": [
+        88,
+        72,
+        290,
+        290
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "dial-sub",
+      "text": "فقط بالا · طلایی کردن رویه",
+      "rect": [
+        79,
+        364,
+        308,
+        22
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(123, 132, 142)"
+    }
+  ],
+  "modes__defrost": [
+    {
+      "element": "m-title",
+      "text": "حالت پخت",
+      "rect": [
+        0,
+        392,
+        466,
+        28
+      ],
+      "font": "21px",
+      "weight": "600",
+      "color": "rgb(95, 216, 204)"
+    },
+    {
+      "element": "dial-label",
+      "text": "یخ‌زدایی",
+      "rect": [
+        108,
+        36,
+        250,
+        35
+      ],
+      "font": "28px",
+      "weight": "600",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "di on",
+      "text": "",
+      "rect": [
+        111,
+        95,
+        244,
+        244
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "oven-frame",
+      "text": "",
+      "image": "assets/ui/mode_fan_base.webp",
+      "rect": [
+        88,
+        72,
+        290,
+        290
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "IMG",
+      "text": "",
+      "image": "assets/oven/rails.webp",
+      "rect": [
+        88,
+        72,
+        290,
+        290
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "lower",
+      "text": "",
+      "image": "assets/oven/lower.webp",
+      "rect": [
+        88,
+        72,
+        290,
+        290
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "upper",
+      "text": "",
+      "image": "assets/oven/upper.webp",
+      "rect": [
+        88,
+        72,
+        290,
+        290
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "rear",
+      "text": "",
+      "image": "assets/oven/rear.webp",
+      "rect": [
+        88,
+        72,
+        290,
+        290
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "moving",
+      "text": "",
+      "image": "assets/oven/rotating.webp",
+      "rect": [
+        88,
+        72,
+        290,
+        290
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "dial-sub",
+      "text": "فقط فن، بدون حرارت",
+      "rect": [
+        79,
+        364,
+        308,
+        22
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(123, 132, 142)"
+    }
+  ],
+  "recipes__pizza": [
+    {
+      "element": "m-title",
+      "text": "دستور پخت",
+      "rect": [
+        0,
+        40,
+        466,
+        22
+      ],
+      "font": "14px",
+      "weight": "500",
+      "color": "rgb(95, 216, 204)"
+    },
+    {
+      "element": "dial-label",
+      "text": "پیتزا",
+      "rect": [
+        108,
+        61,
+        250,
+        35
+      ],
+      "font": "28px",
+      "weight": "600",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "di on",
+      "text": "",
+      "rect": [
+        111,
+        103,
+        244,
+        244
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "IMG",
+      "text": "",
+      "image": "assets/ui/rec_pizza.webp",
+      "rect": [
+        111,
+        103,
+        244,
+        244
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "dial-sub",
+      "text": "⁦۲۲۰°⁩ · ۱۵ دقیقه",
+      "rect": [
+        92,
+        353,
+        282,
+        23
+      ],
+      "font": "15px",
+      "weight": "400",
+      "color": "rgb(123, 132, 142)"
+    },
+    {
+      "element": "dial-count",
+      "text": "۱ / ۸",
+      "rect": [
+        0,
+        404,
+        466,
+        18
+      ],
+      "font": "12px",
+      "weight": "400",
+      "color": "rgb(43, 48, 54)"
+    }
+  ],
+  "recipes__cake": [
+    {
+      "element": "m-title",
+      "text": "دستور پخت",
+      "rect": [
+        0,
+        40,
+        466,
+        22
+      ],
+      "font": "14px",
+      "weight": "500",
+      "color": "rgb(95, 216, 204)"
+    },
+    {
+      "element": "dial-label",
+      "text": "کیک",
+      "rect": [
+        108,
+        61,
+        250,
+        35
+      ],
+      "font": "28px",
+      "weight": "600",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "di on",
+      "text": "",
+      "rect": [
+        111,
+        103,
+        244,
+        244
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "IMG",
+      "text": "",
+      "image": "assets/ui/rec_cake.webp",
+      "rect": [
+        111,
+        103,
+        244,
+        244
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "dial-sub",
+      "text": "⁦۱۷۵°⁩ · ۴۰ دقیقه",
+      "rect": [
+        92,
+        353,
+        282,
+        23
+      ],
+      "font": "15px",
+      "weight": "400",
+      "color": "rgb(123, 132, 142)"
+    },
+    {
+      "element": "dial-count",
+      "text": "۲ / ۸",
+      "rect": [
+        0,
+        404,
+        466,
+        18
+      ],
+      "font": "12px",
+      "weight": "400",
+      "color": "rgb(43, 48, 54)"
+    }
+  ],
+  "recipes__chicken": [
+    {
+      "element": "m-title",
+      "text": "دستور پخت",
+      "rect": [
+        0,
+        40,
+        466,
+        22
+      ],
+      "font": "14px",
+      "weight": "500",
+      "color": "rgb(95, 216, 204)"
+    },
+    {
+      "element": "dial-label",
+      "text": "مرغ بریان",
+      "rect": [
+        108,
+        61,
+        250,
+        35
+      ],
+      "font": "28px",
+      "weight": "600",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "di on",
+      "text": "",
+      "rect": [
+        111,
+        103,
+        244,
+        244
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "IMG",
+      "text": "",
+      "image": "assets/ui/rec_chicken.webp",
+      "rect": [
+        111,
+        103,
+        244,
+        244
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "dial-sub",
+      "text": "⁦۲۰۰°⁩ · ۱ ساعت",
+      "rect": [
+        92,
+        353,
+        282,
+        23
+      ],
+      "font": "15px",
+      "weight": "400",
+      "color": "rgb(123, 132, 142)"
+    },
+    {
+      "element": "dial-count",
+      "text": "۳ / ۸",
+      "rect": [
+        0,
+        404,
+        466,
+        18
+      ],
+      "font": "12px",
+      "weight": "400",
+      "color": "rgb(43, 48, 54)"
+    }
+  ],
+  "recipes__bread": [
+    {
+      "element": "m-title",
+      "text": "دستور پخت",
+      "rect": [
+        0,
+        40,
+        466,
+        22
+      ],
+      "font": "14px",
+      "weight": "500",
+      "color": "rgb(95, 216, 204)"
+    },
+    {
+      "element": "dial-label",
+      "text": "نان",
+      "rect": [
+        108,
+        61,
+        250,
+        35
+      ],
+      "font": "28px",
+      "weight": "600",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "di on",
+      "text": "",
+      "rect": [
+        111,
+        103,
+        244,
+        244
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "IMG",
+      "text": "",
+      "image": "assets/ui/rec_bread.webp",
+      "rect": [
+        111,
+        103,
+        244,
+        244
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "dial-sub",
+      "text": "⁦۲۰۰°⁩ · ۳۰ دقیقه",
+      "rect": [
+        92,
+        353,
+        282,
+        23
+      ],
+      "font": "15px",
+      "weight": "400",
+      "color": "rgb(123, 132, 142)"
+    },
+    {
+      "element": "dial-count",
+      "text": "۴ / ۸",
+      "rect": [
+        0,
+        404,
+        466,
+        18
+      ],
+      "font": "12px",
+      "weight": "400",
+      "color": "rgb(43, 48, 54)"
+    }
+  ],
+  "recipes__cookie": [
+    {
+      "element": "m-title",
+      "text": "دستور پخت",
+      "rect": [
+        0,
+        40,
+        466,
+        22
+      ],
+      "font": "14px",
+      "weight": "500",
+      "color": "rgb(95, 216, 204)"
+    },
+    {
+      "element": "dial-label",
+      "text": "کوکی",
+      "rect": [
+        108,
+        61,
+        250,
+        35
+      ],
+      "font": "28px",
+      "weight": "600",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "di on",
+      "text": "",
+      "rect": [
+        111,
+        103,
+        244,
+        244
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "IMG",
+      "text": "",
+      "image": "assets/ui/rec_cookie.webp",
+      "rect": [
+        111,
+        103,
+        244,
+        244
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "dial-sub",
+      "text": "⁦۱۷۰°⁩ · ۱۲ دقیقه",
+      "rect": [
+        92,
+        353,
+        282,
+        23
+      ],
+      "font": "15px",
+      "weight": "400",
+      "color": "rgb(123, 132, 142)"
+    },
+    {
+      "element": "dial-count",
+      "text": "۵ / ۸",
+      "rect": [
+        0,
+        404,
+        466,
+        18
+      ],
+      "font": "12px",
+      "weight": "400",
+      "color": "rgb(43, 48, 54)"
+    }
+  ],
+  "recipes__fish": [
+    {
+      "element": "m-title",
+      "text": "دستور پخت",
+      "rect": [
+        0,
+        40,
+        466,
+        22
+      ],
+      "font": "14px",
+      "weight": "500",
+      "color": "rgb(95, 216, 204)"
+    },
+    {
+      "element": "dial-label",
+      "text": "ماهی",
+      "rect": [
+        108,
+        61,
+        250,
+        35
+      ],
+      "font": "28px",
+      "weight": "600",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "di on",
+      "text": "",
+      "rect": [
+        111,
+        103,
+        244,
+        244
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "IMG",
+      "text": "",
+      "image": "assets/ui/rec_fish.webp",
+      "rect": [
+        111,
+        103,
+        244,
+        244
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "dial-sub",
+      "text": "⁦۱۸۰°⁩ · ۲۰ دقیقه",
+      "rect": [
+        92,
+        353,
+        282,
+        23
+      ],
+      "font": "15px",
+      "weight": "400",
+      "color": "rgb(123, 132, 142)"
+    },
+    {
+      "element": "dial-count",
+      "text": "۶ / ۸",
+      "rect": [
+        0,
+        404,
+        466,
+        18
+      ],
+      "font": "12px",
+      "weight": "400",
+      "color": "rgb(43, 48, 54)"
+    }
+  ],
+  "recipes__lasagna": [
+    {
+      "element": "m-title",
+      "text": "دستور پخت",
+      "rect": [
+        0,
+        40,
+        466,
+        22
+      ],
+      "font": "14px",
+      "weight": "500",
+      "color": "rgb(95, 216, 204)"
+    },
+    {
+      "element": "dial-label",
+      "text": "لازانیا",
+      "rect": [
+        108,
+        61,
+        250,
+        35
+      ],
+      "font": "28px",
+      "weight": "600",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "di on",
+      "text": "",
+      "rect": [
+        111,
+        103,
+        244,
+        244
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "IMG",
+      "text": "",
+      "image": "assets/ui/rec_lasagna.webp",
+      "rect": [
+        111,
+        103,
+        244,
+        244
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "dial-sub",
+      "text": "⁦۱۹۰°⁩ · ۳۵ دقیقه",
+      "rect": [
+        92,
+        353,
+        282,
+        23
+      ],
+      "font": "15px",
+      "weight": "400",
+      "color": "rgb(123, 132, 142)"
+    },
+    {
+      "element": "dial-count",
+      "text": "۷ / ۸",
+      "rect": [
+        0,
+        404,
+        466,
+        18
+      ],
+      "font": "12px",
+      "weight": "400",
+      "color": "rgb(43, 48, 54)"
+    }
+  ],
+  "recipes__veg": [
+    {
+      "element": "m-title",
+      "text": "دستور پخت",
+      "rect": [
+        0,
+        40,
+        466,
+        22
+      ],
+      "font": "14px",
+      "weight": "500",
+      "color": "rgb(95, 216, 204)"
+    },
+    {
+      "element": "dial-label",
+      "text": "سبزیجات کبابی",
+      "rect": [
+        108,
+        61,
+        250,
+        35
+      ],
+      "font": "28px",
+      "weight": "600",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "di on",
+      "text": "",
+      "rect": [
+        111,
+        103,
+        244,
+        244
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "IMG",
+      "text": "",
+      "image": "assets/ui/rec_veg.webp",
+      "rect": [
+        111,
+        103,
+        244,
+        244
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "dial-sub",
+      "text": "⁦۲۱۰°⁩ · ۲۵ دقیقه",
+      "rect": [
+        92,
+        353,
+        282,
+        23
+      ],
+      "font": "15px",
+      "weight": "400",
+      "color": "rgb(123, 132, 142)"
+    },
+    {
+      "element": "dial-count",
+      "text": "۸ / ۸",
+      "rect": [
+        0,
+        404,
+        466,
+        18
+      ],
+      "font": "12px",
+      "weight": "400",
+      "color": "rgb(43, 48, 54)"
+    }
+  ],
+  "practical__defrost": [
+    {
+      "element": "m-title",
+      "text": "کاربردی",
+      "rect": [
+        0,
+        40,
+        466,
+        22
+      ],
+      "font": "14px",
+      "weight": "500",
+      "color": "rgb(95, 216, 204)"
+    },
+    {
+      "element": "dial-label",
+      "text": "یخ‌زدایی",
+      "rect": [
+        108,
+        61,
+        250,
+        35
+      ],
+      "font": "28px",
+      "weight": "600",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "di on",
+      "text": "",
+      "rect": [
+        111,
+        118,
+        244,
+        244
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "IMG",
+      "text": "",
+      "image": "assets/ui/pr_defrost.webp",
+      "rect": [
+        102,
+        109,
+        261,
+        261
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "dial-sub",
+      "text": "",
+      "rect": [
+        92,
+        353,
+        282,
+        0
+      ],
+      "font": "15px",
+      "weight": "400",
+      "color": "rgb(123, 132, 142)"
+    },
+    {
+      "element": "dial-count",
+      "text": "۱ / ۴",
+      "rect": [
+        0,
+        404,
+        466,
+        18
+      ],
+      "font": "12px",
+      "weight": "400",
+      "color": "rgb(43, 48, 54)"
+    }
+  ],
+  "practical__keepwarm": [
+    {
+      "element": "m-title",
+      "text": "کاربردی",
+      "rect": [
+        0,
+        40,
+        466,
+        22
+      ],
+      "font": "14px",
+      "weight": "500",
+      "color": "rgb(95, 216, 204)"
+    },
+    {
+      "element": "dial-label",
+      "text": "گرم نگه‌داشتن",
+      "rect": [
+        108,
+        61,
+        250,
+        35
+      ],
+      "font": "28px",
+      "weight": "600",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "di on",
+      "text": "",
+      "rect": [
+        111,
+        118,
+        244,
+        244
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "IMG",
+      "text": "",
+      "image": "assets/ui/pr_keepwarm.webp",
+      "rect": [
+        102,
+        109,
+        261,
+        261
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "dial-sub",
+      "text": "",
+      "rect": [
+        92,
+        353,
+        282,
+        0
+      ],
+      "font": "15px",
+      "weight": "400",
+      "color": "rgb(123, 132, 142)"
+    },
+    {
+      "element": "dial-count",
+      "text": "۲ / ۴",
+      "rect": [
+        0,
+        404,
+        466,
+        18
+      ],
+      "font": "12px",
+      "weight": "400",
+      "color": "rgb(43, 48, 54)"
+    }
+  ],
+  "practical__dough": [
+    {
+      "element": "m-title",
+      "text": "کاربردی",
+      "rect": [
+        0,
+        40,
+        466,
+        22
+      ],
+      "font": "14px",
+      "weight": "500",
+      "color": "rgb(95, 216, 204)"
+    },
+    {
+      "element": "dial-label",
+      "text": "ورآوردن خمیر",
+      "rect": [
+        108,
+        61,
+        250,
+        35
+      ],
+      "font": "28px",
+      "weight": "600",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "di on",
+      "text": "",
+      "rect": [
+        111,
+        118,
+        244,
+        244
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "IMG",
+      "text": "",
+      "image": "assets/ui/pr_dough.webp",
+      "rect": [
+        102,
+        109,
+        261,
+        261
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "dial-sub",
+      "text": "",
+      "rect": [
+        92,
+        353,
+        282,
+        0
+      ],
+      "font": "15px",
+      "weight": "400",
+      "color": "rgb(123, 132, 142)"
+    },
+    {
+      "element": "dial-count",
+      "text": "۳ / ۴",
+      "rect": [
+        0,
+        404,
+        466,
+        18
+      ],
+      "font": "12px",
+      "weight": "400",
+      "color": "rgb(43, 48, 54)"
+    }
+  ],
+  "practical__saved": [
+    {
+      "element": "m-title",
+      "text": "کاربردی",
+      "rect": [
+        0,
+        40,
+        466,
+        22
+      ],
+      "font": "14px",
+      "weight": "500",
+      "color": "rgb(95, 216, 204)"
+    },
+    {
+      "element": "dial-label",
+      "text": "برنامه‌های من",
+      "rect": [
+        108,
+        61,
+        250,
+        35
+      ],
+      "font": "28px",
+      "weight": "600",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "di on",
+      "text": "",
+      "rect": [
+        111,
+        118,
+        244,
+        244
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "IMG",
+      "text": "",
+      "image": "assets/ui/pr_saved.webp",
+      "rect": [
+        102,
+        109,
+        261,
+        261
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "dial-sub",
+      "text": "",
+      "rect": [
+        92,
+        353,
+        282,
+        0
+      ],
+      "font": "15px",
+      "weight": "400",
+      "color": "rgb(123, 132, 142)"
+    },
+    {
+      "element": "dial-count",
+      "text": "۴ / ۴",
+      "rect": [
+        0,
+        404,
+        466,
+        18
+      ],
+      "font": "12px",
+      "weight": "400",
+      "color": "rgb(43, 48, 54)"
+    }
+  ],
+  "saved": [
+    {
+      "element": "m-title",
+      "text": "برنامه‌های من",
+      "rect": [
+        0,
+        40,
+        466,
+        22
+      ],
+      "font": "14px",
+      "weight": "500",
+      "color": "rgb(95, 216, 204)"
+    }
+  ],
+  "settings__lang": [
+    {
+      "element": "m-title",
+      "text": "تنظیمات",
+      "rect": [
+        0,
+        52,
+        466,
+        22
+      ],
+      "font": "14px",
+      "weight": "500",
+      "color": "rgb(95, 216, 204)"
+    },
+    {
+      "element": "list-sel",
+      "text": "",
+      "rect": [
+        75,
+        222,
+        316,
+        60
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "li on",
+      "text": "زبان",
+      "rect": [
+        78,
+        222,
+        310,
+        60
+      ],
+      "font": "21px",
+      "weight": "600",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "IMG",
+      "text": "",
+      "image": "inline",
+      "rect": [
+        242,
+        238,
+        28,
+        28
+      ],
+      "font": "21px",
+      "weight": "600",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "SPAN",
+      "text": "زبان",
+      "rect": [
+        196,
+        236,
+        34,
+        33
+      ],
+      "font": "21px",
+      "weight": "600",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "IMG",
+      "text": "",
+      "image": "inline",
+      "rect": [
+        248,
+        305,
+        22,
+        22
+      ],
+      "font": "21px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "SPAN",
+      "text": "ساعت",
+      "rect": [
+        196,
+        303,
+        42,
+        26
+      ],
+      "font": "21px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "IMG",
+      "text": "",
+      "image": "inline",
+      "rect": [
+        241,
+        361,
+        18,
+        18
+      ],
+      "font": "21px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "SPAN",
+      "text": "تاریخ",
+      "rect": [
+        207,
+        359,
+        27,
+        21
+      ],
+      "font": "21px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "IMG",
+      "text": "",
+      "image": "inline",
+      "rect": [
+        261,
+        422,
+        14,
+        14
+      ],
+      "font": "21px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "SPAN",
+      "text": "حساسیت ضربه",
+      "rect": [
+        191,
+        420,
+        64,
+        17
+      ],
+      "font": "21px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    }
+  ],
+  "settings__clock": [
+    {
+      "element": "m-title",
+      "text": "تنظیمات",
+      "rect": [
+        0,
+        52,
+        466,
+        22
+      ],
+      "font": "14px",
+      "weight": "500",
+      "color": "rgb(95, 216, 204)"
+    },
+    {
+      "element": "list-sel",
+      "text": "",
+      "rect": [
+        75,
+        222,
+        316,
+        60
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "IMG",
+      "text": "",
+      "image": "inline",
+      "rect": [
+        240,
+        177,
+        22,
+        22
+      ],
+      "font": "21px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "SPAN",
+      "text": "زبان",
+      "rect": [
+        204,
+        175,
+        26,
+        26
+      ],
+      "font": "21px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "li on",
+      "text": "ساعت",
+      "rect": [
+        78,
+        222,
+        310,
+        60
+      ],
+      "font": "21px",
+      "weight": "600",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "IMG",
+      "text": "",
+      "image": "inline",
+      "rect": [
+        252,
+        238,
+        28,
+        28
+      ],
+      "font": "21px",
+      "weight": "600",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "SPAN",
+      "text": "ساعت",
+      "rect": [
+        186,
+        236,
+        53,
+        33
+      ],
+      "font": "21px",
+      "weight": "600",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "IMG",
+      "text": "",
+      "image": "inline",
+      "rect": [
+        243,
+        305,
+        22,
+        22
+      ],
+      "font": "21px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "SPAN",
+      "text": "تاریخ",
+      "rect": [
+        200,
+        303,
+        33,
+        26
+      ],
+      "font": "21px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "IMG",
+      "text": "",
+      "image": "inline",
+      "rect": [
+        269,
+        361,
+        18,
+        18
+      ],
+      "font": "21px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "SPAN",
+      "text": "حساسیت ضربه",
+      "rect": [
+        179,
+        359,
+        82,
+        21
+      ],
+      "font": "21px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    }
+  ],
+  "settings__date": [
+    {
+      "element": "m-title",
+      "text": "تنظیمات",
+      "rect": [
+        0,
+        52,
+        466,
+        22
+      ],
+      "font": "14px",
+      "weight": "500",
+      "color": "rgb(95, 216, 204)"
+    },
+    {
+      "element": "list-sel",
+      "text": "",
+      "rect": [
+        75,
+        222,
+        316,
+        60
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "IMG",
+      "text": "",
+      "image": "inline",
+      "rect": [
+        238,
+        125,
+        18,
+        18
+      ],
+      "font": "21px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "SPAN",
+      "text": "زبان",
+      "rect": [
+        210,
+        124,
+        21,
+        21
+      ],
+      "font": "21px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "IMG",
+      "text": "",
+      "image": "inline",
+      "rect": [
+        248,
+        177,
+        22,
+        22
+      ],
+      "font": "21px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "SPAN",
+      "text": "ساعت",
+      "rect": [
+        196,
+        175,
+        42,
+        26
+      ],
+      "font": "21px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "li on",
+      "text": "تاریخ",
+      "rect": [
+        78,
+        222,
+        310,
+        60
+      ],
+      "font": "21px",
+      "weight": "600",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "IMG",
+      "text": "",
+      "image": "inline",
+      "rect": [
+        246,
+        238,
+        28,
+        28
+      ],
+      "font": "21px",
+      "weight": "600",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "SPAN",
+      "text": "تاریخ",
+      "rect": [
+        192,
+        236,
+        43,
+        33
+      ],
+      "font": "21px",
+      "weight": "600",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "IMG",
+      "text": "",
+      "image": "inline",
+      "rect": [
+        278,
+        305,
+        22,
+        22
+      ],
+      "font": "21px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "SPAN",
+      "text": "حساسیت ضربه",
+      "rect": [
+        165,
+        303,
+        103,
+        26
+      ],
+      "font": "21px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    }
+  ],
+  "settings__knock": [
+    {
+      "element": "m-title",
+      "text": "تنظیمات",
+      "rect": [
+        0,
+        52,
+        466,
+        22
+      ],
+      "font": "14px",
+      "weight": "500",
+      "color": "rgb(95, 216, 204)"
+    },
+    {
+      "element": "list-sel",
+      "text": "",
+      "rect": [
+        75,
+        222,
+        316,
+        60
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "IMG",
+      "text": "",
+      "image": "inline",
+      "rect": [
+        237,
+        68,
+        14,
+        14
+      ],
+      "font": "21px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "SPAN",
+      "text": "زبان",
+      "rect": [
+        215,
+        67,
+        16,
+        17
+      ],
+      "font": "21px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "IMG",
+      "text": "",
+      "image": "inline",
+      "rect": [
+        245,
+        125,
+        18,
+        18
+      ],
+      "font": "21px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "SPAN",
+      "text": "ساعت",
+      "rect": [
+        203,
+        124,
+        34,
+        21
+      ],
+      "font": "21px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "IMG",
+      "text": "",
+      "image": "inline",
+      "rect": [
+        243,
+        177,
+        22,
+        22
+      ],
+      "font": "21px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "SPAN",
+      "text": "تاریخ",
+      "rect": [
+        200,
+        175,
+        33,
+        26
+      ],
+      "font": "21px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "li on",
+      "text": "حساسیت ضربه",
+      "rect": [
+        78,
+        222,
+        310,
+        60
+      ],
+      "font": "21px",
+      "weight": "600",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "IMG",
+      "text": "",
+      "image": "inline",
+      "rect": [
+        290,
+        238,
+        28,
+        28
+      ],
+      "font": "21px",
+      "weight": "600",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "SPAN",
+      "text": "حساسیت ضربه",
+      "rect": [
+        148,
+        236,
+        130,
+        33
+      ],
+      "font": "21px",
+      "weight": "600",
+      "color": "rgb(242, 244, 246)"
+    }
+  ],
+  "set_lang__fa": [
+    {
+      "element": "m-title",
+      "text": "زبان",
+      "rect": [
+        0,
+        52,
+        466,
+        22
+      ],
+      "font": "14px",
+      "weight": "500",
+      "color": "rgb(95, 216, 204)"
+    },
+    {
+      "element": "list-sel",
+      "text": "",
+      "rect": [
+        75,
+        222,
+        316,
+        60
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "li on checked",
+      "text": "فارسی",
+      "rect": [
+        78,
+        222,
+        310,
+        60
+      ],
+      "font": "21px",
+      "weight": "600",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "SPAN",
+      "text": "فارسی",
+      "rect": [
+        224,
+        236,
+        52,
+        33
+      ],
+      "font": "21px",
+      "weight": "600",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "IMG",
+      "text": "",
+      "image": "inline",
+      "rect": [
+        190,
+        241,
+        22,
+        22
+      ],
+      "font": "21px",
+      "weight": "600",
+      "color": "rgb(15, 169, 156)"
+    },
+    {
+      "element": "SPAN",
+      "text": "English",
+      "rect": [
+        206,
+        303,
+        54,
+        26
+      ],
+      "font": "21px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "SPAN",
+      "text": "Türkçe",
+      "rect": [
+        213,
+        359,
+        40,
+        21
+      ],
+      "font": "21px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    }
+  ],
+  "set_lang__en": [
+    {
+      "element": "m-title",
+      "text": "زبان",
+      "rect": [
+        0,
+        52,
+        466,
+        22
+      ],
+      "font": "14px",
+      "weight": "500",
+      "color": "rgb(95, 216, 204)"
+    },
+    {
+      "element": "list-sel",
+      "text": "",
+      "rect": [
+        75,
+        222,
+        316,
+        60
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "SPAN",
+      "text": "فارسی",
+      "rect": [
+        226,
+        175,
+        41,
+        26
+      ],
+      "font": "21px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "IMG",
+      "text": "",
+      "image": "inline",
+      "rect": [
+        199,
+        179,
+        18,
+        18
+      ],
+      "font": "21px",
+      "weight": "400",
+      "color": "rgb(15, 169, 156)"
+    },
+    {
+      "element": "li on",
+      "text": "English",
+      "rect": [
+        78,
+        222,
+        310,
+        60
+      ],
+      "font": "21px",
+      "weight": "600",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "SPAN",
+      "text": "English",
+      "rect": [
+        199,
+        236,
+        69,
+        33
+      ],
+      "font": "21px",
+      "weight": "600",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "SPAN",
+      "text": "Türkçe",
+      "rect": [
+        208,
+        303,
+        50,
+        26
+      ],
+      "font": "21px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    }
+  ],
+  "set_lang__tr": [
+    {
+      "element": "m-title",
+      "text": "زبان",
+      "rect": [
+        0,
+        52,
+        466,
+        22
+      ],
+      "font": "14px",
+      "weight": "500",
+      "color": "rgb(95, 216, 204)"
+    },
+    {
+      "element": "list-sel",
+      "text": "",
+      "rect": [
+        75,
+        222,
+        316,
+        60
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "SPAN",
+      "text": "فارسی",
+      "rect": [
+        228,
+        124,
+        33,
+        21
+      ],
+      "font": "21px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "IMG",
+      "text": "",
+      "image": "inline",
+      "rect": [
+        206,
+        127,
+        14,
+        14
+      ],
+      "font": "21px",
+      "weight": "400",
+      "color": "rgb(15, 169, 156)"
+    },
+    {
+      "element": "SPAN",
+      "text": "English",
+      "rect": [
+        206,
+        175,
+        54,
+        26
+      ],
+      "font": "21px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "li on",
+      "text": "Türkçe",
+      "rect": [
+        78,
+        222,
+        310,
+        60
+      ],
+      "font": "21px",
+      "weight": "600",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "SPAN",
+      "text": "Türkçe",
+      "rect": [
+        201,
+        236,
+        64,
+        33
+      ],
+      "font": "21px",
+      "weight": "600",
+      "color": "rgb(242, 244, 246)"
+    }
+  ],
+  "set_clock": [
+    {
+      "element": "val-label",
+      "text": "ساعت",
+      "rect": [
+        0,
+        112,
+        466,
+        28
+      ],
+      "font": "18px",
+      "weight": "400",
+      "color": "rgb(123, 132, 142)"
+    },
+    {
+      "element": "on",
+      "text": "۱۰",
+      "rect": [
+        158,
+        153,
+        54,
+        103
+      ],
+      "font": "66px",
+      "weight": "300",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "B",
+      "text": ":",
+      "rect": [
+        212,
+        153,
+        17,
+        103
+      ],
+      "font": "66px",
+      "weight": "200",
+      "color": "rgb(43, 48, 54)"
+    },
+    {
+      "element": "SPAN",
+      "text": "۰۳",
+      "rect": [
+        229,
+        153,
+        78,
+        103
+      ],
+      "font": "66px",
+      "weight": "300",
+      "color": "rgb(43, 48, 54)"
+    },
+    {
+      "element": "val-sub seg-sub",
+      "text": "ساعت",
+      "rect": [
+        0,
+        292,
+        466,
+        25
+      ],
+      "font": "16px",
+      "weight": "400",
+      "color": "rgb(95, 216, 204)"
+    },
+    {
+      "element": "on",
+      "text": "",
+      "rect": [
+        230,
+        336,
+        18,
+        6
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "I",
+      "text": "",
+      "rect": [
+        218,
+        336,
+        6,
+        6
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    }
+  ],
+  "set_date": [
+    {
+      "element": "val-label",
+      "text": "تاریخ",
+      "rect": [
+        0,
+        112,
+        466,
+        28
+      ],
+      "font": "18px",
+      "weight": "400",
+      "color": "rgb(123, 132, 142)"
+    },
+    {
+      "element": "on",
+      "text": "۰۵",
+      "rect": [
+        321,
+        153,
+        74,
+        103
+      ],
+      "font": "66px",
+      "weight": "300",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "B",
+      "text": "",
+      "rect": [
+        303,
+        153,
+        18,
+        103
+      ],
+      "font": "66px",
+      "weight": "200",
+      "color": "rgb(43, 48, 54)"
+    },
+    {
+      "element": "SPAN",
+      "text": "دی",
+      "rect": [
+        218,
+        153,
+        85,
+        103
+      ],
+      "font": "66px",
+      "weight": "300",
+      "color": "rgb(43, 48, 54)"
+    },
+    {
+      "element": "B",
+      "text": "",
+      "rect": [
+        201,
+        153,
+        18,
+        103
+      ],
+      "font": "66px",
+      "weight": "200",
+      "color": "rgb(43, 48, 54)"
+    },
+    {
+      "element": "SPAN",
+      "text": "۱۴۰۵",
+      "rect": [
+        71,
+        153,
+        130,
+        103
+      ],
+      "font": "66px",
+      "weight": "300",
+      "color": "rgb(43, 48, 54)"
+    },
+    {
+      "element": "val-sub seg-sub",
+      "text": "روز",
+      "rect": [
+        0,
+        292,
+        466,
+        25
+      ],
+      "font": "16px",
+      "weight": "400",
+      "color": "rgb(95, 216, 204)"
+    },
+    {
+      "element": "on",
+      "text": "",
+      "rect": [
+        236,
+        336,
+        18,
+        6
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "I",
+      "text": "",
+      "rect": [
+        224,
+        336,
+        6,
+        6
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "I",
+      "text": "",
+      "rect": [
+        212,
+        336,
+        6,
+        6
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    }
+  ],
+  "set_knock__high": [
+    {
+      "element": "m-title",
+      "text": "حساسیت ضربه",
+      "rect": [
+        0,
+        52,
+        466,
+        22
+      ],
+      "font": "14px",
+      "weight": "500",
+      "color": "rgb(95, 216, 204)"
+    },
+    {
+      "element": "list-sel",
+      "text": "",
+      "rect": [
+        75,
+        222,
+        316,
+        60
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "li on",
+      "text": "زیاد",
+      "rect": [
+        78,
+        222,
+        310,
+        60
+      ],
+      "font": "21px",
+      "weight": "600",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "SPAN",
+      "text": "زیاد",
+      "rect": [
+        218,
+        236,
+        30,
+        33
+      ],
+      "font": "21px",
+      "weight": "600",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "SPAN",
+      "text": "متوسط",
+      "rect": [
+        222,
+        303,
+        49,
+        26
+      ],
+      "font": "21px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "IMG",
+      "text": "",
+      "image": "inline",
+      "rect": [
+        195,
+        307,
+        18,
+        18
+      ],
+      "font": "21px",
+      "weight": "400",
+      "color": "rgb(15, 169, 156)"
+    },
+    {
+      "element": "SPAN",
+      "text": "کم",
+      "rect": [
+        226,
+        359,
+        14,
+        21
+      ],
+      "font": "21px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    }
+  ],
+  "set_knock__medium": [
+    {
+      "element": "m-title",
+      "text": "حساسیت ضربه",
+      "rect": [
+        0,
+        52,
+        466,
+        22
+      ],
+      "font": "14px",
+      "weight": "500",
+      "color": "rgb(95, 216, 204)"
+    },
+    {
+      "element": "list-sel",
+      "text": "",
+      "rect": [
+        75,
+        222,
+        316,
+        60
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "SPAN",
+      "text": "زیاد",
+      "rect": [
+        221,
+        175,
+        23,
+        26
+      ],
+      "font": "21px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "li on checked",
+      "text": "متوسط",
+      "rect": [
+        78,
+        222,
+        310,
+        60
+      ],
+      "font": "21px",
+      "weight": "600",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "SPAN",
+      "text": "متوسط",
+      "rect": [
+        219,
+        236,
+        61,
+        33
+      ],
+      "font": "21px",
+      "weight": "600",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "IMG",
+      "text": "",
+      "image": "inline",
+      "rect": [
+        185,
+        241,
+        22,
+        22
+      ],
+      "font": "21px",
+      "weight": "600",
+      "color": "rgb(15, 169, 156)"
+    },
+    {
+      "element": "SPAN",
+      "text": "کم",
+      "rect": [
+        224,
+        303,
+        18,
+        26
+      ],
+      "font": "21px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    }
+  ],
+  "set_knock__low": [
+    {
+      "element": "m-title",
+      "text": "حساسیت ضربه",
+      "rect": [
+        0,
+        52,
+        466,
+        22
+      ],
+      "font": "14px",
+      "weight": "500",
+      "color": "rgb(95, 216, 204)"
+    },
+    {
+      "element": "list-sel",
+      "text": "",
+      "rect": [
+        75,
+        222,
+        316,
+        60
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "SPAN",
+      "text": "زیاد",
+      "rect": [
+        224,
+        124,
+        19,
+        21
+      ],
+      "font": "21px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "SPAN",
+      "text": "متوسط",
+      "rect": [
+        222,
+        175,
+        49,
+        26
+      ],
+      "font": "21px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "IMG",
+      "text": "",
+      "image": "inline",
+      "rect": [
+        195,
+        179,
+        18,
+        18
+      ],
+      "font": "21px",
+      "weight": "400",
+      "color": "rgb(15, 169, 156)"
+    },
+    {
+      "element": "li on",
+      "text": "کم",
+      "rect": [
+        78,
+        222,
+        310,
+        60
+      ],
+      "font": "21px",
+      "weight": "600",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "SPAN",
+      "text": "کم",
+      "rect": [
+        222,
+        236,
+        23,
+        33
+      ],
+      "font": "21px",
+      "weight": "600",
+      "color": "rgb(242, 244, 246)"
+    }
+  ],
+  "setup": [
+    {
+      "element": "oven-frame",
+      "text": "",
+      "image": "assets/ui/mode_fan_base.webp",
+      "rect": [
+        180,
+        22,
+        106,
+        106
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "IMG",
+      "text": "",
+      "image": "assets/oven/rails.webp",
+      "rect": [
+        180,
+        22,
+        106,
+        106
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "lower",
+      "text": "",
+      "image": "assets/oven/lower-on.webp",
+      "rect": [
+        180,
+        22,
+        106,
+        106
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "upper",
+      "text": "",
+      "image": "assets/oven/upper-on.webp",
+      "rect": [
+        180,
+        22,
+        106,
+        106
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "rear",
+      "text": "",
+      "image": "assets/oven/rear.webp",
+      "rect": [
+        180,
+        22,
+        106,
+        106
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "still",
+      "text": "",
+      "image": "assets/oven/stationary.webp",
+      "rect": [
+        180,
+        22,
+        106,
+        106
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "sum-name",
+      "text": "پخت معمولی",
+      "rect": [
+        0,
+        130,
+        466,
+        39
+      ],
+      "font": "25px",
+      "weight": "600",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "sum-rows",
+      "text": "دما\n⁦۱۸۰°⁩\nزمان پخت\nبدون تایمر\nشروع\nبا پیش‌گرم",
+      "rect": [
+        75,
+        178,
+        316,
+        152
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "sr",
+      "text": "دما\n⁦۱۸۰°⁩",
+      "rect": [
+        75,
+        178,
+        316,
+        48
+      ],
+      "font": "15px",
+      "weight": "400",
+      "color": "rgb(123, 132, 142)"
+    },
+    {
+      "element": "SPAN",
+      "text": "دما",
+      "rect": [
+        350,
+        191,
+        19,
+        23
+      ],
+      "font": "15px",
+      "weight": "400",
+      "color": "rgb(123, 132, 142)"
+    },
+    {
+      "element": "B",
+      "text": "⁦۱۸۰°⁩",
+      "rect": [
+        97,
+        188,
+        31,
+        28
+      ],
+      "font": "18px",
+      "weight": "500",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "sr",
+      "text": "زمان پخت\nبدون تایمر",
+      "rect": [
+        75,
+        230,
+        316,
+        48
+      ],
+      "font": "15px",
+      "weight": "400",
+      "color": "rgb(123, 132, 142)"
+    },
+    {
+      "element": "SPAN",
+      "text": "زمان پخت",
+      "rect": [
+        310,
+        243,
+        59,
+        23
+      ],
+      "font": "15px",
+      "weight": "400",
+      "color": "rgb(123, 132, 142)"
+    },
+    {
+      "element": "B",
+      "text": "بدون تایمر",
+      "rect": [
+        97,
+        240,
+        74,
+        28
+      ],
+      "font": "18px",
+      "weight": "500",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "sr",
+      "text": "شروع\nبا پیش‌گرم",
+      "rect": [
+        75,
+        282,
+        316,
+        48
+      ],
+      "font": "15px",
+      "weight": "400",
+      "color": "rgb(123, 132, 142)"
+    },
+    {
+      "element": "SPAN",
+      "text": "شروع",
+      "rect": [
+        336,
+        295,
+        33,
+        23
+      ],
+      "font": "15px",
+      "weight": "400",
+      "color": "rgb(123, 132, 142)"
+    },
+    {
+      "element": "B",
+      "text": "با پیش‌گرم",
+      "rect": [
+        97,
+        292,
+        75,
+        28
+      ],
+      "font": "18px",
+      "weight": "500",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "sum-go on",
+      "text": "شروع پخت",
+      "rect": [
+        144,
+        344,
+        178,
+        57
+      ],
+      "font": "19px",
+      "weight": "600",
+      "color": "rgb(2, 20, 18)"
+    }
+  ],
+  "set_temp": [
+    {
+      "element": "val-label",
+      "text": "دما",
+      "rect": [
+        0,
+        112,
+        466,
+        28
+      ],
+      "font": "18px",
+      "weight": "400",
+      "color": "rgb(123, 132, 142)"
+    },
+    {
+      "element": "val-big",
+      "text": "۱۸۰°C",
+      "rect": [
+        0,
+        146,
+        466,
+        124
+      ],
+      "font": "124px",
+      "weight": "200",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "SPAN",
+      "text": "°C",
+      "rect": [
+        295,
+        150,
+        35,
+        53
+      ],
+      "font": "34px",
+      "weight": "300",
+      "color": "rgb(123, 132, 142)"
+    },
+    {
+      "element": "val-sub",
+      "text": "",
+      "rect": [
+        0,
+        292,
+        466,
+        0
+      ],
+      "font": "16px",
+      "weight": "400",
+      "color": "rgb(255, 179, 92)"
+    },
+    {
+      "element": "g-min",
+      "text": "۳۰",
+      "rect": [
+        348,
+        392,
+        14,
+        20
+      ],
+      "font": "13px",
+      "weight": "400",
+      "color": "rgb(123, 132, 142)"
+    },
+    {
+      "element": "g-max",
+      "text": "۲۵۰",
+      "rect": [
+        104,
+        392,
+        20,
+        20
+      ],
+      "font": "13px",
+      "weight": "400",
+      "color": "rgb(123, 132, 142)"
+    }
+  ],
+  "set_time": [
+    {
+      "element": "val-label",
+      "text": "زمان پخت",
+      "rect": [
+        0,
+        112,
+        466,
+        28
+      ],
+      "font": "18px",
+      "weight": "400",
+      "color": "rgb(123, 132, 142)"
+    },
+    {
+      "element": "val-big",
+      "text": "∞",
+      "rect": [
+        0,
+        146,
+        466,
+        124
+      ],
+      "font": "124px",
+      "weight": "200",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "val-sub",
+      "text": "بدون تایمر",
+      "rect": [
+        0,
+        292,
+        466,
+        25
+      ],
+      "font": "16px",
+      "weight": "400",
+      "color": "rgb(95, 216, 204)"
+    },
+    {
+      "element": "g-min",
+      "text": "∞",
+      "rect": [
+        349,
+        392,
+        13,
+        20
+      ],
+      "font": "13px",
+      "weight": "400",
+      "color": "rgb(123, 132, 142)"
+    },
+    {
+      "element": "g-max",
+      "text": "۵:۰۰",
+      "rect": [
+        104,
+        392,
+        22,
+        20
+      ],
+      "font": "13px",
+      "weight": "400",
+      "color": "rgb(123, 132, 142)"
+    }
+  ],
+  "set_probe": [
+    {
+      "element": "val-label",
+      "text": "دمای هدف میت‌پراب",
+      "rect": [
+        0,
+        112,
+        466,
+        28
+      ],
+      "font": "18px",
+      "weight": "400",
+      "color": "rgb(123, 132, 142)"
+    },
+    {
+      "element": "val-big",
+      "text": "۷۰°C",
+      "rect": [
+        0,
+        146,
+        466,
+        124
+      ],
+      "font": "124px",
+      "weight": "200",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "SPAN",
+      "text": "°C",
+      "rect": [
+        278,
+        150,
+        35,
+        53
+      ],
+      "font": "34px",
+      "weight": "300",
+      "color": "rgb(123, 132, 142)"
+    },
+    {
+      "element": "val-sub",
+      "text": "",
+      "rect": [
+        0,
+        292,
+        466,
+        0
+      ],
+      "font": "16px",
+      "weight": "400",
+      "color": "rgb(255, 179, 92)"
+    },
+    {
+      "element": "g-min",
+      "text": "۳۰",
+      "rect": [
+        348,
+        392,
+        14,
+        20
+      ],
+      "font": "13px",
+      "weight": "400",
+      "color": "rgb(123, 132, 142)"
+    },
+    {
+      "element": "g-max",
+      "text": "۱۰۰",
+      "rect": [
+        104,
+        392,
+        15,
+        20
+      ],
+      "font": "13px",
+      "weight": "400",
+      "color": "rgb(123, 132, 142)"
+    }
+  ],
+  "set_start__now": [
+    {
+      "element": "m-title",
+      "text": "نحوه شروع",
+      "rect": [
+        0,
+        52,
+        466,
+        22
+      ],
+      "font": "14px",
+      "weight": "500",
+      "color": "rgb(95, 216, 204)"
+    },
+    {
+      "element": "list-sel",
+      "text": "",
+      "rect": [
+        75,
+        222,
+        316,
+        60
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "li on checked",
+      "text": "فوری شروع شود",
+      "rect": [
+        78,
+        222,
+        310,
+        60
+      ],
+      "font": "21px",
+      "weight": "600",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "IMG",
+      "text": "",
+      "image": "inline",
+      "rect": [
+        310,
+        238,
+        28,
+        28
+      ],
+      "font": "21px",
+      "weight": "600",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "SPAN",
+      "text": "فوری شروع شود",
+      "rect": [
+        162,
+        236,
+        137,
+        33
+      ],
+      "font": "21px",
+      "weight": "600",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "IMG",
+      "text": "",
+      "image": "inline",
+      "rect": [
+        128,
+        241,
+        22,
+        22
+      ],
+      "font": "21px",
+      "weight": "600",
+      "color": "rgb(15, 169, 156)"
+    },
+    {
+      "element": "IMG",
+      "text": "",
+      "image": "assets/ui/ic_temp.webp",
+      "rect": [
+        284,
+        305,
+        22,
+        22
+      ],
+      "font": "21px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "SPAN",
+      "text": "اول پیش‌گرم شود",
+      "rect": [
+        159,
+        303,
+        115,
+        26
+      ],
+      "font": "21px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "IMG",
+      "text": "",
+      "image": "inline",
+      "rect": [
+        277,
+        361,
+        18,
+        18
+      ],
+      "font": "21px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "SPAN",
+      "text": "با تأخیر شروع شود",
+      "rect": [
+        171,
+        359,
+        99,
+        21
+      ],
+      "font": "21px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    }
+  ],
+  "set_start__preheat": [
+    {
+      "element": "m-title",
+      "text": "نحوه شروع",
+      "rect": [
+        0,
+        52,
+        466,
+        22
+      ],
+      "font": "14px",
+      "weight": "500",
+      "color": "rgb(95, 216, 204)"
+    },
+    {
+      "element": "list-sel",
+      "text": "",
+      "rect": [
+        75,
+        222,
+        316,
+        60
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "IMG",
+      "text": "",
+      "image": "inline",
+      "rect": [
+        281,
+        177,
+        22,
+        22
+      ],
+      "font": "21px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "SPAN",
+      "text": "فوری شروع شود",
+      "rect": [
+        163,
+        175,
+        108,
+        26
+      ],
+      "font": "21px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "li on checked",
+      "text": "اول پیش‌گرم شود",
+      "rect": [
+        78,
+        222,
+        310,
+        60
+      ],
+      "font": "21px",
+      "weight": "600",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "IMG",
+      "text": "",
+      "image": "assets/ui/ic_temp.webp",
+      "rect": [
+        315,
+        238,
+        28,
+        28
+      ],
+      "font": "21px",
+      "weight": "600",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "SPAN",
+      "text": "اول پیش‌گرم شود",
+      "rect": [
+        157,
+        236,
+        146,
+        33
+      ],
+      "font": "21px",
+      "weight": "600",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "IMG",
+      "text": "",
+      "image": "inline",
+      "rect": [
+        123,
+        241,
+        22,
+        22
+      ],
+      "font": "21px",
+      "weight": "600",
+      "color": "rgb(15, 169, 156)"
+    },
+    {
+      "element": "IMG",
+      "text": "",
+      "image": "inline",
+      "rect": [
+        288,
+        305,
+        22,
+        22
+      ],
+      "font": "21px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "SPAN",
+      "text": "با تأخیر شروع شود",
+      "rect": [
+        155,
+        303,
+        123,
+        26
+      ],
+      "font": "21px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    }
+  ],
+  "set_start__delay": [
+    {
+      "element": "m-title",
+      "text": "نحوه شروع",
+      "rect": [
+        0,
+        52,
+        466,
+        22
+      ],
+      "font": "14px",
+      "weight": "500",
+      "color": "rgb(95, 216, 204)"
+    },
+    {
+      "element": "list-sel",
+      "text": "",
+      "rect": [
+        75,
+        222,
+        316,
+        60
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "IMG",
+      "text": "",
+      "image": "inline",
+      "rect": [
+        271,
+        125,
+        18,
+        18
+      ],
+      "font": "21px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "SPAN",
+      "text": "فوری شروع شود",
+      "rect": [
+        177,
+        124,
+        86,
+        21
+      ],
+      "font": "21px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "IMG",
+      "text": "",
+      "image": "assets/ui/ic_temp.webp",
+      "rect": [
+        284,
+        177,
+        22,
+        22
+      ],
+      "font": "21px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "SPAN",
+      "text": "اول پیش‌گرم شود",
+      "rect": [
+        159,
+        175,
+        115,
+        26
+      ],
+      "font": "21px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "li on checked",
+      "text": "با تأخیر شروع شود",
+      "rect": [
+        78,
+        222,
+        310,
+        60
+      ],
+      "font": "21px",
+      "weight": "600",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "IMG",
+      "text": "",
+      "image": "inline",
+      "rect": [
+        320,
+        238,
+        28,
+        28
+      ],
+      "font": "21px",
+      "weight": "600",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "SPAN",
+      "text": "با تأخیر شروع شود",
+      "rect": [
+        152,
+        236,
+        156,
+        33
+      ],
+      "font": "21px",
+      "weight": "600",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "IMG",
+      "text": "",
+      "image": "inline",
+      "rect": [
+        118,
+        241,
+        22,
+        22
+      ],
+      "font": "21px",
+      "weight": "600",
+      "color": "rgb(15, 169, 156)"
+    }
+  ],
+  "set_delay": [
+    {
+      "element": "val-label",
+      "text": "شروع با تأخیر",
+      "rect": [
+        0,
+        112,
+        466,
+        28
+      ],
+      "font": "18px",
+      "weight": "400",
+      "color": "rgb(123, 132, 142)"
+    },
+    {
+      "element": "val-big",
+      "text": "۱:۰۰",
+      "rect": [
+        0,
+        146,
+        466,
+        124
+      ],
+      "font": "124px",
+      "weight": "200",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "val-sub",
+      "text": "شروع ساعت ۱۱:۰۳",
+      "rect": [
+        0,
+        292,
+        466,
+        25
+      ],
+      "font": "16px",
+      "weight": "400",
+      "color": "rgb(95, 216, 204)"
+    },
+    {
+      "element": "g-min",
+      "text": "۰:۱۰",
+      "rect": [
+        344,
+        392,
+        18,
+        20
+      ],
+      "font": "13px",
+      "weight": "400",
+      "color": "rgb(123, 132, 142)"
+    },
+    {
+      "element": "g-max",
+      "text": "۱۲:۰۰",
+      "rect": [
+        104,
+        392,
+        25,
+        20
+      ],
+      "font": "13px",
+      "weight": "400",
+      "color": "rgb(123, 132, 142)"
+    }
+  ],
+  "running": [
+    {
+      "element": "run-mode",
+      "text": "",
+      "rect": [
+        185,
+        30,
+        96,
+        96
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "oven-frame",
+      "text": "",
+      "image": "assets/ui/mode_fan_base.webp",
+      "rect": [
+        185,
+        30,
+        96,
+        96
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "IMG",
+      "text": "",
+      "image": "assets/oven/rails.webp",
+      "rect": [
+        185,
+        30,
+        96,
+        96
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "lower",
+      "text": "",
+      "image": "assets/oven/lower-on.webp",
+      "rect": [
+        185,
+        30,
+        96,
+        96
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "upper",
+      "text": "",
+      "image": "assets/oven/upper-on.webp",
+      "rect": [
+        185,
+        30,
+        96,
+        96
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "rear",
+      "text": "",
+      "image": "assets/oven/rear.webp",
+      "rect": [
+        185,
+        30,
+        96,
+        96
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "still",
+      "text": "",
+      "image": "assets/oven/stationary.webp",
+      "rect": [
+        185,
+        30,
+        96,
+        96
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "run-title",
+      "text": "پخت معمولی",
+      "rect": [
+        80,
+        131,
+        306,
+        29
+      ],
+      "font": "19px",
+      "weight": "600",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "run-big",
+      "text": "۳۰:۰۰",
+      "rect": [
+        0,
+        168,
+        466,
+        108
+      ],
+      "font": "108px",
+      "weight": "200",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "run-sub",
+      "text": "⁦۱۷۸°⁩ · هدف ⁦۱۸۰°⁩",
+      "rect": [
+        60,
+        290,
+        346,
+        25
+      ],
+      "font": "16px",
+      "weight": "400",
+      "color": "rgb(123, 132, 142)"
+    },
+    {
+      "element": "heat on",
+      "text": "بالا",
+      "rect": [
+        180,
+        388,
+        14,
+        31
+      ],
+      "font": "12.5px",
+      "weight": "400",
+      "color": "rgb(255, 138, 61)"
+    },
+    {
+      "element": "heat on",
+      "text": "پایین",
+      "rect": [
+        220,
+        394,
+        25,
+        31
+      ],
+      "font": "12.5px",
+      "weight": "400",
+      "color": "rgb(255, 138, 61)"
+    },
+    {
+      "element": "lamp on",
+      "text": "چراغ",
+      "rect": [
+        267,
+        388,
+        22,
+        31
+      ],
+      "font": "12.5px",
+      "weight": "400",
+      "color": "rgb(242, 201, 76)"
+    }
+  ],
+  "run_menu__temp": [
+    {
+      "element": "m-title",
+      "text": "حین پخت",
+      "rect": [
+        0,
+        40,
+        466,
+        22
+      ],
+      "font": "14px",
+      "weight": "500",
+      "color": "rgb(95, 216, 204)"
+    },
+    {
+      "element": "dial-label",
+      "text": "تغییر دما",
+      "rect": [
+        108,
+        61,
+        250,
+        35
+      ],
+      "font": "28px",
+      "weight": "600",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "di on",
+      "text": "",
+      "rect": [
+        111,
+        118,
+        244,
+        244
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "IMG",
+      "text": "",
+      "image": "assets/ui/ic_temp.webp",
+      "rect": [
+        102,
+        109,
+        261,
+        261
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "dial-sub",
+      "text": "",
+      "rect": [
+        92,
+        353,
+        282,
+        0
+      ],
+      "font": "15px",
+      "weight": "400",
+      "color": "rgb(123, 132, 142)"
+    },
+    {
+      "element": "dial-count",
+      "text": "۱ / ۴",
+      "rect": [
+        0,
+        404,
+        466,
+        18
+      ],
+      "font": "12px",
+      "weight": "400",
+      "color": "rgb(43, 48, 54)"
+    }
+  ],
+  "run_menu__time": [
+    {
+      "element": "m-title",
+      "text": "حین پخت",
+      "rect": [
+        0,
+        40,
+        466,
+        22
+      ],
+      "font": "14px",
+      "weight": "500",
+      "color": "rgb(95, 216, 204)"
+    },
+    {
+      "element": "dial-label",
+      "text": "تغییر زمان",
+      "rect": [
+        108,
+        61,
+        250,
+        35
+      ],
+      "font": "28px",
+      "weight": "600",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "di on",
+      "text": "",
+      "rect": [
+        111,
+        118,
+        244,
+        244
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "IMG",
+      "text": "",
+      "image": "assets/ui/ic_time.webp",
+      "rect": [
+        102,
+        109,
+        261,
+        261
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "dial-sub",
+      "text": "",
+      "rect": [
+        92,
+        353,
+        282,
+        0
+      ],
+      "font": "15px",
+      "weight": "400",
+      "color": "rgb(123, 132, 142)"
+    },
+    {
+      "element": "dial-count",
+      "text": "۲ / ۴",
+      "rect": [
+        0,
+        404,
+        466,
+        18
+      ],
+      "font": "12px",
+      "weight": "400",
+      "color": "rgb(43, 48, 54)"
+    }
+  ],
+  "run_menu__lamp": [
+    {
+      "element": "m-title",
+      "text": "حین پخت",
+      "rect": [
+        0,
+        40,
+        466,
+        22
+      ],
+      "font": "14px",
+      "weight": "500",
+      "color": "rgb(95, 216, 204)"
+    },
+    {
+      "element": "dial-label",
+      "text": "چراغ فر",
+      "rect": [
+        108,
+        61,
+        250,
+        35
+      ],
+      "font": "28px",
+      "weight": "600",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "di on",
+      "text": "",
+      "rect": [
+        111,
+        103,
+        244,
+        244
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "IMG",
+      "text": "",
+      "image": "assets/ui/home_lamp_on.webp",
+      "rect": [
+        111,
+        103,
+        244,
+        244
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "dial-sub",
+      "text": "روشن",
+      "rect": [
+        92,
+        353,
+        282,
+        23
+      ],
+      "font": "15px",
+      "weight": "400",
+      "color": "rgb(123, 132, 142)"
+    },
+    {
+      "element": "dial-count",
+      "text": "۳ / ۴",
+      "rect": [
+        0,
+        404,
+        466,
+        18
+      ],
+      "font": "12px",
+      "weight": "400",
+      "color": "rgb(43, 48, 54)"
+    }
+  ],
+  "run_menu__stop": [
+    {
+      "element": "m-title",
+      "text": "حین پخت",
+      "rect": [
+        0,
+        40,
+        466,
+        22
+      ],
+      "font": "14px",
+      "weight": "500",
+      "color": "rgb(95, 216, 204)"
+    },
+    {
+      "element": "dial-label",
+      "text": "توقف پخت",
+      "rect": [
+        108,
+        61,
+        250,
+        35
+      ],
+      "font": "28px",
+      "weight": "600",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "di on",
+      "text": "",
+      "rect": [
+        111,
+        118,
+        244,
+        244
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "IMG",
+      "text": "",
+      "image": "assets/ui/ic_stop.webp",
+      "rect": [
+        102,
+        109,
+        261,
+        261
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "dial-sub",
+      "text": "",
+      "rect": [
+        92,
+        353,
+        282,
+        0
+      ],
+      "font": "15px",
+      "weight": "400",
+      "color": "rgb(123, 132, 142)"
+    },
+    {
+      "element": "dial-count",
+      "text": "۴ / ۴",
+      "rect": [
+        0,
+        404,
+        466,
+        18
+      ],
+      "font": "12px",
+      "weight": "400",
+      "color": "rgb(43, 48, 54)"
+    }
+  ],
+  "stop_confirm": [
+    {
+      "element": "cf-img",
+      "text": "",
+      "image": "assets/ui/warn.webp",
+      "rect": [
+        175,
+        40,
+        116,
+        116
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "cf-text",
+      "text": "پخت متوقف شود؟",
+      "rect": [
+        70,
+        162,
+        326,
+        41
+      ],
+      "font": "28px",
+      "weight": "600",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "cf-b cf-no on",
+      "text": "ادامه",
+      "rect": [
+        236,
+        272,
+        136,
+        59
+      ],
+      "font": "18px",
+      "weight": "600",
+      "color": "rgb(2, 20, 18)"
+    },
+    {
+      "element": "cf-b cf-yes",
+      "text": "توقف",
+      "rect": [
+        98,
+        274,
+        128,
+        56
+      ],
+      "font": "18px",
+      "weight": "600",
+      "color": "rgb(123, 132, 142)"
+    }
+  ],
+  "finished__plus5": [
+    {
+      "element": "m-title",
+      "text": "نوش جان!",
+      "rect": [
+        0,
+        38,
+        466,
+        28
+      ],
+      "font": "18px",
+      "weight": "600",
+      "color": "rgb(95, 216, 204)"
+    },
+    {
+      "element": "dial-himg",
+      "text": "",
+      "image": "assets/ui/chef.webp",
+      "rect": [
+        136,
+        66,
+        194,
+        194
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "dial-label",
+      "text": "۵ دقیقه بیشتر",
+      "rect": [
+        70,
+        262,
+        326,
+        35
+      ],
+      "font": "28px",
+      "weight": "600",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "di on",
+      "text": "",
+      "rect": [
+        191,
+        305,
+        84,
+        84
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "IMG",
+      "text": "",
+      "image": "assets/ui/ic_plus.webp",
+      "rect": [
+        191,
+        305,
+        84,
+        84
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "dial-sub",
+      "text": "",
+      "rect": [
+        92,
+        353,
+        282,
+        0
+      ],
+      "font": "15px",
+      "weight": "400",
+      "color": "rgb(123, 132, 142)"
+    },
+    {
+      "element": "dial-count",
+      "text": "۱ / ۳",
+      "rect": [
+        0,
+        404,
+        466,
+        18
+      ],
+      "font": "12px",
+      "weight": "400",
+      "color": "rgb(43, 48, 54)"
+    }
+  ],
+  "finished__save": [
+    {
+      "element": "m-title",
+      "text": "نوش جان!",
+      "rect": [
+        0,
+        38,
+        466,
+        28
+      ],
+      "font": "18px",
+      "weight": "600",
+      "color": "rgb(95, 216, 204)"
+    },
+    {
+      "element": "dial-himg",
+      "text": "",
+      "image": "assets/ui/chef.webp",
+      "rect": [
+        136,
+        66,
+        194,
+        194
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "dial-label",
+      "text": "ذخیره در برنامه‌های من",
+      "rect": [
+        70,
+        262,
+        326,
+        35
+      ],
+      "font": "28px",
+      "weight": "600",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "di on",
+      "text": "",
+      "rect": [
+        191,
+        305,
+        84,
+        84
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "IMG",
+      "text": "",
+      "image": "assets/ui/ic_save.webp",
+      "rect": [
+        191,
+        305,
+        84,
+        84
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "dial-sub",
+      "text": "",
+      "rect": [
+        92,
+        353,
+        282,
+        0
+      ],
+      "font": "15px",
+      "weight": "400",
+      "color": "rgb(123, 132, 142)"
+    },
+    {
+      "element": "dial-count",
+      "text": "۲ / ۳",
+      "rect": [
+        0,
+        404,
+        466,
+        18
+      ],
+      "font": "12px",
+      "weight": "400",
+      "color": "rgb(43, 48, 54)"
+    }
+  ],
+  "finished__home": [
+    {
+      "element": "m-title",
+      "text": "نوش جان!",
+      "rect": [
+        0,
+        38,
+        466,
+        28
+      ],
+      "font": "18px",
+      "weight": "600",
+      "color": "rgb(95, 216, 204)"
+    },
+    {
+      "element": "dial-himg",
+      "text": "",
+      "image": "assets/ui/chef.webp",
+      "rect": [
+        136,
+        66,
+        194,
+        194
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "dial-label",
+      "text": "بازگشت به خانه",
+      "rect": [
+        70,
+        262,
+        326,
+        35
+      ],
+      "font": "28px",
+      "weight": "600",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "di on",
+      "text": "",
+      "rect": [
+        191,
+        305,
+        84,
+        84
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "IMG",
+      "text": "",
+      "image": "assets/ui/ic_home.webp",
+      "rect": [
+        191,
+        305,
+        84,
+        84
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "dial-sub",
+      "text": "",
+      "rect": [
+        92,
+        353,
+        282,
+        0
+      ],
+      "font": "15px",
+      "weight": "400",
+      "color": "rgb(123, 132, 142)"
+    },
+    {
+      "element": "dial-count",
+      "text": "۳ / ۳",
+      "rect": [
+        0,
+        404,
+        466,
+        18
+      ],
+      "font": "12px",
+      "weight": "400",
+      "color": "rgb(43, 48, 54)"
+    }
+  ],
+  "set_clock__minute": [
+    {
+      "element": "val-label",
+      "text": "ساعت",
+      "rect": [
+        0,
+        112,
+        466,
+        28
+      ],
+      "font": "18px",
+      "weight": "400",
+      "color": "rgb(123, 132, 142)"
+    },
+    {
+      "element": "SPAN",
+      "text": "۱۰",
+      "rect": [
+        158,
+        153,
+        54,
+        103
+      ],
+      "font": "66px",
+      "weight": "300",
+      "color": "rgb(43, 48, 54)"
+    },
+    {
+      "element": "B",
+      "text": ":",
+      "rect": [
+        212,
+        153,
+        17,
+        103
+      ],
+      "font": "66px",
+      "weight": "200",
+      "color": "rgb(43, 48, 54)"
+    },
+    {
+      "element": "on",
+      "text": "۰۳",
+      "rect": [
+        229,
+        153,
+        78,
+        103
+      ],
+      "font": "66px",
+      "weight": "300",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "val-sub seg-sub",
+      "text": "دقیقه",
+      "rect": [
+        0,
+        292,
+        466,
+        25
+      ],
+      "font": "16px",
+      "weight": "400",
+      "color": "rgb(95, 216, 204)"
+    },
+    {
+      "element": "I",
+      "text": "",
+      "rect": [
+        242,
+        336,
+        6,
+        6
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "on",
+      "text": "",
+      "rect": [
+        218,
+        336,
+        18,
+        6
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    }
+  ],
+  "set_date__month": [
+    {
+      "element": "val-label",
+      "text": "تاریخ",
+      "rect": [
+        0,
+        112,
+        466,
+        28
+      ],
+      "font": "18px",
+      "weight": "400",
+      "color": "rgb(123, 132, 142)"
+    },
+    {
+      "element": "SPAN",
+      "text": "۰۵",
+      "rect": [
+        321,
+        153,
+        74,
+        103
+      ],
+      "font": "66px",
+      "weight": "300",
+      "color": "rgb(43, 48, 54)"
+    },
+    {
+      "element": "B",
+      "text": "",
+      "rect": [
+        303,
+        153,
+        18,
+        103
+      ],
+      "font": "66px",
+      "weight": "200",
+      "color": "rgb(43, 48, 54)"
+    },
+    {
+      "element": "on",
+      "text": "دی",
+      "rect": [
+        218,
+        153,
+        85,
+        103
+      ],
+      "font": "66px",
+      "weight": "300",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "B",
+      "text": "",
+      "rect": [
+        201,
+        153,
+        18,
+        103
+      ],
+      "font": "66px",
+      "weight": "200",
+      "color": "rgb(43, 48, 54)"
+    },
+    {
+      "element": "SPAN",
+      "text": "۱۴۰۵",
+      "rect": [
+        71,
+        153,
+        130,
+        103
+      ],
+      "font": "66px",
+      "weight": "300",
+      "color": "rgb(43, 48, 54)"
+    },
+    {
+      "element": "val-sub seg-sub",
+      "text": "ماه",
+      "rect": [
+        0,
+        292,
+        466,
+        25
+      ],
+      "font": "16px",
+      "weight": "400",
+      "color": "rgb(95, 216, 204)"
+    },
+    {
+      "element": "I",
+      "text": "",
+      "rect": [
+        248,
+        336,
+        6,
+        6
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "on",
+      "text": "",
+      "rect": [
+        224,
+        336,
+        18,
+        6
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "I",
+      "text": "",
+      "rect": [
+        212,
+        336,
+        6,
+        6
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    }
+  ],
+  "set_date__year": [
+    {
+      "element": "val-label",
+      "text": "تاریخ",
+      "rect": [
+        0,
+        112,
+        466,
+        28
+      ],
+      "font": "18px",
+      "weight": "400",
+      "color": "rgb(123, 132, 142)"
+    },
+    {
+      "element": "SPAN",
+      "text": "۰۵",
+      "rect": [
+        321,
+        153,
+        74,
+        103
+      ],
+      "font": "66px",
+      "weight": "300",
+      "color": "rgb(43, 48, 54)"
+    },
+    {
+      "element": "B",
+      "text": "",
+      "rect": [
+        303,
+        153,
+        18,
+        103
+      ],
+      "font": "66px",
+      "weight": "200",
+      "color": "rgb(43, 48, 54)"
+    },
+    {
+      "element": "SPAN",
+      "text": "دی",
+      "rect": [
+        218,
+        153,
+        85,
+        103
+      ],
+      "font": "66px",
+      "weight": "300",
+      "color": "rgb(43, 48, 54)"
+    },
+    {
+      "element": "B",
+      "text": "",
+      "rect": [
+        201,
+        153,
+        18,
+        103
+      ],
+      "font": "66px",
+      "weight": "200",
+      "color": "rgb(43, 48, 54)"
+    },
+    {
+      "element": "on",
+      "text": "۱۴۰۵",
+      "rect": [
+        71,
+        153,
+        130,
+        103
+      ],
+      "font": "66px",
+      "weight": "300",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "val-sub seg-sub",
+      "text": "سال",
+      "rect": [
+        0,
+        292,
+        466,
+        25
+      ],
+      "font": "16px",
+      "weight": "400",
+      "color": "rgb(95, 216, 204)"
+    },
+    {
+      "element": "I",
+      "text": "",
+      "rect": [
+        248,
+        336,
+        6,
+        6
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "I",
+      "text": "",
+      "rect": [
+        236,
+        336,
+        6,
+        6
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "on",
+      "text": "",
+      "rect": [
+        212,
+        336,
+        18,
+        6
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    }
+  ],
+  "set_time__timed": [
+    {
+      "element": "val-label",
+      "text": "زمان پخت",
+      "rect": [
+        0,
+        112,
+        466,
+        28
+      ],
+      "font": "18px",
+      "weight": "400",
+      "color": "rgb(123, 132, 142)"
+    },
+    {
+      "element": "val-big",
+      "text": "۰:۴۵",
+      "rect": [
+        0,
+        146,
+        466,
+        124
+      ],
+      "font": "124px",
+      "weight": "200",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "val-sub",
+      "text": "پایان ساعت ۱۰:۴۸",
+      "rect": [
+        0,
+        292,
+        466,
+        25
+      ],
+      "font": "16px",
+      "weight": "400",
+      "color": "rgb(95, 216, 204)"
+    },
+    {
+      "element": "g-min",
+      "text": "∞",
+      "rect": [
+        349,
+        392,
+        13,
+        20
+      ],
+      "font": "13px",
+      "weight": "400",
+      "color": "rgb(123, 132, 142)"
+    },
+    {
+      "element": "g-max",
+      "text": "۵:۰۰",
+      "rect": [
+        104,
+        392,
+        22,
+        20
+      ],
+      "font": "13px",
+      "weight": "400",
+      "color": "rgb(123, 132, 142)"
+    }
+  ],
+  "set_temp__disabled": [
+    {
+      "element": "val-label",
+      "text": "دما",
+      "rect": [
+        0,
+        112,
+        466,
+        28
+      ],
+      "font": "18px",
+      "weight": "400",
+      "color": "rgb(123, 132, 142)"
+    },
+    {
+      "element": "val-big",
+      "text": "بدون حرارت",
+      "rect": [
+        0,
+        146,
+        466,
+        124
+      ],
+      "font": "124px",
+      "weight": "200",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "SMALL",
+      "text": "بدون حرارت",
+      "rect": [
+        160,
+        205,
+        146,
+        50
+      ],
+      "font": "32px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "val-sub",
+      "text": "",
+      "rect": [
+        0,
+        292,
+        466,
+        0
+      ],
+      "font": "16px",
+      "weight": "400",
+      "color": "rgb(255, 179, 92)"
+    },
+    {
+      "element": "g-min",
+      "text": "۳۰",
+      "rect": [
+        348,
+        392,
+        14,
+        20
+      ],
+      "font": "13px",
+      "weight": "400",
+      "color": "rgb(123, 132, 142)"
+    },
+    {
+      "element": "g-max",
+      "text": "۲۵۰",
+      "rect": [
+        104,
+        392,
+        20,
+        20
+      ],
+      "font": "13px",
+      "weight": "400",
+      "color": "rgb(123, 132, 142)"
+    }
+  ],
+  "home__lamp_on": [
+    {
+      "element": "dial-label",
+      "text": "چراغ فر",
+      "rect": [
+        108,
+        61,
+        250,
+        35
+      ],
+      "font": "28px",
+      "weight": "600",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "di on",
+      "text": "",
+      "rect": [
+        111,
+        103,
+        244,
+        244
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "IMG",
+      "text": "",
+      "image": "assets/ui/home_lamp_on.webp",
+      "rect": [
+        111,
+        103,
+        244,
+        244
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "dial-sub",
+      "text": "روشن",
+      "rect": [
+        92,
+        353,
+        282,
+        23
+      ],
+      "font": "15px",
+      "weight": "400",
+      "color": "rgb(123, 132, 142)"
+    },
+    {
+      "element": "dial-count",
+      "text": "۴ / ۵",
+      "rect": [
+        0,
+        404,
+        466,
+        18
+      ],
+      "font": "12px",
+      "weight": "400",
+      "color": "rgb(43, 48, 54)"
+    }
+  ],
+  "home__resume": [
+    {
+      "element": "dial-label",
+      "text": "ادامه پخت",
+      "rect": [
+        108,
+        61,
+        250,
+        35
+      ],
+      "font": "28px",
+      "weight": "600",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "di on",
+      "text": "",
+      "rect": [
+        111,
+        103,
+        244,
+        244
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "IMG",
+      "text": "",
+      "image": "assets/ui/home_resume.webp",
+      "rect": [
+        111,
+        103,
+        244,
+        244
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "dial-sub",
+      "text": "۳۰:۰۰",
+      "rect": [
+        92,
+        353,
+        282,
+        23
+      ],
+      "font": "15px",
+      "weight": "400",
+      "color": "rgb(123, 132, 142)"
+    },
+    {
+      "element": "dial-count",
+      "text": "۱ / ۶",
+      "rect": [
+        0,
+        404,
+        466,
+        18
+      ],
+      "font": "12px",
+      "weight": "400",
+      "color": "rgb(43, 48, 54)"
+    }
+  ],
+  "saved__sample": [
+    {
+      "element": "m-title",
+      "text": "برنامه‌های من",
+      "rect": [
+        0,
+        40,
+        466,
+        22
+      ],
+      "font": "14px",
+      "weight": "500",
+      "color": "rgb(95, 216, 204)"
+    },
+    {
+      "element": "dial-label",
+      "text": "پخت معمولی",
+      "rect": [
+        108,
+        61,
+        250,
+        35
+      ],
+      "font": "28px",
+      "weight": "600",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "di on",
+      "text": "",
+      "rect": [
+        111,
+        103,
+        244,
+        244
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "oven-frame",
+      "text": "",
+      "image": "assets/ui/mode_fan_base.webp",
+      "rect": [
+        111,
+        103,
+        244,
+        244
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "IMG",
+      "text": "",
+      "image": "assets/oven/rails.webp",
+      "rect": [
+        111,
+        103,
+        244,
+        244
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "lower",
+      "text": "",
+      "image": "assets/oven/lower-on.webp",
+      "rect": [
+        111,
+        103,
+        244,
+        244
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "upper",
+      "text": "",
+      "image": "assets/oven/upper-on.webp",
+      "rect": [
+        111,
+        103,
+        244,
+        244
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "rear",
+      "text": "",
+      "image": "assets/oven/rear.webp",
+      "rect": [
+        111,
+        103,
+        244,
+        244
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "still",
+      "text": "",
+      "image": "assets/oven/stationary.webp",
+      "rect": [
+        111,
+        103,
+        244,
+        244
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "dial-sub",
+      "text": "⁦۱۸۰°⁩ · ۴۰ دقیقه",
+      "rect": [
+        92,
+        353,
+        282,
+        23
+      ],
+      "font": "15px",
+      "weight": "400",
+      "color": "rgb(123, 132, 142)"
+    },
+    {
+      "element": "dial-count",
+      "text": "",
+      "rect": [
+        0,
+        404,
+        466,
+        0
+      ],
+      "font": "12px",
+      "weight": "400",
+      "color": "rgb(43, 48, 54)"
+    }
+  ],
+  "setup__probe": [
+    {
+      "element": "oven-frame",
+      "text": "",
+      "image": "assets/ui/mode_fan_base.webp",
+      "rect": [
+        180,
+        22,
+        106,
+        106
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "IMG",
+      "text": "",
+      "image": "assets/oven/rails.webp",
+      "rect": [
+        180,
+        22,
+        106,
+        106
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "lower",
+      "text": "",
+      "image": "assets/oven/lower-on.webp",
+      "rect": [
+        180,
+        22,
+        106,
+        106
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "upper",
+      "text": "",
+      "image": "assets/oven/upper-on.webp",
+      "rect": [
+        180,
+        22,
+        106,
+        106
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "rear",
+      "text": "",
+      "image": "assets/oven/rear.webp",
+      "rect": [
+        180,
+        22,
+        106,
+        106
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "still",
+      "text": "",
+      "image": "assets/oven/stationary.webp",
+      "rect": [
+        180,
+        22,
+        106,
+        106
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "probe",
+      "text": "",
+      "image": "assets/oven/probe.webp",
+      "rect": [
+        180,
+        22,
+        106,
+        106
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "sum-name",
+      "text": "میت‌پراب",
+      "rect": [
+        0,
+        130,
+        466,
+        39
+      ],
+      "font": "25px",
+      "weight": "600",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "sum-rows",
+      "text": "دما\n⁦۱۸۰°⁩\nدمای هدف میت‌پراب\n⁦۷۰°⁩\nزمان پخت\nبدون تایمر\nشروع\nبا پیش‌گرم",
+      "rect": [
+        75,
+        178,
+        316,
+        156
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "sr",
+      "text": "دما\n⁦۱۸۰°⁩",
+      "rect": [
+        75,
+        178,
+        316,
+        36
+      ],
+      "font": "15px",
+      "weight": "400",
+      "color": "rgb(123, 132, 142)"
+    },
+    {
+      "element": "SPAN",
+      "text": "دما",
+      "rect": [
+        350,
+        185,
+        19,
+        23
+      ],
+      "font": "15px",
+      "weight": "400",
+      "color": "rgb(123, 132, 142)"
+    },
+    {
+      "element": "B",
+      "text": "⁦۱۸۰°⁩",
+      "rect": [
+        97,
+        182,
+        31,
+        28
+      ],
+      "font": "18px",
+      "weight": "500",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "sr",
+      "text": "دمای هدف میت‌پراب\n⁦۷۰°⁩",
+      "rect": [
+        75,
+        218,
+        316,
+        36
+      ],
+      "font": "15px",
+      "weight": "400",
+      "color": "rgb(123, 132, 142)"
+    },
+    {
+      "element": "SPAN",
+      "text": "دمای هدف میت‌پراب",
+      "rect": [
+        246,
+        225,
+        123,
+        23
+      ],
+      "font": "15px",
+      "weight": "400",
+      "color": "rgb(123, 132, 142)"
+    },
+    {
+      "element": "B",
+      "text": "⁦۷۰°⁩",
+      "rect": [
+        97,
+        222,
+        25,
+        28
+      ],
+      "font": "18px",
+      "weight": "500",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "sr",
+      "text": "زمان پخت\nبدون تایمر",
+      "rect": [
+        75,
+        258,
+        316,
+        36
+      ],
+      "font": "15px",
+      "weight": "400",
+      "color": "rgb(123, 132, 142)"
+    },
+    {
+      "element": "SPAN",
+      "text": "زمان پخت",
+      "rect": [
+        310,
+        265,
+        59,
+        23
+      ],
+      "font": "15px",
+      "weight": "400",
+      "color": "rgb(123, 132, 142)"
+    },
+    {
+      "element": "B",
+      "text": "بدون تایمر",
+      "rect": [
+        97,
+        262,
+        74,
+        28
+      ],
+      "font": "18px",
+      "weight": "500",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "sr",
+      "text": "شروع\nبا پیش‌گرم",
+      "rect": [
+        75,
+        298,
+        316,
+        36
+      ],
+      "font": "15px",
+      "weight": "400",
+      "color": "rgb(123, 132, 142)"
+    },
+    {
+      "element": "SPAN",
+      "text": "شروع",
+      "rect": [
+        336,
+        305,
+        33,
+        23
+      ],
+      "font": "15px",
+      "weight": "400",
+      "color": "rgb(123, 132, 142)"
+    },
+    {
+      "element": "B",
+      "text": "با پیش‌گرم",
+      "rect": [
+        97,
+        302,
+        75,
+        28
+      ],
+      "font": "18px",
+      "weight": "500",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "sum-go on",
+      "text": "شروع پخت",
+      "rect": [
+        144,
+        344,
+        178,
+        57
+      ],
+      "font": "19px",
+      "weight": "600",
+      "color": "rgb(2, 20, 18)"
+    }
+  ],
+  "setup__edit": [
+    {
+      "element": "oven-frame",
+      "text": "",
+      "image": "assets/ui/mode_fan_base.webp",
+      "rect": [
+        180,
+        22,
+        106,
+        106
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "IMG",
+      "text": "",
+      "image": "assets/oven/rails.webp",
+      "rect": [
+        180,
+        22,
+        106,
+        106
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "lower",
+      "text": "",
+      "image": "assets/oven/lower-on.webp",
+      "rect": [
+        180,
+        22,
+        106,
+        106
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "upper",
+      "text": "",
+      "image": "assets/oven/upper-on.webp",
+      "rect": [
+        180,
+        22,
+        106,
+        106
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "rear",
+      "text": "",
+      "image": "assets/oven/rear.webp",
+      "rect": [
+        180,
+        22,
+        106,
+        106
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "still",
+      "text": "",
+      "image": "assets/oven/stationary.webp",
+      "rect": [
+        180,
+        22,
+        106,
+        106
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "sum-name",
+      "text": "پخت معمولی",
+      "rect": [
+        0,
+        130,
+        466,
+        39
+      ],
+      "font": "25px",
+      "weight": "600",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "sum-rows",
+      "text": "دما\n⁦۱۸۰°⁩\nزمان پخت\nبدون تایمر\nشروع\nبا پیش‌گرم",
+      "rect": [
+        75,
+        178,
+        316,
+        152
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "sr on",
+      "text": "دما\n⁦۱۸۰°⁩",
+      "rect": [
+        75,
+        178,
+        316,
+        48
+      ],
+      "font": "15px",
+      "weight": "400",
+      "color": "rgb(123, 132, 142)"
+    },
+    {
+      "element": "SPAN",
+      "text": "دما",
+      "rect": [
+        350,
+        191,
+        19,
+        23
+      ],
+      "font": "15px",
+      "weight": "400",
+      "color": "rgb(123, 132, 142)"
+    },
+    {
+      "element": "B",
+      "text": "⁦۱۸۰°⁩",
+      "rect": [
+        97,
+        188,
+        31,
+        28
+      ],
+      "font": "18px",
+      "weight": "500",
+      "color": "rgb(95, 216, 204)"
+    },
+    {
+      "element": "sr",
+      "text": "زمان پخت\nبدون تایمر",
+      "rect": [
+        75,
+        230,
+        316,
+        48
+      ],
+      "font": "15px",
+      "weight": "400",
+      "color": "rgb(123, 132, 142)"
+    },
+    {
+      "element": "SPAN",
+      "text": "زمان پخت",
+      "rect": [
+        310,
+        243,
+        59,
+        23
+      ],
+      "font": "15px",
+      "weight": "400",
+      "color": "rgb(123, 132, 142)"
+    },
+    {
+      "element": "B",
+      "text": "بدون تایمر",
+      "rect": [
+        97,
+        240,
+        74,
+        28
+      ],
+      "font": "18px",
+      "weight": "500",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "sr",
+      "text": "شروع\nبا پیش‌گرم",
+      "rect": [
+        75,
+        282,
+        316,
+        48
+      ],
+      "font": "15px",
+      "weight": "400",
+      "color": "rgb(123, 132, 142)"
+    },
+    {
+      "element": "SPAN",
+      "text": "شروع",
+      "rect": [
+        336,
+        295,
+        33,
+        23
+      ],
+      "font": "15px",
+      "weight": "400",
+      "color": "rgb(123, 132, 142)"
+    },
+    {
+      "element": "B",
+      "text": "با پیش‌گرم",
+      "rect": [
+        97,
+        292,
+        75,
+        28
+      ],
+      "font": "18px",
+      "weight": "500",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "sum-go",
+      "text": "شروع پخت",
+      "rect": [
+        149,
+        346,
+        168,
+        54
+      ],
+      "font": "19px",
+      "weight": "600",
+      "color": "rgb(95, 216, 204)"
+    }
+  ],
+  "setup__noheat": [
+    {
+      "element": "oven-frame",
+      "text": "",
+      "image": "assets/ui/mode_fan_base.webp",
+      "rect": [
+        180,
+        22,
+        106,
+        106
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "IMG",
+      "text": "",
+      "image": "assets/oven/rails.webp",
+      "rect": [
+        180,
+        22,
+        106,
+        106
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "lower",
+      "text": "",
+      "image": "assets/oven/lower.webp",
+      "rect": [
+        180,
+        22,
+        106,
+        106
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "upper",
+      "text": "",
+      "image": "assets/oven/upper.webp",
+      "rect": [
+        180,
+        22,
+        106,
+        106
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "rear",
+      "text": "",
+      "image": "assets/oven/rear.webp",
+      "rect": [
+        180,
+        22,
+        106,
+        106
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "still",
+      "text": "",
+      "image": "assets/oven/stationary.webp",
+      "rect": [
+        180,
+        22,
+        106,
+        106
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "forks",
+      "text": "",
+      "image": "assets/oven/forks.webp",
+      "rect": [
+        180,
+        22,
+        106,
+        106
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "IMG",
+      "text": "",
+      "image": "assets/oven/axis.webp",
+      "rect": [
+        180,
+        22,
+        106,
+        106
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "sum-name",
+      "text": "جوجه‌گردان خالی",
+      "rect": [
+        0,
+        130,
+        466,
+        39
+      ],
+      "font": "25px",
+      "weight": "600",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "sum-rows",
+      "text": "دما\nبدون حرارت\nزمان پخت\nبدون تایمر\nشروع\nفوری",
+      "rect": [
+        75,
+        178,
+        316,
+        152
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "sr",
+      "text": "دما\nبدون حرارت",
+      "rect": [
+        75,
+        178,
+        316,
+        48
+      ],
+      "font": "15px",
+      "weight": "400",
+      "color": "rgb(123, 132, 142)"
+    },
+    {
+      "element": "SPAN",
+      "text": "دما",
+      "rect": [
+        350,
+        191,
+        19,
+        23
+      ],
+      "font": "15px",
+      "weight": "400",
+      "color": "rgb(123, 132, 142)"
+    },
+    {
+      "element": "B",
+      "text": "بدون حرارت",
+      "rect": [
+        97,
+        188,
+        84,
+        28
+      ],
+      "font": "18px",
+      "weight": "500",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "sr",
+      "text": "زمان پخت\nبدون تایمر",
+      "rect": [
+        75,
+        230,
+        316,
+        48
+      ],
+      "font": "15px",
+      "weight": "400",
+      "color": "rgb(123, 132, 142)"
+    },
+    {
+      "element": "SPAN",
+      "text": "زمان پخت",
+      "rect": [
+        310,
+        243,
+        59,
+        23
+      ],
+      "font": "15px",
+      "weight": "400",
+      "color": "rgb(123, 132, 142)"
+    },
+    {
+      "element": "B",
+      "text": "بدون تایمر",
+      "rect": [
+        97,
+        240,
+        74,
+        28
+      ],
+      "font": "18px",
+      "weight": "500",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "sr",
+      "text": "شروع\nفوری",
+      "rect": [
+        75,
+        282,
+        316,
+        48
+      ],
+      "font": "15px",
+      "weight": "400",
+      "color": "rgb(123, 132, 142)"
+    },
+    {
+      "element": "SPAN",
+      "text": "شروع",
+      "rect": [
+        336,
+        295,
+        33,
+        23
+      ],
+      "font": "15px",
+      "weight": "400",
+      "color": "rgb(123, 132, 142)"
+    },
+    {
+      "element": "B",
+      "text": "فوری",
+      "rect": [
+        97,
+        292,
+        36,
+        28
+      ],
+      "font": "18px",
+      "weight": "500",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "sum-go on",
+      "text": "شروع پخت",
+      "rect": [
+        144,
+        344,
+        178,
+        57
+      ],
+      "font": "19px",
+      "weight": "600",
+      "color": "rgb(2, 20, 18)"
+    }
+  ],
+  "stop_confirm__yes": [
+    {
+      "element": "cf-img",
+      "text": "",
+      "image": "assets/ui/warn.webp",
+      "rect": [
+        175,
+        40,
+        116,
+        116
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "cf-text",
+      "text": "پخت متوقف شود؟",
+      "rect": [
+        70,
+        162,
+        326,
+        41
+      ],
+      "font": "28px",
+      "weight": "600",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "cf-b cf-no",
+      "text": "ادامه",
+      "rect": [
+        240,
+        274,
+        128,
+        56
+      ],
+      "font": "18px",
+      "weight": "600",
+      "color": "rgb(123, 132, 142)"
+    },
+    {
+      "element": "cf-b cf-yes on",
+      "text": "توقف",
+      "rect": [
+        94,
+        272,
+        136,
+        59
+      ],
+      "font": "18px",
+      "weight": "600",
+      "color": "rgb(255, 255, 255)"
+    }
+  ],
+  "running__preheat": [
+    {
+      "element": "run-mode",
+      "text": "",
+      "rect": [
+        185,
+        30,
+        96,
+        96
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "oven-frame",
+      "text": "",
+      "image": "assets/ui/mode_fan_base.webp",
+      "rect": [
+        185,
+        30,
+        96,
+        96
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "IMG",
+      "text": "",
+      "image": "assets/oven/rails.webp",
+      "rect": [
+        185,
+        30,
+        96,
+        96
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "lower",
+      "text": "",
+      "image": "assets/oven/lower-on.webp",
+      "rect": [
+        185,
+        30,
+        96,
+        96
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "upper",
+      "text": "",
+      "image": "assets/oven/upper-on.webp",
+      "rect": [
+        185,
+        30,
+        96,
+        96
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "rear",
+      "text": "",
+      "image": "assets/oven/rear.webp",
+      "rect": [
+        185,
+        30,
+        96,
+        96
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "still",
+      "text": "",
+      "image": "assets/oven/stationary.webp",
+      "rect": [
+        185,
+        30,
+        96,
+        96
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "run-title",
+      "text": "پخت معمولی",
+      "rect": [
+        80,
+        131,
+        306,
+        29
+      ],
+      "font": "19px",
+      "weight": "600",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "run-big",
+      "text": "۱۱۰°",
+      "rect": [
+        0,
+        168,
+        466,
+        108
+      ],
+      "font": "108px",
+      "weight": "200",
+      "color": "rgb(255, 179, 92)"
+    },
+    {
+      "element": "SPAN",
+      "text": "°",
+      "rect": [
+        276,
+        203,
+        17,
+        69
+      ],
+      "font": "44px",
+      "weight": "200",
+      "color": "rgb(123, 132, 142)"
+    },
+    {
+      "element": "run-sub",
+      "text": "پیش‌گرم · هدف ⁦۱۸۰°⁩",
+      "rect": [
+        60,
+        290,
+        346,
+        25
+      ],
+      "font": "16px",
+      "weight": "400",
+      "color": "rgb(123, 132, 142)"
+    },
+    {
+      "element": "heat on",
+      "text": "بالا",
+      "rect": [
+        180,
+        388,
+        14,
+        31
+      ],
+      "font": "12.5px",
+      "weight": "400",
+      "color": "rgb(255, 138, 61)"
+    },
+    {
+      "element": "heat on",
+      "text": "پایین",
+      "rect": [
+        220,
+        394,
+        25,
+        31
+      ],
+      "font": "12.5px",
+      "weight": "400",
+      "color": "rgb(255, 138, 61)"
+    },
+    {
+      "element": "lamp on",
+      "text": "چراغ",
+      "rect": [
+        267,
+        388,
+        22,
+        31
+      ],
+      "font": "12.5px",
+      "weight": "400",
+      "color": "rgb(242, 201, 76)"
+    }
+  ],
+  "running__delay": [
+    {
+      "element": "run-mode",
+      "text": "",
+      "rect": [
+        185,
+        30,
+        96,
+        96
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "oven-frame",
+      "text": "",
+      "image": "assets/ui/mode_fan_base.webp",
+      "rect": [
+        185,
+        30,
+        96,
+        96
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "IMG",
+      "text": "",
+      "image": "assets/oven/rails.webp",
+      "rect": [
+        185,
+        30,
+        96,
+        96
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "lower",
+      "text": "",
+      "image": "assets/oven/lower-on.webp",
+      "rect": [
+        185,
+        30,
+        96,
+        96
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "upper",
+      "text": "",
+      "image": "assets/oven/upper-on.webp",
+      "rect": [
+        185,
+        30,
+        96,
+        96
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "rear",
+      "text": "",
+      "image": "assets/oven/rear.webp",
+      "rect": [
+        185,
+        30,
+        96,
+        96
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "still",
+      "text": "",
+      "image": "assets/oven/stationary.webp",
+      "rect": [
+        185,
+        30,
+        96,
+        96
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "run-title",
+      "text": "پخت معمولی",
+      "rect": [
+        80,
+        131,
+        306,
+        29
+      ],
+      "font": "19px",
+      "weight": "600",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "run-big",
+      "text": "۱:۰۰:۰۰",
+      "rect": [
+        0,
+        168,
+        466,
+        108
+      ],
+      "font": "108px",
+      "weight": "200",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "run-sub",
+      "text": "در انتظار شروع · شروع ساعت ۱۱:۰۳",
+      "rect": [
+        60,
+        290,
+        346,
+        25
+      ],
+      "font": "16px",
+      "weight": "400",
+      "color": "rgb(123, 132, 142)"
+    },
+    {
+      "element": "heat",
+      "text": "بالا",
+      "rect": [
+        180,
+        388,
+        14,
+        31
+      ],
+      "font": "12.5px",
+      "weight": "400",
+      "color": "rgb(43, 48, 54)"
+    },
+    {
+      "element": "heat",
+      "text": "پایین",
+      "rect": [
+        220,
+        394,
+        25,
+        31
+      ],
+      "font": "12.5px",
+      "weight": "400",
+      "color": "rgb(43, 48, 54)"
+    },
+    {
+      "element": "lamp",
+      "text": "چراغ",
+      "rect": [
+        267,
+        388,
+        22,
+        31
+      ],
+      "font": "12.5px",
+      "weight": "400",
+      "color": "rgb(43, 48, 54)"
+    }
+  ],
+  "running__untimed": [
+    {
+      "element": "run-mode",
+      "text": "",
+      "rect": [
+        185,
+        30,
+        96,
+        96
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "oven-frame",
+      "text": "",
+      "image": "assets/ui/mode_fan_base.webp",
+      "rect": [
+        185,
+        30,
+        96,
+        96
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "IMG",
+      "text": "",
+      "image": "assets/oven/rails.webp",
+      "rect": [
+        185,
+        30,
+        96,
+        96
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "lower",
+      "text": "",
+      "image": "assets/oven/lower.webp",
+      "rect": [
+        185,
+        30,
+        96,
+        96
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "upper",
+      "text": "",
+      "image": "assets/oven/upper.webp",
+      "rect": [
+        185,
+        30,
+        96,
+        96
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "rear",
+      "text": "",
+      "image": "assets/oven/rear-on.webp",
+      "rect": [
+        185,
+        30,
+        96,
+        96
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "moving",
+      "text": "",
+      "image": "assets/oven/rotating.webp",
+      "rect": [
+        185,
+        30,
+        96,
+        96
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "run-title",
+      "text": "هوای داغ",
+      "rect": [
+        80,
+        131,
+        306,
+        29
+      ],
+      "font": "19px",
+      "weight": "600",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "run-big",
+      "text": "۱۰:۰۰",
+      "rect": [
+        0,
+        168,
+        466,
+        108
+      ],
+      "font": "108px",
+      "weight": "200",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "run-sub",
+      "text": "⁦۱۷۸°⁩ · هدف ⁦۱۷۰°⁩",
+      "rect": [
+        60,
+        290,
+        346,
+        25
+      ],
+      "font": "16px",
+      "weight": "400",
+      "color": "rgb(123, 132, 142)"
+    },
+    {
+      "element": "heat on",
+      "text": "حلقوی",
+      "rect": [
+        171,
+        388,
+        33,
+        31
+      ],
+      "font": "12.5px",
+      "weight": "400",
+      "color": "rgb(255, 138, 61)"
+    },
+    {
+      "element": "lamp on",
+      "text": "چراغ",
+      "rect": [
+        267,
+        388,
+        22,
+        31
+      ],
+      "font": "12.5px",
+      "weight": "400",
+      "color": "rgb(242, 201, 76)"
+    }
+  ],
+  "running__probe": [
+    {
+      "element": "run-mode",
+      "text": "",
+      "rect": [
+        185,
+        30,
+        96,
+        96
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "oven-frame",
+      "text": "",
+      "image": "assets/ui/mode_fan_base.webp",
+      "rect": [
+        185,
+        30,
+        96,
+        96
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "IMG",
+      "text": "",
+      "image": "assets/oven/rails.webp",
+      "rect": [
+        185,
+        30,
+        96,
+        96
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "lower",
+      "text": "",
+      "image": "assets/oven/lower-on.webp",
+      "rect": [
+        185,
+        30,
+        96,
+        96
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "upper",
+      "text": "",
+      "image": "assets/oven/upper-on.webp",
+      "rect": [
+        185,
+        30,
+        96,
+        96
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "rear",
+      "text": "",
+      "image": "assets/oven/rear.webp",
+      "rect": [
+        185,
+        30,
+        96,
+        96
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "still",
+      "text": "",
+      "image": "assets/oven/stationary.webp",
+      "rect": [
+        185,
+        30,
+        96,
+        96
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "probe",
+      "text": "",
+      "image": "assets/oven/probe.webp",
+      "rect": [
+        185,
+        30,
+        96,
+        96
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "run-title",
+      "text": "میت‌پراب",
+      "rect": [
+        80,
+        131,
+        306,
+        29
+      ],
+      "font": "19px",
+      "weight": "600",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "run-big",
+      "text": "۴۸°",
+      "rect": [
+        0,
+        168,
+        466,
+        108
+      ],
+      "font": "108px",
+      "weight": "200",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "SPAN",
+      "text": "°",
+      "rect": [
+        286,
+        203,
+        17,
+        69
+      ],
+      "font": "44px",
+      "weight": "200",
+      "color": "rgb(123, 132, 142)"
+    },
+    {
+      "element": "run-sub",
+      "text": "دمای داخل گوشت · هدف ⁦۷۰°⁩ · ۳۰:۰۰",
+      "rect": [
+        60,
+        290,
+        346,
+        25
+      ],
+      "font": "16px",
+      "weight": "400",
+      "color": "rgb(123, 132, 142)"
+    },
+    {
+      "element": "heat on",
+      "text": "بالا",
+      "rect": [
+        180,
+        388,
+        14,
+        31
+      ],
+      "font": "12.5px",
+      "weight": "400",
+      "color": "rgb(255, 138, 61)"
+    },
+    {
+      "element": "heat on",
+      "text": "پایین",
+      "rect": [
+        220,
+        394,
+        25,
+        31
+      ],
+      "font": "12.5px",
+      "weight": "400",
+      "color": "rgb(255, 138, 61)"
+    },
+    {
+      "element": "lamp on",
+      "text": "چراغ",
+      "rect": [
+        267,
+        388,
+        22,
+        31
+      ],
+      "font": "12.5px",
+      "weight": "400",
+      "color": "rgb(242, 201, 76)"
+    }
+  ],
+  "running__spit": [
+    {
+      "element": "run-mode",
+      "text": "",
+      "rect": [
+        185,
+        30,
+        96,
+        96
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "oven-frame",
+      "text": "",
+      "image": "assets/ui/mode_fan_base.webp",
+      "rect": [
+        185,
+        30,
+        96,
+        96
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "IMG",
+      "text": "",
+      "image": "assets/oven/rails.webp",
+      "rect": [
+        185,
+        30,
+        96,
+        96
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "lower",
+      "text": "",
+      "image": "assets/oven/lower.webp",
+      "rect": [
+        185,
+        30,
+        96,
+        96
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "upper",
+      "text": "",
+      "image": "assets/oven/upper-on.webp",
+      "rect": [
+        185,
+        30,
+        96,
+        96
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "rear",
+      "text": "",
+      "image": "assets/oven/rear.webp",
+      "rect": [
+        185,
+        30,
+        96,
+        96
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "still",
+      "text": "",
+      "image": "assets/oven/stationary.webp",
+      "rect": [
+        185,
+        30,
+        96,
+        96
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "forks",
+      "text": "",
+      "image": "assets/oven/forks.webp",
+      "rect": [
+        185,
+        30,
+        96,
+        96
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "IMG",
+      "text": "",
+      "image": "assets/oven/axis.webp",
+      "rect": [
+        185,
+        30,
+        96,
+        96
+      ],
+      "font": "14px",
+      "weight": "400",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "run-title",
+      "text": "سیخ گردان",
+      "rect": [
+        80,
+        131,
+        306,
+        29
+      ],
+      "font": "19px",
+      "weight": "600",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "run-big",
+      "text": "۳۰:۰۰",
+      "rect": [
+        0,
+        168,
+        466,
+        108
+      ],
+      "font": "108px",
+      "weight": "200",
+      "color": "rgb(242, 244, 246)"
+    },
+    {
+      "element": "run-sub",
+      "text": "⁦۱۷۸°⁩ · هدف ⁦۲۲۰°⁩",
+      "rect": [
+        60,
+        290,
+        346,
+        25
+      ],
+      "font": "16px",
+      "weight": "400",
+      "color": "rgb(123, 132, 142)"
+    },
+    {
+      "element": "heat on",
+      "text": "گریل",
+      "rect": [
+        176,
+        388,
+        23,
+        31
+      ],
+      "font": "12.5px",
+      "weight": "400",
+      "color": "rgb(255, 138, 61)"
+    },
+    {
+      "element": "air on",
+      "text": "سیخ",
+      "rect": [
+        221,
+        394,
+        24,
+        31
+      ],
+      "font": "12.5px",
+      "weight": "400",
+      "color": "rgb(95, 216, 204)"
+    },
+    {
+      "element": "lamp on",
+      "text": "چراغ",
+      "rect": [
+        267,
+        388,
+        22,
+        31
+      ],
+      "font": "12.5px",
+      "weight": "400",
+      "color": "rgb(242, 201, 76)"
+    }
+  ]
+}

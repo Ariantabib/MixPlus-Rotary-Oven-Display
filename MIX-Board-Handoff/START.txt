@@ -1,0 +1,3 @@
+پس از استخراج کامل پوشه، فایل index.html را در مرورگر باز کنید. راهنما و شبیه‌ساز آفلاین هستند. در تب فلو روی کارت هر صفحه کلیک کنید و در پنل کنار تصویر، مشخصات آن را باز کنید.
+
+Extract the complete folder and open index.html in Chrome or Edge. Keep all subfolders together. The simulator and the guide work offline.

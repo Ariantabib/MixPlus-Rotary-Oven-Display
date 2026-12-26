@@ -1,4 +1,4 @@
-﻿/* Node-based flow editor + images + data tabs. Every change applies live to the simulator. */
+﻿/* Node-based flow editor. Every change applies live to the simulator. */
 (function () {
   const A = window.App, E = A.engine, esc = A.esc, t = A.t;
   const ED = (A.editor = { zoom: 0.62, panX: 30, panY: 30, sel: null, fitted: false, open: { conns: true } });
@@ -33,7 +33,6 @@
     start_cooking: 'شروع پخت', stop_cooking: 'توقف پخت', end_cooking: 'پایان پخت', add_time: 'افزودن زمان (arg = دقیقه)',
     save_program: 'ذخیره در برنامه‌های من', set: 'تنظیم مقدار (arg مثل lang=fa)', apply_clock: 'ثبت ساعت', apply_date: 'ثبت تاریخ',
   };
-  const RELAYS = [['top', 'المنت بالا'], ['bottom', 'المنت پایین'], ['grill', 'گریل'], ['ring', 'المنت حلقوی'], ['fan', 'فن'], ['turnspit', 'سیخ گردان']];
   ED.TYPES = TYPES;
   const P = () => A.project;
 
@@ -75,8 +74,6 @@
     A.$('#btnFit').onclick = fit;
     bindGraph();
     bindInspector();
-    bindAssets();
-    bindData();
   };
 
   function applyView() { world.style.transform = `translate(${ED.panX}px,${ED.panY}px) scale(${ED.zoom})`; }
@@ -483,7 +480,6 @@
     });
   }
 
-  /* ==================== images tab ==================== */
   function allAssetKeys() {
     const p = P();
     const set = new Set(Object.keys(A.demoAssets));
@@ -494,149 +490,4 @@
     return Array.from(set).sort();
   }
   ED.allAssetKeys = allAssetKeys;
-  const GROUPS = [['logo|chef|warn', 'عمومی'], ['home_', 'منوی خانه'], ['mode_', 'حالت‌های پخت'], ['rec_', 'دستورهای پخت'], ['pr_', 'کاربردی'], ['set_', 'تنظیمات'], ['ui_|knob_|favicon', 'ولوم و آیکن‌های ریز']];
-  ED.renderAssets = function () {
-    const pane = A.$('#assetsPane');
-    const keys = allAssetKeys();
-    const used = new Set();
-    let h = `<div class="pane-head"><div><h2>تصاویر</h2><p><b>ساده‌ترین راه (روی کامپیوتر خودتان):</b> عکس را با همان نامی که زیر هر کارت نوشته شده (مثل <code>rec_pizza.png</code>) در پوشه‌ی <code>image-kit/new</code> بگذارید و صفحه را تازه کنید. پرامت ساخت همه‌ی عکس‌ها در <code>image-kit/PROMPTS.md</code> است. این عکس‌ها فقط در حالت تیره نشان داده می‌شوند.<br>
-      هر تصویر دمو را می‌توانید مستقیم هم عوض کنید: روی کارت کلیک کنید یا فایل را روی آن بکشید و رها کنید. تصویر مربع و با پس‌زمینه‌ی شفاف بهترین نتیجه را می‌دهد (مثلاً ۴۰۰×۴۰۰).
-      اگر فایل‌ها را داخل پوشه‌ی <code>assets</code> کنار برنامه بگذارید، می‌توانید به‌جای بارگذاری فقط مسیرش را بنویسید (مثل <code>assets/pizza.png</code>) تا حجم پروژه کم بماند.</p></div>
-      <button data-op="addAsset">+ تصویر جدید</button></div>`;
-    GROUPS.concat([['', 'سایر']]).forEach(([pre, title]) => {
-      const ks = keys.filter((k) => !used.has(k) && (pre === '' || new RegExp('^(' + pre + ')').test(k)));
-      if (!ks.length) return;
-      ks.forEach((k) => used.add(k));
-      h += `<h3>${title}</h3><div class="asset-grid">${ks.map(card).join('')}</div>`;
-    });
-    pane.innerHTML = h;
-  };
-  function card(k) {
-    const v = (P().assets || {})[k];
-    const state = !v ? (A.dropIns[k] ? 'پوشه‌ی image-kit/new' : A.pictures[k] ? 'عکس نهایی' : 'دمو') : v.indexOf('data:') === 0 ? 'تصویر شما' : 'مسیر: ' + v;
-    return `<div class="ac${v || A.dropIns[k] || A.pictures[k] ? ' custom' : ''}" data-key="${esc(k)}"><label class="ac-prev"><img src="${A.asset(k)}"><input type="file" accept="image/*" hidden></label>
-      <div class="ac-key" dir="ltr">${esc(k)}</div><div class="ac-state">${esc(state)}</div>
-      <div class="ac-btns"><button class="sm" data-op="path">مسیر فایل</button>${v ? '<button class="sm" data-op="reset">بازگشت به دمو</button>' : ''}</div></div>`;
-  }
-  function setAssetFromFile(key, file) {
-    if (!file || !/^image\//.test(file.type)) return A.notify('فقط فایل تصویری (PNG/JPG/SVG/WebP)');
-    const r = new FileReader();
-    r.onload = () => {
-      P().assets[key] = r.result;
-      A.commit();
-      ED.renderAssets();
-      E.refresh();
-      A.notify('تصویر «' + key + '» عوض شد');
-    };
-    r.readAsDataURL(file);
-  }
-  function bindAssets() {
-    const pane = A.$('#assetsPane');
-    pane.addEventListener('change', (e) => {
-      if (e.target.type === 'file') setAssetFromFile(e.target.closest('.ac').dataset.key, e.target.files[0]);
-    });
-    pane.addEventListener('click', (e) => {
-      const b = e.target.closest('[data-op]');
-      if (!b) return;
-      const ac = b.closest('.ac'), key = ac && ac.dataset.key;
-      if (b.dataset.op === 'reset') { delete P().assets[key]; }
-      else if (b.dataset.op === 'path') {
-        const v = prompt('مسیر فایل نسبت به پوشه‌ی برنامه (مثلاً assets/' + key + '.png):', (P().assets[key] || '').indexOf('data:') === 0 ? '' : P().assets[key] || 'assets/' + key + '.png');
-        if (v == null) return;
-        if (v.trim()) P().assets[key] = v.trim(); else delete P().assets[key];
-      } else if (b.dataset.op === 'addAsset') {
-        const k = prompt('نام تصویر جدید (انگلیسی، مثلاً rec_kebab):');
-        if (!k) return;
-        P().assets[k.trim().replace(/[^\w-]/g, '_')] = A.demoAssets.logo;
-      }
-      A.commit();
-      ED.renderAssets();
-      E.refresh();
-    });
-    pane.addEventListener('dragover', (e) => { const ac = e.target.closest('.ac'); if (ac) { e.preventDefault(); ac.classList.add('drop'); } });
-    pane.addEventListener('dragleave', (e) => { const ac = e.target.closest('.ac'); if (ac) ac.classList.remove('drop'); });
-    pane.addEventListener('drop', (e) => {
-      const ac = e.target.closest('.ac');
-      if (!ac) return;
-      e.preventDefault();
-      ac.classList.remove('drop');
-      setAssetFromFile(ac.dataset.key, e.dataTransfer.files[0]);
-    });
-  }
-
-  /* ==================== modes & programs tab ==================== */
-  ED.renderData = function () {
-    const p = P();
-    const pane = A.$('#dataPane');
-    const modeOpts = (cur) => p.modes.map((m) => `<option value="${m.id}"${m.id === cur ? ' selected' : ''}>${esc(t(m.name))}</option>`).join('');
-    let h = `<div class="pane-head"><div><h2>حالت‌های پخت</h2><p>هر حالت مشخص می‌کند کدام المنت‌ها و فن‌ها روشن شوند (همان رله‌های بورد). آیکن حالت به‌طور خودکار از همین انتخاب‌ها ساخته می‌شود، مگر اینکه در «تصاویر» PNG خودتان را بگذارید.</p></div>
-      <button data-op="addMode">+ حالت جدید</button></div>
-      <div class="tbl-wrap"><table class="tbl"><thead><tr><th></th><th>شناسه</th><th>نام فارسی</th><th>English</th><th>توضیح کوتاه</th><th>المنت‌ها / فن</th><th>حرارت</th><th>دمای پیش‌فرض</th><th>حداقل</th><th>حداکثر</th><th></th></tr></thead><tbody>`;
-    p.modes.forEach((m, i) => {
-      h += `<tr data-mode="${i}"><td><img src="${A.asset('mode_' + m.id)}"></td><td dir="ltr">${esc(m.id)}</td>
-        <td><input data-mk="name.fa" value="${esc(m.name.fa || '')}"></td><td><input dir="ltr" data-mk="name.en" value="${esc(m.name.en || '')}"></td>
-        <td><input data-mk="desc.fa" value="${esc((m.desc && m.desc.fa) || '')}"></td>
-        <td class="relays-cell">${RELAYS.map(([k, l]) => `<label class="chip"><input type="checkbox" data-relay="${k}"${(m.relays || []).indexOf(k) >= 0 ? ' checked' : ''}>${l}</label>`).join('')}</td>
-        <td><input type="checkbox" data-mk="heat" data-bool${m.heat !== false ? ' checked' : ''}></td>
-        <td><input type="number" data-mk="temp" data-num value="${m.temp}"></td><td><input type="number" data-mk="min" data-num value="${m.min}"></td><td><input type="number" data-mk="max" data-num value="${m.max}"></td>
-        <td><button class="sm danger" data-op="delMode">✕</button></td></tr>`;
-    });
-    h += `</tbody></table></div>
-      <div class="pane-head"><div><h2>برنامه‌های آماده</h2><p>گروه «دستور پخت» در منوی دستور پخت و گروه «کاربردی» برای منوی کاربردی است. زمان به دقیقه؛ صفر یعنی بدون تایمر.</p></div><button data-op="addProg">+ برنامه جدید</button></div>
-      <div class="tbl-wrap"><table class="tbl"><thead><tr><th></th><th>شناسه</th><th>گروه</th><th>نام فارسی</th><th>English</th><th>حالت پخت</th><th>دما</th><th>زمان (دقیقه)</th><th>تصویر</th><th>پیش‌گرم</th><th></th></tr></thead><tbody>`;
-    p.programs.forEach((x, i) => {
-      h += `<tr data-prog="${i}"><td><img src="${A.asset(x.image || 'mode_' + x.mode)}"></td><td dir="ltr">${esc(x.id)}</td>
-        <td><select data-pk="group"><option value="recipe"${x.group === 'recipe' ? ' selected' : ''}>دستور پخت</option><option value="practical"${x.group === 'practical' ? ' selected' : ''}>کاربردی</option></select></td>
-        <td><input data-pk="name.fa" value="${esc(x.name.fa || '')}"></td><td><input dir="ltr" data-pk="name.en" value="${esc(x.name.en || '')}"></td>
-        <td><select data-pk="mode">${modeOpts(x.mode)}</select></td>
-        <td><input type="number" data-pk="temp" data-num value="${x.temp}"></td><td><input type="number" data-pk="time" data-num value="${x.time}"></td>
-        <td><select data-pk="image">${assetOptions(x.image)}</select></td>
-        <td><input type="checkbox" data-pk="preheat" data-bool${x.preheat !== false ? ' checked' : ''}></td>
-        <td><button class="sm danger" data-op="delProg">✕</button></td></tr>`;
-    });
-    h += `</tbody></table></div>`;
-    pane.innerHTML = h;
-  };
-  function bindData() {
-    const pane = A.$('#dataPane');
-    pane.addEventListener('change', (e) => {
-      const el = e.target, p = P();
-      const mr = el.closest('[data-mode]'), pr = el.closest('[data-prog]');
-      const obj = mr ? p.modes[+mr.dataset.mode] : pr ? p.programs[+pr.dataset.prog] : null;
-      if (!obj) return;
-      if (el.dataset.relay) {
-        const set = new Set(obj.relays || []);
-        el.checked ? set.add(el.dataset.relay) : set.delete(el.dataset.relay);
-        obj.relays = RELAYS.map((r) => r[0]).filter((k) => set.has(k));
-      } else {
-        const k = el.dataset.mk || el.dataset.pk;
-        let v = el.value;
-        if (el.dataset.num !== undefined) v = +v || 0;
-        if (el.dataset.bool !== undefined) v = el.checked;
-        if (/^(name|desc)\./.test(k) && typeof A.getPath(obj, k.split('.')[0]) !== 'object') obj[k.split('.')[0]] = {};
-        A.setPath(obj, k, v);
-      }
-      A.commit();
-      ED.renderData();
-      E.refresh();
-    });
-    pane.addEventListener('click', (e) => {
-      const b = e.target.closest('[data-op]');
-      if (!b) return;
-      const p = P();
-      const op = b.dataset.op;
-      if (op === 'addMode' || op === 'addProg') {
-        const id = (prompt('شناسه انگلیسی (مثلاً ' + (op === 'addMode' ? 'eco' : 'kebab') + '):') || '').trim().replace(/[^\w-]/g, '_');
-        if (!id) return;
-        if (op === 'addMode') p.modes.push({ id, name: { fa: id, en: id }, desc: { fa: '' }, relays: ['top', 'bottom'], temp: 180, min: 30, max: 250 });
-        else p.programs.push({ id, group: 'recipe', name: { fa: id, en: id }, mode: p.modes[0].id, temp: 180, time: 30, image: '' });
-      } else if (op === 'delMode') {
-        if (p.modes.length < 2) return;
-        p.modes.splice(+b.closest('[data-mode]').dataset.mode, 1);
-      } else if (op === 'delProg') p.programs.splice(+b.closest('[data-prog]').dataset.prog, 1);
-      A.commit();
-      ED.renderData();
-      E.refresh();
-    });
-  }
 })();
